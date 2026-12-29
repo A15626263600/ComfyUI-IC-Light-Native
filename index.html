@@ -3926,7 +3926,7 @@ function learnStatus(){
       el.textContent='';
       el.innerHTML='<b style="color:#f2b65c">当前为静态预览（未连接本地服务）</b><br>'
         +'“运行 / 导出 / 导入”需在本地服务环境使用：<br>① 在 WorkBuddy 打开「在线预览」链接（非直接打开 index.html 文件）；<br>'
-        +'② 或本机执行 <code>bash start.sh</code> 后访问 http://localhost:8848。<br>'
+        +'② 或本机执行 <code>bash bootstrap.sh</code> 后访问 http://localhost:3000。<br>'
         +'模型每交易日 15:30 的自动闭环不受影响。';
     });
   });
@@ -3935,7 +3935,7 @@ function _learnNeedServer(out){
   // unknown 时放行，让请求自行探测（server 模式可正常执行；失败会被 catch 捕获）
   if(_learnMode==='server'||_learnMode==='unknown')return false;
   out.style.display='block';
-  out.textContent='当前为静态预览（未连接本地服务），无法执行该操作。\n请通过 WorkBuddy「在线预览」入口打开，或本机运行 bash start.sh 后访问 http://localhost:8848。\n（每日 15:30 的自动闭环不受影响，数据仍在本地持久保存。）';
+  out.textContent='当前为静态预览（未连接本地服务），无法执行该操作。\n请通过 WorkBuddy「在线预览」入口打开，或本机运行 bash bootstrap.sh 后访问 http://localhost:3000。\n（每日 15:30 的自动闭环不受影响，数据仍在本地持久保存。）';
   return true;
 }
 function bindLearnPanel(){
@@ -7493,9 +7493,7 @@ html.hg-lock{overflow:hidden!important}
   }
   loadPlat(); setInterval(loadPlat,60000);
 
-  // 4) 互补方案 LLM 研判：复用已部署的看板服务数据
-  var DSA='https://ad21246455b7cdb4d.app.workbuddy.host';
-  var DSA_SC='5LR5666FEM';
+  // 4) 互补方案 LLM 研判：复用本实例本地镜像与本地引擎（已移除上游原平台地址）
   function viewCls(v){return String(v||'').indexOf('多')>=0?'eh-up':(String(v||'').indexOf('谨慎')>=0||String(v||'').indexOf('空')>=0?'eh-down':'')}
   // ---- 五股 Top5 个股实时状态（腾讯行情 JSONP，3 秒局部刷新；休市自动冻结为收盘价） ----
   var EH_Q={}, EH_CODES=[], EH_TIMER=null, EH_LAST=0;
