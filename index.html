@@ -952,7 +952,7 @@ body.learn-open #dataContractBar{visibility:hidden}
 .sim-tag .sim-warn{font-style:normal;font-weight:900;color:#ffd166;margin-left:1px}
 .sim-tag.sm{font-size:10px;padding:1px 5px}
 .sim-hi{outline:1px solid rgba(255,168,66,.7);outline-offset:2px;border-radius:8px}
-.sim-dim{opacity:.32}
+.sim-dim{opacity:.62}
 #simDock{position:fixed;right:14px;bottom:14px;z-index:9200;font-family:inherit}
 #simDockBtn{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,168,66,.55);background:rgba(22,28,40,.94);color:#ffd9a8;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
 #simDockBtn:hover{border-color:#ffa842;color:#fff}
@@ -8625,7 +8625,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     var sig='';try{sig=JSON.stringify([INFO.date,INFO.phase,INFO.count,INFO.summary,FILTER,INFO.sources,INFO.focus_today,INFO.focus_tomorrow,INFO.focus_avoid_tomorrow])}catch(e){sig=String(Date.now())}
     if(sig===_dockSig)return;_dockSig=sig;
     var s=INFO.summary||{},td=s.today_buy||0,tm=s.tomorrow_buy||0;
-    btn.innerHTML='<i class="sim-dot"></i>AI 模拟 · 今 '+td+' / 明 '+tm;
+    btn.innerHTML='<i class="sim-dot"></i>AI 模拟 · 今 '+td+' / 明 '+tm+(FILTER?' · 筛选中':'');
     var stats=document.getElementById('simDockStats');if(!stats)return;
     stats.innerHTML=STATES.map(function(st){
       return '<div class="sim-stat '+st[0]+(FILTER===st[0]?' active':'')+'" data-sim-filter="'+st[0]+'" title="点击在当前页面高亮该状态个股">'
@@ -8738,7 +8738,10 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     }
     dock.addEventListener('click',function(e){
       var f=e.target.closest('[data-sim-filter]');
-      if(f){var k=f.getAttribute('data-sim-filter');FILTER=(FILTER===k)?null:k;applyFilter();renderDock();return;}
+      if(f){var k=f.getAttribute('data-sim-filter');FILTER=(FILTER===k)?null:k;applyFilter();renderDock();
+        var sn=(STATES.filter(function(s){return s[0]===FILTER})[0]||[])[1]||'';
+        if(typeof hint==='function')hint(FILTER?('已按「'+sn+'」高亮，其余个股降亮；再点一次恢复全亮'):'已恢复全亮显示');
+        return;}
       var o=e.target.closest('[data-sim-open]');
       if(o)jumpTo(o);
     });
