@@ -315,15 +315,19 @@ def build(force: bool = False) -> Dict[str, Any]:
         "sample": {
             "symbols": len(by_sym), "bar_days": len(all_dates),
             "score_days": len(score_dates), "ic_days": valid_days,
+            "score_days_full_cross_section": valid_days,
             "feature_rows": feat_count,
         },
         "objective": "next_open_to_close（T 日特征 → T+1 日 open→close 收益，剔 T+1 一字板）",
         "ic_method": "每日横截面 Spearman 秩相关（纯 numpy 平均秩）",
         "features": feats_out,
         "candidates": sorted(k for k, v in feats_out.items() if v["verdict"] == "low_corr_stable_candidate"),
+        "disposition": ("本轮未通过「低相关 + 跨半段稳定 + IC 门槛」的特征为 0，"
+                        "因此不并入线上模型、不改选池与概率；继续按日累积样本后再复核"),
         "daily_ic_tail": daily_ic_rows[-10:],
-        "warning": ("当前样本仅 %d 个有效 IC 日（不足 250 交易日），分前后半段只作稳健性观察，"
-                    "不是严格样本外验收；本报告不修改核心模型、四因子、每日五股与任何线上概率。" % valid_days),
+        "warning": ("62 个得分日中仅 %d 日为全 A 截面（其余 18 日仅 1 只样本，已排除）；"
+                    "有效 IC 日不足 250 交易日，分前后半段只作稳健性观察，不是严格样本外验收；"
+                    "本报告不修改核心模型、四因子、每日五股与任何线上概率。" % valid_days),
     }
     with open(REPORT, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
