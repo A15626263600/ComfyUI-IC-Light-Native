@@ -12,4 +12,6 @@ __pycache__/
 data/auto_guard.json
 data/enhance_comp_llm.json
 data/enhance_comp_llm_fail.json
+data/cloud_lastgood/
+data/cloud_timeout.log
 snapshot/autogen/

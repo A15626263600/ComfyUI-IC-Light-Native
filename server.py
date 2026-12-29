@@ -110,18 +110,63 @@ CLOUD_TIMEOUT_RETRY_SEC = 3.0
 #    （此前 200+ Flask 线程同时直连上游 → 3s ReadTimeout → 持续熔断，全部回落旧快照）
 # M-20261225-07 整理：Werkzeug 每请求一线程，threading.local 的 requests.Session 实际无法复用；
 # 改为进程内共享连接池 Session，并拒收上游 Set-Cookie（避免共享 cookie jar 的并发写/串扰）。
-_UPSTREAM_SESSION = requests.Session()
-_UPSTREAM_SESSION.mount("http://", HTTPAdapter(pool_connections=16, pool_maxsize=32, max_retries=0))
-_UPSTREAM_SESSION.mount("https://", HTTPAdapter(pool_connections=16, pool_maxsize=32, max_retries=0))
-_UPSTREAM_SESSION.cookies.set_policy(http.cookiejar.DefaultCookiePolicy(allowed_domains=[]))
-_CLOUD_SEM = threading.BoundedSemaphore(4)
+_UPSTREAM_TLS = threading.local()
+
+
+_LASTGOOD_DIR = os.path.join(BASE_DIR, "data", "cloud_lastgood")
+
+
+def _lastgood_file(path: str, phase: Dict[str, Any]) -> str:
+    key = hashlib.sha1((path + "|" + str(phase["data_date"])).encode("utf-8")).hexdigest()
+    return os.path.join(_LASTGOOD_DIR, key + ".json")
+
+
+def _lastgood_put(path: str, phase: Dict[str, Any], obj: Any) -> None:
+    """落盘最近一次成功透传的云端响应（24h 内有效），供上游瞬时超时时 SWR 兜底。"""
+    try:
+        os.makedirs(_LASTGOOD_DIR, exist_ok=True)
+        atomic_io.atomic_write_json(_lastgood_file(path, phase), obj)
+    except Exception:
+        pass
+
+
+def _lastgood_get(path: str, phase: Dict[str, Any], max_age: float = 86400.0) -> Optional[Dict[str, Any]]:
+    try:
+        fp = _lastgood_file(path, phase)
+        if not os.path.isfile(fp) or time.time() - os.path.getmtime(fp) > max_age:
+            return None
+        obj = json.loads(_read_bytes(fp).decode("utf-8"))
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        return None
+
+
+def _reset_upstream_session() -> None:
+    """仅重置当前线程的会话，避免多线程共享 Session 导致读挂起。"""
+    s = getattr(_UPSTREAM_TLS, "s", None)
+    if s is not None:
+        try:
+            s.close()
+        except Exception:
+            pass
+        _UPSTREAM_TLS.s = None
+
+
+_CLOUD_SEM = threading.BoundedSemaphore(2)
 _NOISE_QS = {"t", "_", "ts", "time", "timestamp", "_ts", "rand", "sharecode"}
 # 上游并行请求（打开核验的 session/date-gate/manifest 并发发出，首屏契约等待 ≈ 单次上游耗时）
 _EXEC = ThreadPoolExecutor(max_workers=8, thread_name_prefix="upstream")
 
 
 def _http_session() -> requests.Session:
-    return _UPSTREAM_SESSION
+    s = getattr(_UPSTREAM_TLS, "s", None)
+    if s is None:
+        s = requests.Session()
+        s.mount("http://", HTTPAdapter(pool_connections=8, pool_maxsize=8, max_retries=0))
+        s.mount("https://", HTTPAdapter(pool_connections=8, pool_maxsize=8, max_retries=0))
+        s.cookies.set_policy(http.cookiejar.DefaultCookiePolicy(allowed_domains=[]))
+        _UPSTREAM_TLS.s = s
+    return s
 
 # 版本化定格（2026-12-23 二次改造）：按「交易日@关键时点」版本化，不做分钟秒级定格
 VERSIONS_DIR = os.path.join(SNAP, "versions")
@@ -693,12 +738,14 @@ def _prewarm_once() -> None:
                 r = _http_session().get(UPSTREAM + "/" + p, params={"sharecode": SHARECODE},
                                         timeout=8.0, allow_redirects=False)
             except requests.exceptions.Timeout:
-                try:
-                    _UPSTREAM_SESSION.close()
-                except Exception:
-                    pass
+                _reset_upstream_session()
                 # 预热失败不触发全局熔断：避免单次抖动把实时请求全部打回旧快照
                 mark_throttled("prewarm_timeout")
+                try:
+                    with open(os.path.join(BASE_DIR, "data", "cloud_timeout.log"), "a", encoding="utf-8") as _lf:
+                        _lf.write("%s prewarm %s timeout\n" % (dt.datetime.now(TZ8).isoformat(timespec="seconds"), p))
+                except Exception:
+                    pass
                 break
             except Exception:
                 mark_throttled("prewarm_error")
@@ -722,6 +769,8 @@ def _prewarm_once() -> None:
                    else (300.0 if phase["frozen"] else max(45.0, float(_pol.get("ttl", 15.0)))))
             ckey = "resp|" + p + "|" + phase["data_date"] + "|" + str(phase["frozen"]) + "|"
             _cache_put(ckey, obj, ttl)
+            opt.cache_set(ckey + "|lastgood", obj, 1800.0)
+            _lastgood_put(p, phase, obj)
             time.sleep(0.35)   # 串行节流，避免并发冲击上游导致 ReadTimeout
         except Exception:
             continue
@@ -848,6 +897,7 @@ def _cloud_fetch(path: str, clean_path: str, phase: Dict[str, Any], ttl: float,
         else:
             try:
                 router.bump("upstream_calls")
+                _t0 = time.time()
                 r = cloud_get(path, timeout=10.0 if key_snapshot else 8.0)
                 if r.status_code == 200 and r.content[:1] in (b"{", b"["):
                     try:
@@ -874,6 +924,9 @@ def _cloud_fetch(path: str, clean_path: str, phase: Dict[str, Any], ttl: float,
                         else:
                             obj["_data_tag"]["cache"] = "miss"
                             _cache_put(ckey, obj, ttl)
+                            # 上次成功云端响应留存：上游瞬时超时时用 SWR 兜底，绝不回退旧定格快照
+                            opt.cache_set(ckey + "|lastgood", obj, 1800.0)
+                            _lastgood_put(clean_path, phase, obj)
                             if key_snapshot:
                                 opt.cache_set("cloud_ok|" + clean_path + "|" + phase["data_date"], obj, 600.0)
                             return json_response(obj, 200)
@@ -888,13 +941,16 @@ def _cloud_fetch(path: str, clean_path: str, phase: Dict[str, Any], ttl: float,
             except Exception as e:
                 cloud_reason = type(e).__name__
                 mark_throttled(cloud_reason)
+                try:
+                    with open(os.path.join(BASE_DIR, "data", "cloud_timeout.log"), "a", encoding="utf-8") as _lf:
+                        _lf.write("%s fetch %s %s %.2fs\n" % (
+                            dt.datetime.now(TZ8).isoformat(timespec="seconds"),
+                            path, type(e).__name__, time.time() - _t0))
+                except Exception:
+                    pass
                 if isinstance(e, requests.exceptions.Timeout):
-                    # 共享连接池中的僵死 keep-alive 连接会导致连续 ReadTimeout 并长期熔断，
-                    # 主动重建连接池；并缩短超时冷却，让上游恢复后尽快自动切回实时透传。
-                    try:
-                        _UPSTREAM_SESSION.close()
-                    except Exception:
-                        pass
+                    # 当前线程连接池僵死时仅重置本线程会话；并缩短超时冷却，让上游恢复后尽快自动切回实时透传。
+                    _reset_upstream_session()
                     mark_cloud_dead(CLOUD_TIMEOUT_RETRY_SEC)
                 else:
                     mark_cloud_dead()
@@ -902,6 +958,16 @@ def _cloud_fetch(path: str, clean_path: str, phase: Dict[str, Any], ttl: float,
                 _CLOUD_SEM.release()
     if cloud_reason is None and not cloud_alive():
         cloud_reason = THROTTLE_STATE.get("last_reason") or "云端熔断"
+    # SWR：上游瞬时失败时优先返回最近一次成功透传的云端数据，避免旧定格快照闪回
+    if cloud_reason:
+        lg = opt.cache_get(ckey + "|lastgood") or _lastgood_get(clean_path, phase)
+        if isinstance(lg, dict):
+            lg = dict(lg)
+            lg_tag = dict(lg.get("_data_tag") or {})
+            lg_tag["cache"] = "swr"
+            lg["_data_tag"] = lg_tag
+            router.bump("swr")
+            return json_response(lg, 200)
     # 时点快照云端瞬时失败：优先用本次已成功透传过的云端快照，不回退到上一交易日旧定格
     if key_snapshot:
         ok = opt.cache_get("cloud_ok|" + clean_path + "|" + phase["data_date"])

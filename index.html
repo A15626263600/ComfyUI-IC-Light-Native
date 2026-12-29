@@ -5146,7 +5146,7 @@ async function loadTop5(silent){
   t5LoadQuotes();
 }
 loadTop5();
-setInterval(()=>{if(!document.hidden)loadTop5(true)},30000);
+setInterval(()=>{if(!document.hidden)loadTop5(true)},60000);
 (function(){
   const tb=$('#t5Toggle');if(tb)tb.addEventListener('click',t5ToggleRows);
   const rw=$('#t5Ref');
@@ -7463,7 +7463,7 @@ html.hg-lock{overflow:hidden!important}
       setAlert(true,'⚠ 无法连接增强服务，数据与研判均不可用。');
     }
   }
-  pollHealth(); setInterval(pollHealth,30000);
+  pollHealth(); setInterval(pollHealth,60000);
 
   // 3) 平台自身数据：直接读原站 aiboost（经本服务代理）
   async function loadPlat(){
@@ -7611,7 +7611,7 @@ html.hg-lock{overflow:hidden!important}
       ehQuotesBind((rv&&rv.reviews||[]).map(function(x){return String(x.code||'').replace(/\D/g,'')}).filter(Boolean));
     }catch(e){ $('#ehCompBox').innerHTML='<div class="eh-loading" style="color:#ff9b9b">研判服务暂不可达</div>'; }
   }
-  loadComp(); setInterval(loadComp,30000);
+  loadComp(); setInterval(loadComp,60000);
 
   // 5) 两套回测对比
   var btdata=null;
@@ -8376,7 +8376,7 @@ html.hg-lock{overflow:hidden!important}
   }
   window.__autoGuardKick=kick;
   setTimeout(kick,3000);
-  setInterval(kick,30000);
+  setInterval(kick,60000);
 })();
 </script>
 </body>
