@@ -1060,9 +1060,10 @@ def _serve_local_mirror(path: str, clean_path: str, phase: Dict[str, Any], ttl: 
             elif clean_path == "api/enhance/health":
                 obj = enhance_fallback.patch_health(obj)
             tag = data_tag(path, "local_mirror", phase, False, obj)
-            live = None
-            if tag.get("data_date") != phase["data_date"]:
-                live = _live_overlay(clean_path, phase)
+            # 当日可写层（09:45/13:15 盘中选股、盘前复查）无条件优先于镜像：
+            # 镜像也可能带当日日期，若只在「镜像日期不符」时才读可写层，
+            # 盘后重新生成的当日快照会被同日期镜像挡住，无法及时带出。
+            live = _live_overlay(clean_path, phase)
             if live is not None:
                 _cache_put(ckey, live, min(ttl, 10.0))
                 return json_response(live, 200)
@@ -2157,7 +2158,7 @@ def _render_index_html(html: str, phase: Dict[str, Any]) -> str:
         inline += ("<script>window.__AI_FORECAST__=" +
                    json.dumps(af, ensure_ascii=False).replace("</", "<\\/") + ";</script>")
     html = html.replace("</head>", inline + "\n</head>", 1)
-    html = html.replace("</body>", '<script src="/data_contract.js?v=20261229-v40"></script>\n</body>', 1)
+    html = html.replace("</body>", '<script src="/data_contract.js?v=20261229-v41"></script>\n</body>', 1)
     return html
 
 
