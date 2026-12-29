@@ -53,12 +53,19 @@ SIGNAL_FILES = (
     "snapshot/mirror/data/top5_log.json",
     "snapshot/autogen/pick945.json",
     "snapshot/autogen/pick1315.json",
+    "snapshot/autogen/pick945_validation.json",
+    "snapshot/autogen/pick1315_validation.json",
     "snapshot/mirror/data/pick945.json",
     "snapshot/mirror/data/pick1315.json",
+    "snapshot/live/premarket_review.json",
+    "data/premarket_review.json",
+    "data/pick945.json",
+    "data/pick1315.json",
     "data/ai_forecast.json",
     "data/alpha_shadow.json",
     "data/event_risk.json",
     "data/pattern_scan.json",
+    "data/open_check.json",
 )
 
 
@@ -81,8 +88,16 @@ def _readj(path: str) -> Optional[Dict[str, Any]]:
         return None
 
 
-def _sig() -> str:
-    parts = []
+def _stage(now: dt.datetime) -> str:
+    """标签判定阶段：与 build/load/server 同口径，杜绝盘中旧判断跨收盘沿用。"""
+    hm = now.hour * 60 + now.minute
+    return "收盘定格" if hm >= 15 * 60 else ("盘中" if hm >= 9 * 60 + 30 else "盘前")
+
+
+def _sig(now: Optional[dt.datetime] = None) -> str:
+    """平台全部上游信号 + 交易日 + 判定阶段共同构成签名，任一变化即视为需重算。"""
+    n = now or _bj_now()
+    parts = ["day:" + _expected_day(n), "stage:" + _stage(n)]
     for rel in SIGNAL_FILES:
         p = os.path.join(BASE_DIR, rel)
         try:
@@ -187,19 +202,29 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
     global _LAST_SIG, _CACHE
     n = now or _bj_now()
     day = _expected_day(n)
+    phase = _stage(n)
+    sig = _sig(n)
     if not dc.is_trading_day(day):
         doc = {"schema": "ai_sim_tags/v1", "ok": True, "date": day, "stale": True,
-               "reason": "non_trading_day", "count": 0, "tags": {}, "summary": {},
+               "reason": "non_trading_day", "phase": phase, "sig": "", "count": 0,
+               "tags": {}, "summary": {},
                "generated_at": n.isoformat(timespec="seconds"),
                "note": "非交易日不生成当日模拟交易标签"}
         aio.atomic_write_json(OUT, doc)
         _CACHE, _LAST_SIG = doc, ""
         return doc
 
-    sig = _sig()
     with _LOCK:
-        if not force and sig == _LAST_SIG and _CACHE is not None and _CACHE.get("date") == day:
+        if not force and sig == _LAST_SIG and _CACHE is not None \
+                and _CACHE.get("date") == day and _CACHE.get("phase") == phase:
             return _CACHE
+        # 进程重启后仍复用同签名、同阶段的落盘结果，避免旧阶段判断被当成最新
+        if not force:
+            disk = _readj(OUT)
+            if disk and disk.get("date") == day and disk.get("phase") == phase \
+                    and disk.get("sig") == sig and not disk.get("stale"):
+                _CACHE, _LAST_SIG = disk, sig
+                return disk
 
         cache = ref_kline.load_cache()
         scores = ref_kline.universe_scores(day)
@@ -272,11 +297,9 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
             if warn:
                 tags[c6]["warn"] = warn
 
-        hm = n.hour * 60 + n.minute
-        phase = "收盘定格" if hm >= 15 * 60 else ("盘中" if hm >= 9 * 60 + 30 else "盘前")
         doc = {
             "schema": "ai_sim_tags/v1", "ok": True, "date": day, "stale": False,
-            "phase": phase, "count": len(tags), "summary": summary,
+            "phase": phase, "sig": sig, "count": len(tags), "summary": summary,
             "focus_today": focus["today_buy"], "focus_tomorrow": focus["tomorrow_buy"],
             "avoid_tomorrow": focus["tomorrow_sell"],
             "sources": {
@@ -298,33 +321,55 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
         return doc
 
 
-def load(day: Optional[str] = None) -> Dict[str, Any]:
-    """读取标签并做当日硬校验；过期一律清空并置 stale。"""
+def _empty(want: str, reason: str) -> Dict[str, Any]:
+    return {"ok": True, "date": want, "stale": True, "count": 0,
+            "tags": {}, "summary": {k: 0 for k in ORDER},
+            "focus_today": [], "focus_tomorrow": [], "avoid_tomorrow": [],
+            "reason": reason}
+
+
+def load(day: Optional[str] = None, now: Optional[dt.datetime] = None) -> Dict[str, Any]:
+    """读取标签并做当日 + 阶段 + 上游签名三重硬校验；任一不符一律清空并置 stale。"""
+    n = now or _bj_now()
+    want = day or _expected_day(n)
+    if not dc.is_trading_day(want):
+        return _empty(want, "non_trading_day")
     d = _readj(OUT)
-    want = day or _expected_day(_bj_now())
     if not d or d.get("date") != want or d.get("stale"):
-        return {"ok": True, "date": want, "stale": True, "count": 0,
-                "tags": {}, "summary": {k: 0 for k in ORDER},
-                "focus_today": [], "focus_tomorrow": [], "avoid_tomorrow": [],
-                "reason": "stale_or_missing"}
+        return _empty(want, "stale_or_missing")
+    if d.get("phase") != _stage(n):
+        return _empty(want, "phase_mismatch")
+    if d.get("sig") != _sig(n):
+        return _empty(want, "signal_changed")
     return d
 
 
 def tick(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, Any]:
-    """20s 守护循环内调用，内部 120s 节流；异常不影响线上。"""
+    """20s 守护循环 / API 请求内调用：上游或阶段一变即重建，绝不沿用旧判断。"""
     global _LAST_TICK
     n = now or _bj_now()
+    day = _expected_day(n)
+    stage = _stage(n)
     hm = n.hour * 60 + n.minute
-    if not force:
-        if not dc.is_trading_day(n.date().isoformat()) or hm < 9 * 60 + 30:
-            return {"status": "not_due"}
-        if time.time() - _LAST_TICK < 120.0:
-            return {"status": "throttled"}
+    sig = _sig(n)
     try:
-        doc = build(now=n, force=force)
+        if not dc.is_trading_day(day) or hm < 9 * 60 + 30:
+            disk = _readj(OUT)
+            if force or not disk or disk.get("date") != day or disk.get("phase") != stage \
+                    or not disk.get("stale"):
+                build(now=n, force=True)
+            return {"status": "not_due", "date": day}
+        disk = _readj(OUT)
+        need = (force or sig != _LAST_SIG or _CACHE is None or not disk
+                or disk.get("date") != day or disk.get("phase") != stage
+                or disk.get("sig") != sig or disk.get("stale"))
+        if not need:
+            _LAST_TICK = time.time()
+            return {"status": "fresh", "date": day, "phase": stage, "count": disk.get("count")}
+        doc = build(now=n, force=True)
         _LAST_TICK = time.time()
-        return {"status": "ok", "date": doc.get("date"), "count": doc.get("count"),
-                "summary": doc.get("summary")}
+        return {"status": "ok", "date": doc.get("date"), "phase": doc.get("phase"),
+                "count": doc.get("count"), "summary": doc.get("summary")}
     except Exception as e:
         return {"status": "error", "error": "%s: %s" % (type(e).__name__, str(e)[:120])}
 

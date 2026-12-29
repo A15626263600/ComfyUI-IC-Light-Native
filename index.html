@@ -8644,7 +8644,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     }).join('')||'<div class="sim-foot">当日数据未就绪，稍后自动刷新</div>';
     var foot=document.getElementById('simDockFoot');
     if(foot)foot.textContent='口径：'+(INFO.phase||'当日')+' · '+(INFO.date||'—')+' · 全 A '+(INFO.count||0)
-      +' 只逐只标注；点击代码直达所属平台板块（角标为板块编号），依据真实日K四因子与当日落盘信号，仅作观察优先级，不自动交易、不构成投资建议。';
+      +' 只逐只标注；随平台上游同步更新，非当日/过期判断自动清空。点击代码直达所属平台板块（角标为板块编号），依据真实日K四因子与当日落盘信号，仅作观察优先级，不自动交易、不构成投资建议。';
   }
   function initUI(){
     if(document.getElementById('simDock'))return;
@@ -8746,7 +8746,9 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
   window.__aiSim={load:load,paint:paint,info:function(){return INFO;},tag:function(c){return TAGS[c6(c)]||null;}};
   initUI();
   setTimeout(function(){load();paint();},400);
-  setInterval(function(){if(!document.hidden)load();},60000);
+  // 随平台同步更新：20 秒核验上游签名与判定阶段，签名未变不写 DOM
+  setInterval(function(){if(!document.hidden)load();},20000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){window.__simLastLoad=Date.now();load();}});
   try{
     // 只关心新增/移除的个股槽位，不监听全量属性/文本变化，避免被实时轮询不断唤醒
     var mo=new MutationObserver(function(ms){
