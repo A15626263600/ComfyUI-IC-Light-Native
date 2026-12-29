@@ -8663,7 +8663,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
         var sb=document.querySelector('[data-p945-session="'+(rt.key==='pick945'?'0945':'1315')+'"]');
         if(sb)sb.click();
       }
-      setTimeout(function(){
+      function locate(attempt){
         // 仅在当前可见平台内定位，避免命中隐藏平台中的同名代码
         document.querySelectorAll('.sim-jump-hi').forEach(function(e){e.classList.remove('sim-jump-hi')});
         var view=document.querySelector('.platform-view.active')||document,hit=null,i,el,nodes;
@@ -8687,6 +8687,9 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
           host.classList.add('sim-jump-hi');
           setTimeout(function(){host.classList.remove('sim-jump-hi')},2400);
           hint('已定位 '+rt.label+' · '+c);
+        }else if(attempt===1){
+          // 切平台后当日可写层可能异步到达，再等一次再做兜底
+          setTimeout(function(){locate(2)},800);
         }else{
           var opened=false,ov=document.getElementById('detailOverlay');
           if(typeof openDetail==='function'){
@@ -8696,7 +8699,8 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
           hint(opened?('已切换 '+rt.label+' 并打开 '+c+' 详情')
                      :('已切换 '+rt.label+' · '+c+' 为全 A 四因子重点候选，未进入当前在池榜单'));
         }
-      },260);
+      }
+      setTimeout(function(){locate(1)},260);
     }
     dock.addEventListener('click',function(e){
       var f=e.target.closest('[data-sim-filter]');
