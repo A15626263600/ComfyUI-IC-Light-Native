@@ -326,8 +326,8 @@ def _item(p: Dict[str, Any], fac: Dict[str, Any], reasons: List[str], hits: Set[
           risk: Set[str], is_hold: bool) -> Dict[str, Any]:
     c = str(p.get("c"))
     lbc = int(p.get("lbc") or 1)
-    note = ("本地引擎当日研究影子层 · 可解释规则候选（%s）· 非原 06 高胜率模型评分，"
-            "评分/仓位/概率留空" % "、".join(reasons[:4]))
+    note = ("本地引擎当日研究影子层%s · 可解释规则候选（%s）· 非原 06 高胜率模型评分，"
+            "评分/仓位/概率留空" % (" · 财联社涨停池降级源" if p.get("_cls_zbc_flag") else "", "、".join(reasons[:4])))
     if c in hits:
         note += " · 当日AI预测/参考组命中"
     if c in risk:
@@ -339,7 +339,7 @@ def _item(p: Dict[str, Any], fac: Dict[str, Any], reasons: List[str], hits: Set[
         "lbc": lbc,
         "fbt": p.get("fbt"),
         "zbc": int(p.get("zbc") or 0),
-        "hs": round(float(p.get("hs") or 0), 2),
+        "hs": round(float(p["hs"]), 2) if p.get("hs") is not None else None,
         "ltsz": p.get("ltsz"),
         "fund": p.get("fund"),
         "price": round(float(p.get("p") or 0) / 1000.0, 2) if p.get("p") else None,
@@ -380,9 +380,11 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
 
         holds: List[Dict[str, Any]] = []
         watch: List[Dict[str, Any]] = []
+        cls_fallback = src.startswith("cls_")
         for s, p, fac, reasons in ranked:
+            fund_ok = (float(p["fund"]) > 0) if p.get("fund") is not None else cls_fallback
             if (len(holds) < 3 and int(p.get("zbc") or 0) == 0
-                    and float(p.get("fund") or 0) > 0 and int(p.get("lbc") or 1) >= 1):
+                    and fund_ok and int(p.get("lbc") or 1) >= 1):
                 holds.append(_item(p, fac, reasons, hits, risk, True))
             elif len(watch) < 12:
                 watch.append(_item(p, fac, reasons, hits, risk, False))
@@ -396,9 +398,10 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
             "source": "local_engine_shadow",
             "ok": True,
             "generated_at": _iso(now),
-            "note": ("本地引擎当日研究影子层：东财公开涨停池（%s）+ 当日 AI 预测/参考组/08 事件判读"
+            "note": ("本地引擎当日研究影子层：%s公开涨停池（%s）+ 当日 AI 预测/参考组/08 事件判读"
                      "交叉标注，透明规则排序；不改动 12-24 定格档案、核心模型、四因子与任何已落盘名单，"
-                     "评分/仓位/概率留空不臆造，不构成投资建议" % src),
+                     "评分/仓位/概率留空不臆造，不构成投资建议" % (
+                         "财联社（东财降级备胎）" if cls_fallback else "东财", src)),
             "data_source": src,
             "data_warning": err,
             "cycle": _cycle(rows, src, (pool[0] or {}).get("fetched_at")),
@@ -441,8 +444,15 @@ def self_test() -> None:
     for it in (doc["holds"] + doc["watch"]):
         assert it["score"] is None and it["suggested_pos"] is None and it["prob"] is None
     assert len(doc["holds"]) <= 3 and len(doc["watch"]) <= 12
-    print("alpha_shadow self-test OK: date=%s holds=%d watch=%d phase=%s" % (
-        doc["date"], len(doc["holds"]), len(doc["watch"]), doc["cycle"]["phase"]))
+    cls_n = 0
+    if is_trading_day(bj_now().date().isoformat()):
+        cls_pool, cls_src, _ = _fetch_cls_pool(_ymd())
+        assert cls_src == "cls_up_pool_fallback" and cls_pool
+        assert all(len(str(p.get("c") or "")) == 6 and str(p.get("c")).isdigit() for p in cls_pool)
+        assert all(p.get("fund") is None and p.get("hs") is None for p in cls_pool)
+        cls_n = len(cls_pool)
+    print("alpha_shadow self-test OK: date=%s holds=%d watch=%d phase=%s cls_fallback=%d" % (
+        doc["date"], len(doc["holds"]), len(doc["watch"]), doc["cycle"]["phase"], cls_n))
 
 
 if __name__ == "__main__":

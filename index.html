@@ -1765,7 +1765,7 @@ body.learn-open #dataContractBar{visibility:hidden}
 
     var holds=d.holds||[], hh=document.getElementById('alphaHoldHint');
     if(hh)hh.textContent=d.source==='local_engine_shadow'
-      ?('（'+holds.length+'只 · 东财实时涨停池 + 透明规则候选 · 原 06 评分/仓位/概率留空）')
+      ?('（'+holds.length+'只 · '+((String(d.data_source||'').indexOf('cls_')===0)?'财联社涨停池降级源':'东财实时涨停池')+' + 透明规则候选 · 原 06 评分/仓位/概率留空）')
       :(d.source?('（'+holds.length+'只 · 当日保真候选 · 06 评分模型未产出，评分/仓位留空）'):('（'+holds.length+'只 · 高胜率收敛）'));
     var hb=document.getElementById('alphaHolds');
     if(hb)hb.innerHTML=holds.length?holds.map(function(s){
