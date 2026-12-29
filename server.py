@@ -1400,6 +1400,19 @@ def live_store():
     return json_response({"ok": True, "path": "snapshot/live/premarket_review.json", "date": day})
 
 
+@app.route("/api/ext/open-check/rerun", methods=["POST"])
+def open_check_rerun():
+    """触发当日自动重跑（仅缺失时执行，已有当日有效快照绝不覆盖）。"""
+    import engine.auto_rerun as auto_rerun
+    _body = request.get_json(silent=True) or {}
+    _s = str(_body.get("session") or "")
+    res = (auto_rerun.run_session(_s, force=_flag("force", "force"))
+           if _s in ("0945", "1315") else auto_rerun.tick())
+    res["_data_tag"] = data_tag("/api/ext/open-check/rerun", "local_derived",
+                                market_phase(), False)
+    return json_response(res)
+
+
 @app.route("/", defaults={"path": "index.html"})
 @app.route("/<path:path>")
 def gateway(path):
@@ -1661,14 +1674,6 @@ def gateway(path):
     if path == "api/ext/open-check":
         import engine.open_check as open_check
         body = open_check.run(force=_flag("refresh", "force"))
-        body["_data_tag"] = data_tag(path, "local_derived", phase, False)
-        return json_response(body)
-
-    if path == "api/ext/open-check/rerun" and request.method == "POST":
-        import engine.auto_rerun as auto_rerun
-        _s = str((request.get_json(silent=True) or {}).get("session") or "")
-        body = (auto_rerun.run_session(_s, force=_flag("force", "force"))
-                if _s in ("0945", "1315") else auto_rerun.tick())
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
 
