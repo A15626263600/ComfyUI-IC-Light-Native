@@ -3679,8 +3679,14 @@ function setupTimers(){
   (state.timers||[]).forEach(clearInterval);
   state.timers=[
     setInterval(tick,1000),
-    // 行情只在连续竞价时段轮询；静止阶段（盘前/午休/收盘）由阶段切换补一次最终价后静默
-    setInterval(()=>{if(!document.hidden&&!marketPhase().frozen)refreshQuotes()},state.interval*1000),
+    // 盘中按选定频率轮询；静止阶段降为 3 秒一次的「缺口补齐」检查，
+    // 内部已保证已冻结行情不重刷、值未变不写 DOM，补齐后零重绘
+    setInterval(()=>{
+      if(document.hidden)return;
+      const now=Date.now();
+      if(marketPhase().frozen&&now-(state._frozenQuoteAt||0)<3000)return;
+      state._frozenQuoteAt=now;refreshQuotes();
+    },state.interval*1000),
     setInterval(()=>{if(!document.hidden)syncServerClock()},600000),
     // 结构/分钟线只在盘中轮询；收盘静止阶段不再请求，避免把定格数据反复重算
     setInterval(()=>{if(!document.hidden&&!marketPhase().frozen)loadStructure()},30000),
