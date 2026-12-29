@@ -114,7 +114,7 @@ _UPSTREAM_SESSION = requests.Session()
 _UPSTREAM_SESSION.mount("http://", HTTPAdapter(pool_connections=16, pool_maxsize=32, max_retries=0))
 _UPSTREAM_SESSION.mount("https://", HTTPAdapter(pool_connections=16, pool_maxsize=32, max_retries=0))
 _UPSTREAM_SESSION.cookies.set_policy(http.cookiejar.DefaultCookiePolicy(allowed_domains=[]))
-_CLOUD_SEM = threading.BoundedSemaphore(10)
+_CLOUD_SEM = threading.BoundedSemaphore(4)
 _NOISE_QS = {"t", "_", "ts", "time", "timestamp", "_ts", "rand", "sharecode"}
 # 上游并行请求（打开核验的 session/date-gate/manifest 并发发出，首屏契约等待 ≈ 单次上游耗时）
 _EXEC = ThreadPoolExecutor(max_workers=8, thread_name_prefix="upstream")
@@ -697,8 +697,8 @@ def _prewarm_once() -> None:
                     _UPSTREAM_SESSION.close()
                 except Exception:
                     pass
+                # 预热失败不触发全局熔断：避免单次抖动把实时请求全部打回旧快照
                 mark_throttled("prewarm_timeout")
-                mark_cloud_dead(CLOUD_TIMEOUT_RETRY_SEC)
                 break
             except Exception:
                 mark_throttled("prewarm_error")
@@ -718,10 +718,11 @@ def _prewarm_once() -> None:
                     continue  # 上游旧节点：不用旧值覆盖缓存，下轮再试
             obj["_data_tag"] = data_tag(p, "cloud", phase, False, obj)
             _pol = router.policy(p)
-            ttl = (30.0 if p == "api/enhance/health"
-                   else (300.0 if phase["frozen"] else float(_pol.get("ttl", 15.0))))
+            ttl = (60.0 if p == "api/enhance/health"
+                   else (300.0 if phase["frozen"] else max(45.0, float(_pol.get("ttl", 15.0)))))
             ckey = "resp|" + p + "|" + phase["data_date"] + "|" + str(phase["frozen"]) + "|"
             _cache_put(ckey, obj, ttl)
+            time.sleep(0.35)   # 串行节流，避免并发冲击上游导致 ReadTimeout
         except Exception:
             continue
 
@@ -732,17 +733,18 @@ def _prewarm_loop() -> None:
             _prewarm_once()
         except Exception:
             pass
-        time.sleep(15.0)
+        time.sleep(30.0)
 
 
 def _serve_versioned_cached(fb: Response, ckey: str, ttl: float) -> Response:
-    """版本化镜像兜底结果：解析后写缓存（下次同 key 直接命中），解析失败原样返回。"""
+    """版本化镜像兜底结果：仅在无有效云端缓存时做 2 秒防抖缓存，绝不覆盖已成功透传的最新缓存。"""
     try:
         obj = json.loads(fb.get_data(as_text=True))
         if isinstance(obj, dict):
             obj["_data_tag"]["cache"] = "miss"
-            # 兜底快照只做 2 秒防抖缓存：绝不把旧数据按 300s 缓存，下次请求即重试云端
-            _cache_put(ckey, obj, min(ttl, 2.0))
+            if opt.cache_get(ckey) is None:
+                # 兜底快照只做 2 秒防抖缓存：绝不把旧数据按 300s 缓存，下次请求即重试云端
+                _cache_put(ckey, obj, min(ttl, 2.0))
             return json_response(obj, 200)
     except Exception:
         pass
@@ -775,11 +777,13 @@ def cloud_first(path: str, phase: Dict[str, Any]) -> Response:
     if key_snapshot:
         ttl = 300.0 if phase["frozen"] else 60.0
     elif clean_path == "api/enhance/health":
-        ttl = 30.0
+        ttl = 60.0
     elif phase["frozen"]:
         ttl = float(_pol.get("frozen_ttl", 300.0))
     else:
         ttl = float(_pol.get("ttl", 15.0))
+    if clean_path in _PREWARM_PATHS and not phase["frozen"]:
+        ttl = max(ttl, 45.0)
     # M-20261225-06 缓存键归一：前端防缓存参数（?t=/?_=/?ts= 等）不参与键，
     # 否则每次轮询都是新键→永远 miss→请求全部打到上游（旧版就是因此在 12-24 午后雪崩熔断）
     try:
