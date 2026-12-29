@@ -3203,19 +3203,34 @@ function scoreStock(x){x.calc=computeProb(x);if(x.calc)x.calc.expVal=evOf(x);ret
 
 /* ===== 腾讯 1 秒实时行情（JSONP 分批并发） ===== */
 function updateQuotesFromScript(codes){
+  // 统一补齐市场前缀：上游部分源（如 prevLadder）给出纯 6 位代码，
+  // 若直接请求 qt.gtimg.cn?q=600293 会返回 v_sh600293 而永远对不上 v_600293，
+  // 导致这些票被判为「缺行情」并每 3 秒无限重试、整页重排（页面持续跳动的根因之一）。
+  const syms=[],map={};
+  (codes||[]).forEach(code=>{
+    const c=String(code||'').replace(/\D/g,'').slice(-6);
+    if(c.length!==6)return;
+    const sym=(c.charAt(0)==='6'?'sh':('489'.indexOf(c.charAt(0))>=0?'bj':'sz'))+c;
+    if(!map[sym])map[sym]=[];
+    if(map[sym].indexOf(code)<0)map[sym].push(code);
+    if(syms.indexOf(sym)<0)syms.push(sym);
+  });
+  if(!syms.length)return Promise.resolve();
   return new Promise((resolve)=>{
-    if(!codes.length){resolve();return}
     const s=document.createElement('script');let done=false;
     const finish=()=>{if(done)return;done=true;s.remove();resolve()};
-    s.src='https://qt.gtimg.cn/q='+codes.join(',')+'&_='+Date.now();
+    s.src='https://qt.gtimg.cn/q='+syms.join(',')+'&_='+Date.now();
     s.onload=finish;s.onerror=finish;document.head.appendChild(s);
     setTimeout(finish,4000);
   }).then(()=>{
-    codes.forEach(code=>{const raw=window['v_'+code];if(!raw)return;const f=String(raw).split('~');if(f.length<50)return;
+    syms.forEach(sym=>{
+      const raw=window['v_'+sym];if(!raw)return;const f=String(raw).split('~');if(f.length<50)return;
       const nm=String(f[1]||'').trim();
-      state.quotes[code]={name:nm,price:num(f[3]),prevClose:num(f[4]),open:num(f[5]),volume:num(f[6]),time:f[30],change:num(f[31]),pct:num(f[32]),high:num(f[33]),low:num(f[34]),amountWan:num(f[37]),turnover:num(f[38]),pe:num(f[39]),amplitude:num(f[43]),floatCap:num(f[44]),totalCap:num(f[45]),pb:num(f[46]),limitUp:num(f[47]),limitDown:num(f[48]),volumeRatio:num(f[49]),bid1:num(f[9]),bid1Vol:num(f[10]),ask1:num(f[19]),ask1Vol:num(f[20])};
-      const q=state.quotes[code],h=state.history[code]||(state.history[code]=[]),ts=Date.now();
+      const q={name:nm,price:num(f[3]),prevClose:num(f[4]),open:num(f[5]),volume:num(f[6]),time:f[30],change:num(f[31]),pct:num(f[32]),high:num(f[33]),low:num(f[34]),amountWan:num(f[37]),turnover:num(f[38]),pe:num(f[39]),amplitude:num(f[43]),floatCap:num(f[44]),totalCap:num(f[45]),pb:num(f[46]),limitUp:num(f[47]),limitDown:num(f[48]),volumeRatio:num(f[49]),bid1:num(f[9]),bid1Vol:num(f[10]),ask1:num(f[19]),ask1Vol:num(f[20])};
+      const h=state.history[sym]||(state.history[sym]=[]),ts=Date.now();
       if(q.price>0){if(h.length&&h[h.length-1][0]===ts)h[h.length-1]=[ts,q.price];else h.push([ts,q.price]);if(h.length>600)h.shift()}
+      (map[sym]||[]).forEach(code=>{state.quotes[code]=q;state.history[code]=h});
+      state.quotes[sym]=q;
     });
   });
 }
