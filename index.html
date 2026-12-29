@@ -5626,7 +5626,7 @@ function p945FetchLatest(){
   if(state.p945Fetching)return;
   state.p945Fetching=true;
   const sc=APP_SC?'?sharecode='+encodeURIComponent(APP_SC):'';
-  Promise.allSettled([
+  return Promise.allSettled([
     fetch('data/pick945.json'+sc,{cache:'no-store'}).then(r=>r.ok?r.json():null),
     fetch('data/pick945_validation.json'+sc,{cache:'no-store'}).then(r=>r.ok?r.json():null),
     fetch('data/pick1315.json'+sc,{cache:'no-store'}).then(r=>r.ok?r.json():null),
@@ -5697,21 +5697,19 @@ function p945MaybeAuto(){
   if(state.mode!=='live'||!state.universe.length||!Object.keys(state.quotes).length)return;
   const day=todayStr(),hm=bjHM();
   if(!isTradingDay(day))return;
-  // 09:45 快照：此前只靠手动生成，导致每天停留在旧日期。现改为交易日盘中若无当日快照则自动补生成一次。
-  // 9:35–13:15 之间补生成 0945，用当前实时数据；一旦留痕当日不再改写。
-  if(hm>=9*60+45&&hm<13*60+15){
-    const d=state.p945Data;
-    if(!state.p945AutoTried945&&!(d&&!d.pending&&(d.dates||[]).includes(day))){
-      state.p945AutoTried945=true;p945Generate('0945',false);return;
-    }
-  }
-  // 13:15 快照：13:15–15:00 若当日缺失则生成一次
-  if(hm>=13*60+15&&hm<=15*60){
-    const d=state.p1315Data;
-    if(!state.p945AutoTried1315&&!(d&&!d.pending&&(d.dates||[]).includes(day))){
+  // 先拉服务端当日可写层：已有当日留痕则直接采用，绝不重复生成覆盖；
+  // 盘中 09:45 / 13:15 及收盘定格兜底窗口内，若当日快照仍缺失才自动生成一次。
+  const okDay=d=>!!(d&&!d.pending&&(d.dates||[]).includes(day)&&!((d._veto||{}).stale));
+  const need945=hm>=9*60+45&&hm<=15*60+30&&!state.p945AutoTried945&&!okDay(state.p945Data);
+  const need1315=hm>=13*60+15&&hm<=15*60+30&&!state.p945AutoTried1315&&!okDay(state.p1315Data);
+  if(!need945&&!need1315)return;
+  Promise.resolve(p945FetchLatest()).then(()=>{
+    if(need945&&!state.p945AutoTried945&&!okDay(state.p945Data)){
+      state.p945AutoTried945=true;p945Generate('0945',false);
+    }else if(need1315&&!state.p945AutoTried1315&&!okDay(state.p1315Data)){
       state.p945AutoTried1315=true;p945Generate('1315',false);
     }
-  }
+  });
 }
 function p945Pct(v){return (num(v)>=0?'+':'')+(num(v)*100).toFixed(2)+'%'}
 function p945ValidationHTML(recs,fallback,label){

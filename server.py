@@ -890,8 +890,9 @@ def cloud_first(path: str, phase: Dict[str, Any]) -> Response:
     # 避免 13:15 到点已产出却因瞬时高并发超时回落到旧定格快照
     key_snapshot = clean_path in ("data/pick945.json", "data/pick1315.json")
     _pol = router.policy(clean_path)
-    if key_snapshot:
-        ttl = 300.0 if phase["frozen"] else 60.0
+    if key_snapshot or clean_path == "data/premarket_review.json":
+        # 盘中选股 / 盘前复查：及时反映当日新产出，短缓存 + 单飞合并防并发
+        ttl = 60.0 if phase["frozen"] else 20.0
     elif clean_path == "api/enhance/health":
         ttl = 60.0
     elif phase["frozen"]:
@@ -932,6 +933,44 @@ def _autogen_picks_path(path: str) -> Optional[str]:
     return os.path.join(SNAP, "autogen", name) if name else None
 
 
+# 当日可写层：只承载盘中选股 / 盘前复查等按交易日刷新的新产出，
+# 与 snapshot/mirror/ 42 份只读定格、49 份定格哈希完全隔离。
+LIVE_OVERLAY_MAP = {
+    "data/pick945.json": ("snapshot/autogen/pick945.json", "local_autogen", "latest_date", "pick945"),
+    "data/pick1315.json": ("snapshot/autogen/pick1315.json", "local_autogen", "latest_date", "pick1315"),
+    "data/premarket_review.json": ("snapshot/live/premarket_review.json", "local_live", "date", "premarket_review"),
+}
+
+
+def _live_overlay(clean_path: str, phase: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """读取当日真实可写层；日期不符或已标 stale 一律拒绝，绝不拿旧日期冒充。"""
+    ent = LIVE_OVERLAY_MAP.get(clean_path)
+    if not ent:
+        return None
+    rel, source, dkey, key = ent
+    fp = os.path.join(BASE_DIR, rel)
+    if not os.path.isfile(fp):
+        return None
+    try:
+        obj = json.loads(_read_bytes(fp).decode("utf-8"))
+    except Exception:
+        return None
+    if not isinstance(obj, dict) or str(obj.get(dkey) or "") != phase["data_date"]:
+        return None
+    if (obj.get("_veto") or {}).get("stale"):
+        return None
+    if clean_path.startswith("data/pick") and not isinstance(obj.get("picks"), list):
+        return None
+    obj = dict(obj)
+    day = phase["data_date"]
+    obj["_veto"] = {"stale": False, "status": "ok", "date": day, "expected": day,
+                    "key": key, "checked": True}
+    obj["_data_tag"] = data_tag(clean_path, source, phase, False, obj)
+    obj["_data_tag"]["cache"] = source
+    obj["_data_tag"]["overlay"] = rel
+    return obj
+
+
 def _local_picks_snapshot(path: str, phase: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """09:45/13:15 当日自动补生成留痕：云端不可达且无当日云端缓存时，优先于上一交易日旧定格。"""
     sp = _autogen_picks_path(path)
@@ -968,7 +1007,14 @@ def _serve_local_mirror(path: str, clean_path: str, phase: Dict[str, Any], ttl: 
                 obj, _ = enhance_fallback.ensure_comp(obj)
             elif clean_path == "api/enhance/health":
                 obj = enhance_fallback.patch_health(obj)
-            obj["_data_tag"] = data_tag(path, "local_mirror", phase, False, obj)
+            tag = data_tag(path, "local_mirror", phase, False, obj)
+            live = None
+            if tag.get("data_date") != phase["data_date"]:
+                live = _live_overlay(clean_path, phase)
+            if live is not None:
+                _cache_put(ckey, live, ttl)
+                return json_response(live, 200)
+            obj["_data_tag"] = tag
             obj["_data_tag"]["cache"] = "miss"
             _cache_put(ckey, obj, ttl)
             return json_response(obj, 200)
@@ -1281,6 +1327,23 @@ def picks_store():
     opt.cache_clear()
     return json_response({"ok": True, "path": "snapshot/autogen/" + fname, "session_code": sc,
                           "latest_date": day, "picks": len(picks)})
+
+
+@app.route("/api/live/store", methods=["POST"])
+def live_store():
+    """盘前复查等当日可写层刷新：仅接收当日真实数据，42/42 只读镜像保持不变。"""
+    body = request.get_json(silent=True) or {}
+    if not isinstance(body, dict) or str(body.get("kind") or "") != "premarket_review":
+        return json_response({"ok": False, "error": "invalid_kind"}, 400)
+    day = market_phase()["data_date"]
+    doc = body.get("document")
+    if not isinstance(doc, dict) or str(doc.get("date") or "") != day:
+        return json_response({"ok": False, "error": "date_mismatch", "expected": day}, 400)
+    fp = os.path.join(SNAP, "live", "premarket_review.json")
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    atomic_io.atomic_write_json(fp, doc)
+    opt.cache_clear()
+    return json_response({"ok": True, "path": "snapshot/live/premarket_review.json", "date": day})
 
 
 @app.route("/", defaults={"path": "index.html"})
