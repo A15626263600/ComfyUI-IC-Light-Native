@@ -16,5 +16,6 @@ data/enhance_comp_llm_fail.json
 data/cloud_lastgood/
 data/cloud_timeout.log
 data/cloud_sync_status.json
+data/quant_research/
 logs/
 snapshot/autogen/
