@@ -1,6 +1,6 @@
 {
   "title": "13:15 多梯队 AI 选股",
-  "updated_at": "2026-12-29T06:32:49.656Z",
+  "updated_at": "2026-12-29T06:34:45.204Z",
   "session_code": "1315",
   "cutoff": "13:15",
   "model_version": "1.0.0",
@@ -8,59 +8,59 @@
   "dates": [
     "2026-12-29"
   ],
-  "session": "页面自动生成（北京 14:32:49）",
-  "quote_time": "20261229143248",
+  "session": "页面自动生成（北京 14:34:45）",
+  "quote_time": "20261229143443",
   "picks": [
     {
       "code": "sz002553",
       "name": "南方精工",
       "price_at_pick": 16.41,
-      "prob": 31.98,
+      "prob": 31.95,
       "bucket": "trend",
       "bucket_name": "趋势股",
       "candidate_count": 104,
       "clean_count": 104,
       "is_yiziban": false,
-      "quote_time": "20261229143239",
+      "quote_time": "20261229143433",
       "reason": "趋势股 · 32.0% 条件上涨概率 · 连涨形态与资金结构驱动 · 封板状态、量比"
     },
     {
       "code": "sh605011",
       "name": "杭州热电",
-      "price_at_pick": 15.86,
-      "prob": 68.04,
+      "price_at_pick": 15.85,
+      "prob": 68.03,
       "bucket": "first",
       "bucket_name": "首板",
       "candidate_count": 36,
       "clean_count": 36,
       "is_yiziban": false,
-      "quote_time": "20261229143248",
+      "quote_time": "20261229143442",
       "reason": "首板 · 68.0% 条件上涨概率 · 模型置信度 18% · "
     },
     {
       "code": "sh600868",
       "name": "梅雁吉祥",
-      "price_at_pick": 2.82,
-      "prob": 49.18,
+      "price_at_pick": 2.83,
+      "prob": 49.26,
       "bucket": "b2",
       "bucket_name": "二板",
       "candidate_count": 5,
       "clean_count": 5,
       "is_yiziban": false,
-      "quote_time": "20261229143245",
-      "reason": "二板 · 49.2% 条件上涨概率 · 模型置信度 12% · "
+      "quote_time": "20261229143442",
+      "reason": "二板 · 49.3% 条件上涨概率 · 模型置信度 12% · "
     },
     {
       "code": "sz002212",
       "name": "天融信",
       "price_at_pick": 10.25,
-      "prob": 62.28,
+      "prob": 62.32,
       "bucket": "b3",
       "bucket_name": "三板",
       "candidate_count": 1,
       "clean_count": 1,
       "is_yiziban": false,
-      "quote_time": "20261229143245",
+      "quote_time": "20261229143442",
       "reason": "三板 · 62.3% 条件上涨概率 · 模型置信度 16% · 封单强度"
     },
     {
@@ -73,7 +73,7 @@
       "candidate_count": 12,
       "clean_count": 12,
       "is_yiziban": false,
-      "quote_time": "20261229143245",
+      "quote_time": "20261229143439",
       "reason": "[object Object] 板块龙头 · 主线共振 0 · 31.2% 条件上涨概率"
     }
   ],

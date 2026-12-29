@@ -1859,7 +1859,7 @@ body.learn-open #dataContractBar{visibility:hidden}
         '<span class="badge">'+(s.lbc?(s.lbc+'板'):'—')+'</span><span class="score">'+(s.score!=null?s.score:'-')+'</span></div>'+
         '<div class="meta">板块 '+(s.board||'-')+' · 封单比 '+(s.seal_strength!=null?s.seal_strength:'-')+' · 炸板 '+(s.zbc!=null?s.zbc:'-')+' · 换手 '+(s.hs!=null?Number(s.hs).toFixed(1)+'%':'-')+'</div>'+
         '<div class="fac">'+ftext(s.factor_detail)+'</div>'+
-        '<div class="a-cg">'+(window.__conceptHTML?window.__conceptHTML(s.code):'')+'</div>'+
+        '<div class="a-cg">'+(window.__qtLive?window.__qtLive.html(s.code):(window.__conceptHTML?window.__conceptHTML(s.code):''))+'</div>'+
         '<div class="dec">'+(s.note?s.note:'✓ 模型决策：持仓 · 建议仓位 '+pct(s.suggested_pos))+'</div>'+choice(s.code,'持有')+'</div>';
     }).join(''):'<div class="a-empty">今日无持仓信号（周期或评分未达标，保持空仓）</div>';
 
@@ -1867,8 +1867,9 @@ body.learn-open #dataContractBar{visibility:hidden}
     if(wb)wb.innerHTML=watch.length?
       '<table class="a-tbl"><thead><tr><th>代码</th><th>名称</th><th>连板</th><th>评分</th><th>板块</th><th>模型决策</th><th>我的决策</th></tr></thead><tbody>'+
       watch.map(function(s){return '<tr><td class="mono">'+(s.code||'')+'</td><td>'+(s.name||'')+'</td><td>'+(s.lbc?(s.lbc+'板'):'—')+'</td>'+
-        '<td class="score-w">'+(s.score!=null?s.score:'-')+'</td><td>'+(s.board||'-')+'</td><td class="obs">观察 · 等确定性买点</td><td>'+choice(s.code,'空仓')+'</td></tr><tr class="a-cgrow"><td colspan="7">'+(window.__conceptHTML?window.__conceptHTML(s.code):'')+'</td></tr>'}).join('')+
+        '<td class="score-w">'+(s.score!=null?s.score:'-')+'</td><td>'+(s.board||'-')+'</td><td class="obs">观察 · 等确定性买点</td><td>'+choice(s.code,'空仓')+'</td></tr><tr class="a-cgrow"><td colspan="7">'+(window.__qtLive?window.__qtLive.html(s.code):(window.__conceptHTML?window.__conceptHTML(s.code):''))+'</td></tr>'}).join('')+
       '</tbody></table>':'<div class="a-empty">暂无观察标的</div>';
+    if(window.__qtLive)window.__qtLive.kick();
 
     var n=st.n||0, sb=document.getElementById('alphaStats');
     if(sb)sb.innerHTML=
@@ -2834,7 +2835,7 @@ window.__qtLive=(function(){
   function c6(code){return String(code||'').replace(/\D/g,'').slice(-6);}
   function sym(code){var c=c6(code);if(c.length!==6)return '';if(c.charAt(0)==='6')return 'sh'+c;if('489'.indexOf(c.charAt(0))>=0)return 'bj'+c;return 'sz'+c;}
   function isFrozen(){try{if(typeof marketPhase==='function')return !!marketPhase().frozen;}catch(e){}return window.__MARKET_FROZEN__===true;}
-  function qRootSel(){return '.hg-ov.open [data-qt], #pf-quant .qc-extra [data-qt]';}
+  function qRootSel(){return '.hg-ov.open [data-qt], #pf-quant .qc-extra [data-qt], #pf-alpha .a-cg [data-qt], #pf-alpha .a-cgrow [data-qt]';}
   function codesInDom(){
     var seen={},out=[];
     document.querySelectorAll(qRootSel()).forEach(function(el){
