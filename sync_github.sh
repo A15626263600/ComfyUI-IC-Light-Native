@@ -11,6 +11,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ACTION="${1:-status}"
 REPO_URL="${GITHUB_REPO:-$(git config --get remote.origin.url || true)}"
+# 脱敏：禁止把带令牌的 remote 地址写回 .git/config 或打印到日志
+case "$REPO_URL" in
+  https://*@github.com/*) REPO_URL="https://github.com/${REPO_URL#https://*@github.com/}" ;;
+esac
 BRANCH="${GITHUB_BRANCH:-workbuddy-v39}"
 
 do_push(){
@@ -62,7 +66,7 @@ PY
     else
       echo "[sync] 本地自动同步已启动，每 15 秒检查变更（Ctrl+C 退出）"
       while true; do
-        if [ -n "$(git status --porcelain)" ]; then
+        if [ -n "$(git status --porcelain 2>/dev/null || true)" ]; then
           sleep 20   # 防抖：等待连续写入结束
           do_push
         fi
