@@ -567,6 +567,15 @@ def local_mirror_contract_view(contract: Dict[str, Any]) -> Dict[str, Any]:
     v["cloud_reachable"] = False
     v["upstream_removed"] = True
     v["mirror_check"] = mc
+    # 本地镜像模式：时段与校时以服务端按北京时间实时计算的 phase 为准，不用镜像里旧 session 的定格时刻
+    ph = contract.get("phase") or {}
+    if ph:
+        v["phase_label"] = ph.get("label", v.get("phase_label"))
+        v["frozen"] = ph.get("frozen", v.get("frozen"))
+        v["clock"] = ph.get("clock", v.get("clock"))
+        v["freeze_at"] = ph.get("freeze_at", v.get("freeze_at"))
+        v["data_date"] = ph.get("data_date", v.get("data_date"))
+        v["next_update"] = ph.get("next_update", v.get("next_update"))
     v["verdict"] = (
         f"本地镜像 {mc['checked']}/{mc['total']} 份 SHA-256 全匹配 · 本地引擎研判正常 · 上游已彻底断开"
         if mc["ok"] else
