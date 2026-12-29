@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "trading_day": true,
+  "data_date": "2026-12-29",
+  "checked_at": "2026-12-29T15:47:12+08:00",
+  "phase_hm": 947,
+  "items": [
+    {
+      "key": "premarket_review",
+      "path": "snapshot/mirror/data/premarket_review.json",
+      "date": "2026-12-29",
+      "expected": "2026-12-29",
+      "due": "08:45",
+      "status": "fresh"
+    },
+    {
+      "key": "pick945",
+      "path": "snapshot/autogen/pick945.json",
+      "date": "2026-12-29",
+      "expected": "2026-12-29",
+      "due": "09:45",
+      "status": "fresh"
+    },
+    {
+      "key": "ai_forecast",
+      "path": "data/ai_forecast.json",
+      "date": "2026-12-29",
+      "expected": "2026-12-29",
+      "due": "09:50",
+      "status": "fresh"
+    },
+    {
+      "key": "alpha_shadow",
+      "path": "data/alpha_shadow.json",
+      "date": "2026-12-29",
+      "expected": "2026-12-29",
+      "due": "09:35",
+      "status": "fresh"
+    },
+    {
+      "key": "event_risk",
+      "path": "data/event_risk.json",
+      "date": "2026-12-29",
+      "expected": "2026-12-29",
+      "due": "09:35",
+      "status": "fresh"
+    },
+    {
+      "key": "pick1315",
+      "path": "snapshot/autogen/pick1315.json",
+      "date": "2026-12-29",
+      "expected": "2026-12-29",
+      "due": "13:15",
+      "status": "fresh"
+    },
+    {
+      "key": "daily_verification",
+      "path": "snapshot/data/daily_verification.json",
+      "date": "2026-12-29",
+      "expected": "2026-12-29",
+      "due": "15:12",
+      "status": "fresh"
+    }
+  ],
+  "stale": [],
+  "auto_rerun": [],
+  "rule": "禁止旧数据当新数据：应展示交易日数据必须为当日；缺失/旧日期一律标 stale 并触发自动重跑，绝不冒充"
+}
