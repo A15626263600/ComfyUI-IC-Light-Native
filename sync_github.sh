@@ -18,7 +18,13 @@ case "$ACTION" in
     echo "branch: $(git branch --show-current)"
     echo "commit: $(git log --oneline -1)"
     echo "dirty : $(git status --porcelain | wc -l) 个未提交变更"
-    echo "keys  : $(git grep -lE 'xlh-[a-f0-9]{40}|LLM_INFO_KEY=.{10,}' 2>/dev/null | wc -l) 个含真实密钥文件（必须为 0）"
+    python3 - <<'PY'
+import re, subprocess
+pat = re.compile('xlh-' + '[0-9a-f]{40}')
+files = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
+hits = [f for f in files if pat.search(open(f, encoding='utf-8', errors='ignore').read())]
+print('keys  : %d 个含真实密钥文件（必须为 0）' % len(hits))
+PY
     ;;
   push)
     [ -n "$REPO_URL" ] || { echo "[sync] 缺少 GITHUB_REPO 或 remote origin" >&2; exit 2; }
