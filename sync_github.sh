@@ -10,7 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ACTION="${1:-status}"
 REPO_URL="${GITHUB_REPO:-$(git config --get remote.origin.url || true)}"
-BRANCH="${GITHUB_BRANCH:-main}"
+BRANCH="${GITHUB_BRANCH:-workbuddy-v39}"
 
 case "$ACTION" in
   status)
