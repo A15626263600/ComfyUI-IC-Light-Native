@@ -9,6 +9,26 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="连板量化作战台">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>
+/* 稳屏基线：DOM 幂等写入守卫。
+   全平台多个实时定时器会按固定节拍覆写行情/评分/标签；若值未变也写入，
+   会持续触发样式重算与 MutationObserver 级联，造成页面闪烁、跳动。
+   这里仅在值真正变化时写入，语义完全等价、零算法改动。 */
+(function(){
+  try{
+    var d=Object.getOwnPropertyDescriptor(Element.prototype,'className');
+    if(d&&d.set)Object.defineProperty(Element.prototype,'className',{
+      configurable:true,enumerable:d.enumerable,get:d.get,
+      set:function(v){if(this.className===v)return;d.set.call(this,v)}
+    });
+    var n=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
+    if(n&&n.set)Object.defineProperty(Node.prototype,'textContent',{
+      configurable:true,enumerable:n.enumerable,get:n.get,
+      set:function(v){if(this.textContent===v)return;n.set.call(this,v)}
+    });
+  }catch(e){}
+})();
+</script>
 <title>连板量化作战台 · 九平台交换版</title>
 <style>
 :root{--bg:#0b0f17;--panel:#121824;--panel2:#161e2c;--line:#253044;--ink:#eef3fb;--sub:#8e9bb1;--muted:#66758d;--accent:#7c9cff;--accent2:#a78bfa;--up:#f06464;--down:#2fc586;--amber:#f2b65c;--shadow:0 18px 50px rgba(0,0,0,.28)}
@@ -239,9 +259,11 @@ body.learn-open #dataContractBar{visibility:hidden}
 /* ===================== V2 多平台交换台 ===================== */
 :root{--c-war:#f06464;--c-theme:#7c9cff;--c-fund:#f2b65c;--c-ai:#a78bfa;--c-quant:#4fd1c5;--c-picks:#facc15;--c-alpha:#ff8a5c;--c-lowdig:#3ddc97;--c-event:#f472b6;--c-allpicks:#38bdf8}
 .platform-view{display:none}
-.platform-view.active{display:block;animation:pvIn .28s ease both}
-@keyframes pvIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.platform-view.active{display:block;animation:pvIn .18s ease both}
+@keyframes pvIn{from{opacity:.72}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.platform-view.active{animation:none}}
+/* 首屏异步回填预留高度，避免数据到达时整页上跳 */
+.kpis{min-height:76px}.ai-overview{min-height:132px}.statusline{min-height:28px}
 
 /* 平台交换栏 */
 .pbar{position:sticky;top:0;z-index:45;margin:0 0 16px;padding:12px 13px 13px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,rgba(19,26,40,.98),rgba(12,17,28,.98));box-shadow:0 16px 44px rgba(0,0,0,.42);backdrop-filter:blur(14px)}
@@ -3630,7 +3652,11 @@ function tick(){
   $('#date').textContent=d.getUTCFullYear()+'年'+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日 '+W[d.getUTCDay()];
   // 阶段切换（如 11:30 午休、15:00 收盘）时立即更新状态文案，不必等下一次轮询
   const ph=marketPhase();
-  if(state.lastPhase!==ph.id){state.lastPhase=ph.id;state.frozenKey='';updateMode();updateQuoteClockOnly();}
+  if(state.lastPhase!==ph.id){
+    state.lastPhase=ph.id;state.frozenKey='';updateMode();updateQuoteClockOnly();
+    // 跨越开盘/午休/收盘等阶段时补一次最终价同步，此后静止阶段不再高频轮询
+    try{refreshQuotes()}catch(e){}
+  }
 }
 async function refreshNow(){
   if(state.busy||state._healing)return;
@@ -3648,13 +3674,14 @@ function setupTimers(){
   (state.timers||[]).forEach(clearInterval);
   state.timers=[
     setInterval(tick,1000),
-    setInterval(()=>{if(!document.hidden)refreshQuotes()},state.interval*1000),
+    // 行情只在连续竞价时段轮询；静止阶段（盘前/午休/收盘）由阶段切换补一次最终价后静默
+    setInterval(()=>{if(!document.hidden&&!marketPhase().frozen)refreshQuotes()},state.interval*1000),
     setInterval(()=>{if(!document.hidden)syncServerClock()},600000),
     // 结构/分钟线只在盘中轮询；收盘静止阶段不再请求，避免把定格数据反复重算
     setInterval(()=>{if(!document.hidden&&!marketPhase().frozen)loadStructure()},30000),
     // 东财实时涨停池 lbc：盘中每 60 秒刷新一次今日连板层级，静止阶段不请求
     setInterval(()=>{if(!document.hidden&&!marketPhase().frozen)loadBoardTruth()},60000),
-    setInterval(()=>{if(!document.hidden){renderOverviewAI();renderSectionAI();renderKpis()}},30000),
+    setInterval(()=>{if(!document.hidden&&!marketPhase().frozen){renderOverviewAI();renderSectionAI();renderKpis()}},30000),
     setInterval(()=>{if(!document.hidden&&!marketPhase().frozen)loadMinuteHistory()},45000),
     // 【盘前备用方案】闸门拦截（数据暂未就绪/接口临时不可用）时每 20 秒强制重试拉取：
     // 强制请求会触发服务端 date-gate refresh=1 → 自愈 repair 重建当日快照；一旦核准恢复，
@@ -5678,6 +5705,11 @@ function p945FetchLatest(){
     if(c.status==='fulfilled'&&c.value)state.p1315Data=c.value;
     if(d.status==='fulfilled'&&d.value)state.p1315Validation=d.value;
     state.p945Fetching=false;
+    // 内容签名未变时不重绘：盘中新产出仍会即时带出，静止阶段不再无谓闪动
+    let sig='';try{sig=JSON.stringify([a.value,b.value,c.value,d.value])}catch(e){sig=String(Date.now())}
+    const changed=sig!==state._p945Sig;
+    state._p945Sig=sig;
+    if(!changed)return;
     if(state.platform==='picks')p945Render();
     const pickCodes=[...(a.value&&a.value.picks?a.value.picks:[]),...(c.value&&c.value.picks?c.value.picks:[])]
       .map(x=>x&&x.code).filter(x=>x&&!state.quotes[x]);
@@ -6232,10 +6264,15 @@ function liveTick(){
     else if(p==='ai')liveAI();
     else if(p==='quant')liveQuant();
   }catch(e){}
-  // 排名/概率变化后，30 秒做一次整表重排（保持排序自洽，又不每秒重建）
-  if(Date.now()-(state._lastReRank||0)>30000&&(p==='quant'||p==='theme')){
+  // 排名/概率变化后，30 秒做一次整表重排；静止阶段与排序未变时跳过，避免整表闪动
+  if(!marketPhase().frozen&&Date.now()-(state._lastReRank||0)>30000&&(p==='quant'||p==='theme')){
     state._lastReRank=Date.now();
-    if(p==='quant')renderRank();
+    if(p==='quant'){
+      try{
+        const sig=rankList().map(o=>o.x.code).join(',');
+        if(sig!==state._lastRankSig){state._lastRankSig=sig;renderRank()}
+      }catch(e){renderRank()}
+    }
   }
 }
 
@@ -6298,8 +6335,8 @@ bindPlatforms();
 // 若 URL 带 #p-xxx，则尊重哈希直达，避免启动时又被强制切回作战台。
 const initialPlatform=location.hash.replace('#p-','');
 switchPlatform(PFMAP[initialPlatform]?initialPlatform:'war',true);
-// 独立兜底实时循环（页面隐藏或收盘静止阶段暂停）
-setInterval(()=>{if(!document.hidden&&!marketPhase().frozen)liveTick()},Math.max(1000,state.interval*1000));
+// 独立兜底实时循环（页面隐藏或收盘静止阶段暂停；与 refreshQuotes 错峰，避免同帧双驱动）
+setInterval(()=>{if(!document.hidden&&!marketPhase().frozen)liveTick()},Math.max(2000,state.interval*1000));
 setInterval(()=>{if(!document.hidden&&!marketPhase().frozen&&state.platform==='ai'&&Date.now()-state.lastDeep>15000)renderAI()},15000);
 
 /* ==================================================================
@@ -6704,9 +6741,9 @@ function bindTrend(){
     try{renderRank()}catch(e){}
     toast(to.checked?'全部个股榜已切换为仅看 AI 趋势精选':'已恢复全量榜');
   };
-  // 20 秒重算一次完整卡片（验证条件、主线分散、策略适配随结构刷新）
+  // 20 秒重算一次完整卡片（仅盘中；静止阶段定格，不反复重算导致页面跳动）
   setInterval(()=>{
-    if(document.hidden)return;
+    if(document.hidden||marketPhase().frozen)return;
     if(state.platform==='ai'||state.platform==='quant'){
       trendEngine(true);
       if(state.platform==='ai')renderTrendAI();else renderTrendQuant();
