@@ -67,8 +67,11 @@ def gzip_response(resp):
     return resp
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SNAP = os.path.join(BASE_DIR, "snapshot")
-UPSTREAM = "https://ad21246455b7cdb4d.app.workbuddy.host"
-SHARECODE = "5LR5666FEM"
+# 上游原平台已彻底移除：全量数据镜像落盘于 snapshot/mirror/，运行时零外网上游请求
+UPSTREAM = ""
+SHARECODE = ""
+LOCAL_MIRROR_ONLY = True
+MIRROR_DIR = os.path.join(SNAP, "mirror")
 HOP = {"host", "connection", "content-length", "accept-encoding", "transfer-encoding"}
 TZ8 = dt.timezone(dt.timedelta(hours=8))
 
@@ -489,34 +492,63 @@ def versioned_fallback(path: str, phase: Dict[str, Any]) -> Optional[Response]:
     return serve_json_bytes(_read_bytes(p), path, "frozen_snapshot", phase, stale=True)
 
 
+class _MirrorResponse:
+    """本地镜像响应（与 requests.Response 同接口的最小子集），零网络请求。"""
+    def __init__(self, content: bytes, status_code: int = 200):
+        self.content = content
+        self.status_code = status_code
+
+    def json(self):
+        return json.loads(self.content.decode("utf-8"))
+
+
+def _mirror_path(path: str) -> Optional[str]:
+    """网关路径 → 本地全量镜像文件（与 snap_path 同命名规则）。"""
+    clean = str(path or "").split("?", 1)[0].lstrip("/")
+    if clean.startswith("api/"):
+        name = clean[len("api/"):].replace("/", "_")
+        if not name.endswith(".json"):
+            name += ".json"
+        fp = os.path.join(MIRROR_DIR, "api", name)
+    elif clean.startswith("data/"):
+        fp = os.path.join(MIRROR_DIR, "data", clean[len("data/"):])
+    else:
+        return None
+    return fp if os.path.isfile(fp) else None
+
+
+def _mirror_files() -> list:
+    out: List[str] = []
+    for root, _, files in os.walk(MIRROR_DIR):
+        for fn in files:
+            if fn.endswith(".json"):
+                out.append(os.path.relpath(os.path.join(root, fn), MIRROR_DIR))
+    return out
+
+
 def _req_ctx() -> Tuple[Dict[str, Any], Dict[str, str]]:
-    """提取本次请求要透传给上游的参数/头（线程内复用；子线程回源不依赖 Flask 上下文）。"""
-    params = dict(request.args)
-    params.pop("sharecode", None)
-    params["sharecode"] = SHARECODE
-    headers = {k: v for k, v in request.headers if k.lower() not in HOP}
-    return params, headers
+    """本地镜像模式：无需透传参数/请求头，保留接口签名。"""
+    return {}, {}
 
 
 def _cloud_get_raw(path: str, params: Dict[str, Any], headers: Dict[str, str], timeout: float):
-    """不依赖 Flask 请求上下文的上游读取（可在线程池中并发调用）。"""
-    return _http_session().get(UPSTREAM + "/" + path.lstrip("/"), params=params,
-                               headers=headers, timeout=timeout, allow_redirects=False)
+    """本地镜像读取（可在线程池中并发调用，绝不访问上游原平台）。"""
+    fp = _mirror_path(path)
+    if fp is None:
+        return _MirrorResponse(b"{}", 404)
+    try:
+        return _MirrorResponse(_read_bytes(fp), 200)
+    except Exception:
+        return _MirrorResponse(b"{}", 404)
 
 
 def cloud_get(path: str, timeout: float = 8.0):
-    params, headers = _req_ctx()
-    return _cloud_get_raw(path, params, headers, timeout)
+    return _cloud_get_raw(path, {}, {}, timeout)
 
 
 def cloud_get_plain(path: str, timeout: float = 5.0):
-    """线程安全版上游读取（不带 Flask 请求上下文），供后台调度线程 / 启动补跑使用。"""
-    try:
-        return _http_session().get(UPSTREAM + "/" + path.lstrip("/"),
-                                   params={"sharecode": SHARECODE}, timeout=timeout,
-                                   allow_redirects=False)
-    except Exception:
-        return None
+    """线程安全版本地镜像读取，供后台调度线程 / 启动补跑使用。"""
+    return cloud_get(path, timeout)
 
 
 def json_response(obj, status=200):
@@ -725,53 +757,26 @@ _PREWARM_PATHS = (
 
 
 def _prewarm_once() -> None:
-    if not cloud_alive():
-        return
+    """本地镜像模式：仅把镜像文件预读入内存缓存并生成本地研判，零上游请求。"""
     phase = market_phase(bj_now())
     for p in _PREWARM_PATHS:
-        if not cloud_alive():
-            break
-        if not _CLOUD_SEM.acquire(timeout=1.0):
+        fp = _mirror_path(p)
+        if fp is None:
             continue
         try:
-            try:
-                r = _http_session().get(UPSTREAM + "/" + p, params={"sharecode": SHARECODE},
-                                        timeout=8.0, allow_redirects=False)
-            except requests.exceptions.Timeout:
-                _reset_upstream_session()
-                # 预热失败不触发全局熔断：避免单次抖动把实时请求全部打回旧快照
-                mark_throttled("prewarm_timeout")
-                try:
-                    with open(os.path.join(BASE_DIR, "data", "cloud_timeout.log"), "a", encoding="utf-8") as _lf:
-                        _lf.write("%s prewarm %s timeout\n" % (dt.datetime.now(TZ8).isoformat(timespec="seconds"), p))
-                except Exception:
-                    pass
-                break
-            except Exception:
-                mark_throttled("prewarm_error")
-                mark_cloud_dead()
-                break
-        finally:
-            _CLOUD_SEM.release()
-        try:
-            if r.status_code != 200 or r.content[:1] != b"{":
-                continue
-            obj = json.loads(r.content.decode("utf-8"))
+            obj = json.loads(_read_bytes(fp).decode("utf-8"))
             if not isinstance(obj, dict):
                 continue
-            if p == "api/enhance/health":
-                _cday = str((enhance_fallback.overview() or {}).get("data_date") or "")
-                if _cday and str(obj.get("data_date") or "") < _cday:
-                    continue  # 上游旧节点：不用旧值覆盖缓存，下轮再试
-            obj["_data_tag"] = data_tag(p, "cloud", phase, False, obj)
+            if p == "api/enhance/comp":
+                obj, _ = enhance_fallback.ensure_comp(obj)
+            elif p == "api/enhance/health":
+                obj = enhance_fallback.patch_health(obj)
+            obj["_data_tag"] = data_tag(p, "local_mirror", phase, False, obj)
             _pol = router.policy(p)
             ttl = (60.0 if p == "api/enhance/health"
                    else (300.0 if phase["frozen"] else max(45.0, float(_pol.get("ttl", 15.0)))))
             ckey = "resp|" + p + "|" + phase["data_date"] + "|" + str(phase["frozen"]) + "|"
             _cache_put(ckey, obj, ttl)
-            opt.cache_set(ckey + "|lastgood", obj, 1800.0)
-            _lastgood_put(p, phase, obj)
-            time.sleep(0.35)   # 串行节流，避免并发冲击上游导致 ReadTimeout
         except Exception:
             continue
 
@@ -884,9 +889,59 @@ def _local_picks_snapshot(path: str, phase: Dict[str, Any]) -> Optional[Dict[str
     return obj
 
 
+def _serve_local_mirror(path: str, clean_path: str, phase: Dict[str, Any], ttl: float,
+                        ckey: str, key_snapshot: bool) -> Response:
+    """纯本地镜像取数：读取 snapshot/mirror/ 全量落盘数据 + 本地新密钥研判，零上游请求。"""
+    cached = opt.cache_get(ckey)
+    if cached is not None:
+        return _cache_hit_response(ckey, cached)
+    fp = _mirror_path(path)
+    if fp is not None:
+        try:
+            obj = json.loads(_read_bytes(fp).decode("utf-8"))
+        except Exception:
+            obj = None
+        if isinstance(obj, dict):
+            if clean_path == "api/enhance/comp":
+                obj, _ = enhance_fallback.ensure_comp(obj)
+            elif clean_path == "api/enhance/health":
+                obj = enhance_fallback.patch_health(obj)
+            obj["_data_tag"] = data_tag(path, "local_mirror", phase, False, obj)
+            obj["_data_tag"]["cache"] = "miss"
+            _cache_put(ckey, obj, ttl)
+            return json_response(obj, 200)
+    if key_snapshot:
+        ok = opt.cache_get("cloud_ok|" + clean_path + "|" + phase["data_date"])
+        if ok is not None:
+            ok = dict(ok)
+            tag = dict(ok.get("_data_tag") or {})
+            tag["cache"] = "local_mirror_cache"
+            ok["_data_tag"] = tag
+            return json_response(ok, 200)
+        loc = _local_picks_snapshot(path, phase)
+        if loc is not None:
+            return json_response(loc, 200)
+    fb = versioned_fallback(path, phase)
+    if fb is not None:
+        return _serve_versioned_cached(fb, ckey, ttl)
+    sp = snap_path(path)
+    if sp and os.path.isfile(sp):
+        try:
+            obj = json.loads(_read_bytes(sp).decode("utf-8"))
+            if isinstance(obj, dict):
+                obj["_data_tag"] = data_tag(path, "local_snapshot", phase, False, obj)
+                _cache_put(ckey, obj, min(ttl, 30.0))
+                return json_response(obj, 200)
+        except Exception:
+            pass
+    return json_response({"ok": False, "error": "local_mirror_missing", "path": clean_path}, 404)
+
+
 def _cloud_fetch(path: str, clean_path: str, phase: Dict[str, Any], ttl: float,
                  ckey: str, key_snapshot: bool) -> Response:
     """云端优先取数 + 逐级兜底（版本化镜像 → zzshare 当日保真 → 旧快照 → 明确报错）。"""
+    if LOCAL_MIRROR_ONLY:
+        return _serve_local_mirror(path, clean_path, phase, ttl, ckey, key_snapshot)
     _pol = router.policy(clean_path)
     cloud_reason = None
     if cloud_alive() or key_snapshot:
@@ -1214,7 +1269,7 @@ def gateway(path):
                         except Exception:
                             sobj = None
                         if isinstance(sobj, dict):
-                            sobj["_data_tag"] = data_tag(path, "cloud", phase, False, sobj)
+                            sobj["_data_tag"] = data_tag(path, "local_mirror" if LOCAL_MIRROR_ONLY else "cloud", phase, False, sobj)
                             opt.cache_set(sck, sobj, 1.0)
                             return json_response(sobj, 200)
                         return serve_json_bytes(r.content, path, "cloud", phase)
@@ -1243,6 +1298,12 @@ def gateway(path):
             cooldown_left=max(0.0, _CLOUD_DEAD_UNTIL - time.time()),
         )
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
+        if LOCAL_MIRROR_ONLY:
+            body["mode"] = "local_mirror"
+            body["upstream_removed"] = True
+            body["cloud"] = {"alive": False, "mode": "local_mirror",
+                             "upstream_removed": True, "throttle": {"count": 0, "last_reason": None},
+                             "mirror_files": len(_mirror_files())}
         return json_response(body)
 
     # 2c) 版本化定格 manifest（供云端/平台双备份交叉比对与排障）
@@ -1407,13 +1468,11 @@ def gateway(path):
 
     # 3) 上游健康探测（自检/排障用）
     if path == "api/upstream-health":
-        try:
-            r = cloud_get("api/ext/session", timeout=6)
-            return json_response({"ok": r.status_code == 200, "http": r.status_code,
-                                  "upstream": UPSTREAM, "checked_at": phase["server_time"]})
-        except Exception as e:
-            return json_response({"ok": False, "error": str(e)[:120],
-                                  "checked_at": phase["server_time"]}, 502)
+        r = cloud_get("api/ext/session", timeout=6)
+        return json_response({"ok": r.status_code == 200, "http": r.status_code,
+                              "mode": "local_mirror", "upstream_removed": True,
+                              "mirror_files": len(_mirror_files()),
+                              "checked_at": phase["server_time"]})
 
     # 4) 前端静态文件（index.html 注入契约与状态条；其余原样返回）
     if not path.startswith("api/") and not path.startswith("data/"):
@@ -2171,16 +2230,8 @@ if __name__ == "__main__":
               "zzshare-fallback(6 paths, 4 ok/2 warn, no fabricated prob) + "
               "session-plan(10 phases/16 domains/prev_day_guard/contract keys) + data-sources + atomic-io")
         sys.exit(0)
-    # 启动即探测云端可达性：不可达立刻进入同步定格口径，首屏不再逐请求等超时
-    try:
-        _pr = requests.get(UPSTREAM + "/api/ext/session", params={"sharecode": SHARECODE}, timeout=4.0)
-        if _pr.status_code != 200:
-            mark_cloud_dead()
-        else:
-            print("cloud probe: reachable", flush=True)
-    except Exception:
-        mark_cloud_dead()
-        print("cloud probe: unreachable -> cloud_frozen_snapshot mode (60s retry)", flush=True)
+    # 上游原平台已彻底移除：启动只加载本地全量镜像，零外网请求
+    print("local mirror mode: upstream removed, mirror_files=%d" % len(_mirror_files()), flush=True)
     # 收盘后自动形成当日双备份版本（幂等），3 个交易日滚动保留
     try:
         opt.ensure_daily_version(market_phase(), verify_version)
@@ -2202,6 +2253,6 @@ if __name__ == "__main__":
     except Exception as _e:
         print("zzshare bootstrap warn:", _e, flush=True)
     daily_cycle.start_scheduler(cloud_get_fn=cloud_get_plain)
-    threading.Thread(target=_prewarm_loop, name="prewarm", daemon=True).start()
+    threading.Thread(target=_prewarm_loop, name="local-mirror-prewarm", daemon=True).start()
     port = int(os.environ.get("PORT", "3000"))
     app.run(host="0.0.0.0", port=port, debug=False, threaded=True)

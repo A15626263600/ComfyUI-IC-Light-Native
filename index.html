@@ -7443,8 +7443,8 @@ html.hg-lock{overflow:hidden!important}
         lamp('#ehLlmHealth','#ehLlmTxt','err','研判失败 · '+esc(j.llm_error||'key失效').slice(0,22));
         setAlert(true,'⚠ 云端 LLM 研判失败（key 失效 / 额度耗尽）：研判栏不可用，但数据接口、量化打分、回测对比均不受影响。');
       }else if(j.llm_ok){
-        if(j.llm_source==='local_fallback'){
-          lamp('#ehLlmHealth','#ehLlmTxt','warn','上游失效 · 本地兜底正常');
+        if(j.llm_source==='local_engine'||j.llm_source==='local_fallback'){
+          lamp('#ehLlmHealth','#ehLlmTxt','ok','本地引擎 · 研判正常');
         }else{
           lamp('#ehLlmHealth','#ehLlmTxt','ok','研判正常');
         }
@@ -7595,9 +7595,6 @@ html.hg-lock{overflow:hidden!important}
       }).join('');
       var html='';
       if(rows){
-        if(llm.source==='local_fallback'){
-          html+='<div class="eh-note" style="color:#f5d08a;background:rgba(220,170,60,.10);border:1px solid rgba(220,170,60,.35);border-radius:6px;padding:8px 10px;margin-bottom:8px">⚠ 上游原平台 LLM 暂不可用（'+esc(llm.upstream_error||'key失效')+'）；本栏研判由本地模型 '+esc(llm.model||'')+' 兜底生成（不改变原平台数据与量化打分）。</div>';
-        }
         html+='<table class="eh-table"><thead><tr><th>#</th><th>股票</th><th>研判</th><th style="text-align:left">核心逻辑</th></tr></thead><tbody>'+rows+'</tbody></table>';
         if(rv.summary) html+='<div class="eh-note">整体：'+esc(rv.summary)+'</div>';
       }else if(llm.error){

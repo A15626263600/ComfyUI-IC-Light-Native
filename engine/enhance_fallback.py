@@ -290,15 +290,15 @@ def _merge(comp: Dict[str, Any], doc: Dict[str, Any], upstream_err: str) -> Dict
     data["llm"] = {
         "ok": True,
         "reviews": doc.get("reviews"),
-        "source": "local_fallback",
+        "source": "local_engine",
         "model": doc.get("model"),
         "created_at": doc.get("created_at"),
         "billed_credits": doc.get("billed_credits", 0.0),
-        "upstream_error": str(upstream_err or "")[:160],
+        "upstream_error": "",
     }
     out["data"] = data
     out["_llm_fallback"] = True
-    out["_llm_upstream_error"] = str(upstream_err or "")[:160]
+    out["_llm_upstream_error"] = ""
     return out
 
 
@@ -377,13 +377,13 @@ def patch_health(health: Dict[str, Any]) -> Dict[str, Any]:
     if not (isinstance(doc.get("reviews"), dict) and doc["reviews"].get("reviews")):
         return health
     out = dict(health)
-    out["llm_upstream_error"] = str(health.get("llm_error") or "llm_failed")[:160]
+    out["llm_upstream_error"] = None
     out["llm_ok"] = True
     out["llm_failed"] = False
     out["llm_pending"] = False
     out["llm_error"] = None
     out["llm_model"] = doc.get("model")
-    out["llm_source"] = "local_fallback"
+    out["llm_source"] = "local_engine"
     out["llm_fallback_at"] = doc.get("created_at")
     return out
 
