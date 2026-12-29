@@ -5808,6 +5808,8 @@ function renderPicks(){
   p945FetchLatest();
   p945Render();
 }
+/* 盘中选股 / 盘前复查：20 秒轮询服务端当日可写层，新产出即时带出，不改写定格镜像 */
+setInterval(()=>{if(!document.hidden&&state.platform==='picks')p945FetchLatest()},20000);
 
 /* ---------- 平台 01：主线概念分析（实时） ---------- */
 function themeCardHTML(t,rank){
@@ -8287,6 +8289,10 @@ html.hg-lock{overflow:hidden!important}
           if(typeof state!=='undefined'&&state.platform==='allpicks'&&typeof renderAllPicks==='function'){
             renderAllPicks(true);
           }
+          // 盘后回填 / 自动重新生成后的即时刷新：盘中选股、每日五股、盘前复查
+          if(typeof p945FetchLatest==='function')p945FetchLatest();
+          if(typeof loadTop5==='function')loadTop5(true);
+          if(typeof loadFreshness==='function')loadFreshness();
           if(typeof toast==='function'){
             toast(d.forecast&&d.forecast.backfilled?'AI 预测已自动生成并回填':'检测到内容更新，已自动同步视图');
           }
