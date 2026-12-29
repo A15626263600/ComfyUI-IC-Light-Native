@@ -2867,7 +2867,8 @@ window.__qtLive=(function(){
     var codes=codesInDom();if(!codes.length)return;
     var now=Date.now(),fz=isFrozen();
     var missing=codes.some(function(c){return !Q[c];});
-    if(fz){ if(missing||now-LAST>300000)load(codes);else paint(); }
+    // 静止阶段收盘价不变：仅补齐缺失行情 / 每 5 分钟校验一次，不再每 3 秒重绘
+    if(fz){ if(missing||now-LAST>300000)load(codes); return; }
     else { if(now-LAST>=2500||missing)load(codes);else paint(); }
   }
   function kick(){
@@ -3586,7 +3587,11 @@ function updateQuoteDOM(){
 }
 function drawChart(canvas,code,big=false){
   if(!canvas)return;const q=state.quotes[code]||{},pts=state.history[code]||[],dpr=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+  // 仅在尺寸变化时改 width/height，避免每秒重置画布触发闪烁与属性变更
+  const tw=Math.round(w*dpr),th=Math.round(h*dpr);
+  if(canvas.width!==tw)canvas.width=tw;
+  if(canvas.height!==th)canvas.height=th;
+  const ctx=canvas.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
   const pad=big?42:3;if(pts.length<2){ctx.fillStyle='#66758d';ctx.font=(big?'12':'9')+'px sans-serif';ctx.fillText('正在累积分时数据…',pad,h/2);return}
   const prices=pts.map(p=>p[1]);let mn=Math.min(...prices),mx=Math.max(...prices);if(q.prevClose){mn=Math.min(mn,q.prevClose);mx=Math.max(mx,q.prevClose)}if(mx-mn<1e-6){mx+=.01;mn-=.01}
   const X=i=>pad+i/(pts.length-1)*(w-pad-(big?18:4)),Y=v=>big?16+(mx-v)/(mx-mn)*(h-42):3+(mx-v)/(mx-mn)*(h-6);
@@ -5888,8 +5893,13 @@ function renderPicks(){
   p945FetchLatest();
   p945Render();
 }
-/* 盘中选股 / 盘前复查：20 秒轮询服务端当日可写层，新产出即时带出，不改写定格镜像 */
-setInterval(()=>{if(!document.hidden&&state.platform==='picks')p945FetchLatest()},20000);
+/* 盘中选股 / 盘前复查：盘中 20 秒轮询、静止阶段 60 秒校验；签名不变不重绘 */
+setInterval(()=>{
+  if(document.hidden||state.platform!=='picks')return;
+  const now=Date.now();
+  if(marketPhase().frozen&&now-(state._p945Poll||0)<60000)return;
+  state._p945Poll=now;p945FetchLatest();
+},20000);
 
 /* ---------- 平台 01：主线概念分析（实时） ---------- */
 function themeCardHTML(t,rank){
@@ -8506,7 +8516,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
 /* 全平台个股 AI 模拟交易状态标签（三动作四状态）：
    今日买入 / 明日买入 / 明日卖出 / 继续持有 —— 全 A 逐只覆盖，悬停看依据，右下角可筛重点。 */
 (function(){
-  var TAGS={},INFO={date:'',phase:'',stale:true,summary:{}},LOADED=false,BUSY=false,FILTER=null,PAINT_T=null,OBS_T=null;
+  var TAGS={},INFO={date:'',phase:'',stale:true,summary:{}},LOADED=false,BUSY=false,FILTER=null,PAINT_T=null,OBS_T=null,_dockSig=null;
   var STATES=[['today_buy','今日买入'],['tomorrow_buy','明日买入'],['tomorrow_sell','明日卖出'],['hold','继续持有']];
   function c6(c){return String(c||'').replace(/\D/g,'').slice(-6);}
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -8557,6 +8567,8 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
   }
   function renderDock(){
     var btn=document.getElementById('simDockBtn');if(!btn)return;
+    var sig='';try{sig=JSON.stringify([INFO.date,INFO.phase,INFO.count,INFO.summary,FILTER,INFO.focus_today,INFO.focus_tomorrow,INFO.focus_avoid_tomorrow])}catch(e){sig=String(Date.now())}
+    if(sig===_dockSig)return;_dockSig=sig;
     var s=INFO.summary||{},td=s.today_buy||0,tm=s.tomorrow_buy||0;
     btn.innerHTML='<i class="sim-dot"></i>AI 模拟 · 今 '+td+' / 明 '+tm;
     var stats=document.getElementById('simDockStats');if(!stats)return;
@@ -8601,8 +8613,17 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
   setTimeout(function(){load();paint();},400);
   setInterval(function(){if(!document.hidden)load();},60000);
   try{
-    var mo=new MutationObserver(function(){
+    // 只关心新增/移除的个股槽位，不监听全量属性/文本变化，避免被实时轮询不断唤醒
+    var mo=new MutationObserver(function(ms){
       if(OBS_T)return;
+      var need=false,i,j,ns,rs,x,y;
+      for(i=0;i<ms.length&&!need;i++){
+        ns=ms[i].addedNodes||[];rs=ms[i].removedNodes||[];
+        for(j=0;j<ns.length;j++){x=ns[j];if(x.nodeType===1&&x.classList&&(x.classList.contains('sim-slot')||x.querySelector('.sim-slot'))){need=true;break}}
+        if(need)break;
+        for(j=0;j<rs.length;j++){y=rs[j];if(y.nodeType===1&&y.classList&&(y.classList.contains('sim-slot')||y.querySelector('.sim-slot'))){need=true;break}}
+      }
+      if(!need)return;
       OBS_T=setTimeout(function(){OBS_T=null;paint();},150);
     });
     mo.observe(document.body,{childList:true,subtree:true});
