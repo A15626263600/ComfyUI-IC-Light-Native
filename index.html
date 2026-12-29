@@ -2834,9 +2834,10 @@ window.__qtLive=(function(){
   function c6(code){return String(code||'').replace(/\D/g,'').slice(-6);}
   function sym(code){var c=c6(code);if(c.length!==6)return '';if(c.charAt(0)==='6')return 'sh'+c;if('489'.indexOf(c.charAt(0))>=0)return 'bj'+c;return 'sz'+c;}
   function isFrozen(){try{if(typeof marketPhase==='function')return !!marketPhase().frozen;}catch(e){}return window.__MARKET_FROZEN__===true;}
+  function qRootSel(){return '.hg-ov.open [data-qt], #pf-quant .qc-extra [data-qt]';}
   function codesInDom(){
     var seen={},out=[];
-    document.querySelectorAll('.hg-ov.open [data-qt]').forEach(function(el){
+    document.querySelectorAll(qRootSel()).forEach(function(el){
       var c=c6(el.getAttribute('data-qt'));if(c&&!seen[c]){seen[c]=1;out.push(c);}
     });
     return out;
@@ -2850,7 +2851,7 @@ window.__qtLive=(function(){
     return {t:'交易中',c:'flat'};
   }
   function paint(){
-    document.querySelectorAll('.hg-ov.open [data-qt]').forEach(function(el){
+    document.querySelectorAll(qRootSel()).forEach(function(el){
       var c=c6(el.getAttribute('data-qt')),q=Q[c];
       var px=el.querySelector('.qt-px'),pc=el.querySelector('.qt-pc'),st=el.querySelector('.qt-st'),mt=el.querySelector('.qt-meta'),tm=el.querySelector('.qt-tm');
       if(!q||!(q.price>0)){
@@ -6205,7 +6206,8 @@ function rankRowHTML(o,i){
   const cp=(x.hotConcepts||[]).slice(0,2).map(h=>esc(h.name)).join(' / ')||((x.allConcepts||[]).slice(0,2).join(' / ')||'--');
   return '<tr data-code="'+esc(x.code)+'">'+
     '<td class="rk-no">'+(i+1)+'</td>'+
-    '<td><span class="rk-nm">'+esc(x.name)+'</span><span class="rk-cd">'+esc(x.code6)+'</span></td>'+
+    '<td><span class="rk-nm">'+esc(x.name)+'</span><span class="rk-cd">'+esc(x.code6)+'</span>'+
+      (i<6&&window.__qtLive?'<div class="qc-extra">'+window.__qtLive.html(x.code)+'</div>':'')+'</td>'+
     '<td>'+(x.days?'<span class="board-badge">'+x.days+' 连板</span>':'<span class="board-badge trend">趋势候选</span>')+'</td>'+
     '<td><span class="rk-score" data-f="score">'+D.reco.toFixed(1)+'</span><span class="rk-sbar"><i data-f="scorebar" style="width:'+D.reco+'%"></i></span></td>'+
     '<td><span class="rk-tag '+D.tag.k+'" data-f="tag">'+D.tag.t+'</span></td>'+
@@ -6247,6 +6249,7 @@ function renderRank(){
   const cnt=$('#rankCount');if(cnt)cnt.textContent='共 '+list.length+' 只 · 按'+({score:'综合评分',up:'上涨概率',promote:'晋级概率',pct:'实时涨幅',conf:'置信度',days:'连板高度',hot:'主线共振'}[state.rankSort]||'因子')+(state.rankDir<0?'降序':'升序');
   $$('#rankHead th').forEach(th=>th.classList.toggle('on',th.dataset.sortkey===state.rankSort));
   $$('#rankBody [data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
+  if(window.__qtLive)window.__qtLive.kick();
   setTimeout(()=>drawVisibleCharts(true),30);
 }
 function liveQuant(){
@@ -6597,7 +6600,8 @@ function renderTrendQuant(){
     const x=o.x,V=trendVerify(o),F=o.D.F;
     return '<tr data-tcode="'+esc(x.code)+'">'+
       '<td class="rk-no" data-tf="rank">★'+(i+1)+'</td>'+
-      '<td><span class="rk-nm">'+esc(x.name)+'</span><span class="rk-cd">'+esc(x.code6)+'</span></td>'+
+      '<td><span class="rk-nm">'+esc(x.name)+'</span><span class="rk-cd">'+esc(x.code6)+'</span>'+
+        (i<6&&window.__qtLive?'<div class="qc-extra">'+window.__qtLive.html(x.code)+'</div>':'')+'</td>'+
       '<td class="up" data-tf="prob">'+o.trendProb.toFixed(1)+'%</td>'+
       '<td><span class="rk-score" data-tf="score">'+o.trendScore.toFixed(1)+'</span></td>'+
       '<td><span class="trstrat">'+esc(o.S.name)+'</span><small class="trfit">'+o.S.fit.toFixed(0)+'/100</small></td>'+
@@ -6611,6 +6615,7 @@ function renderTrendQuant(){
   }).join('')||'<tr><td colspan="10" style="text-align:center;padding:20px;color:#66758d">暂无精选</td></tr>';
   const cnt=$('#trendQuantCount');if(cnt)cnt.textContent='TOP '+C.picks.length+' · 策略适配 + 条件触发 · 1 秒实时';
   bindTrendCards(body);
+  if(window.__qtLive)window.__qtLive.kick();
   setTimeout(()=>{try{body.querySelectorAll('canvas[data-chart]').forEach(c=>drawChart(c,c.dataset.chart))}catch(e){}},30);
 }
 
@@ -7300,6 +7305,13 @@ html.hg-lock{overflow:hidden!important}
 .qt-cg .concept-tag{font-size:8.5px;line-height:1.35;padding:1px 5px;border-radius:5px}
 .qt-cg .concept-tag b{font-size:8px;margin-left:3px;font-weight:650}
 .qt-cg .rail-empty{font-size:8.5px}
+/* 04 AI 量化交易：前 6 只个股与站内同款「实时监测 + 相关概念/关联热点概念」 */
+#pf-quant .qc-extra{white-space:normal;min-width:260px;max-width:340px;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.08)}
+#pf-quant .qc-extra .qt-live{margin-top:0;gap:4px 6px}
+#pf-quant .qc-extra .qt-cg{margin-top:4px}
+#pf-quant .qc-extra .qt-cg .concept-groups{flex-direction:column;gap:3px}
+#pf-quant .qc-extra .qt-cg .cg-label{width:52px}
+#pf-quant .qc-extra .qt-tm{margin-left:0}
 @media(max-width:760px){.qt-tm{margin-left:0}}
 .af-adv-kv{font-size:11px;color:var(--ink);line-height:1.65;margin-top:3px}
 .af-err{font-size:11px;color:#f5b36b;margin-top:4px;line-height:1.6}
