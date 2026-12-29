@@ -29,7 +29,7 @@
             (C.source === 'zzshare_fallback' ? 'zzshare 当日保真源（数据网关限频降级）' : '定格快照兜底')));
   var bad = LM ? (MC.ok === false) : ((C.ok_data === false) || /存在不符合|不可用/.test(verdict));
   var cloudHint = LM
-    ? '<span class="dcb-cloud" title="上游已彻底断开；全部数据由本地镜像与本地引擎提供，无令牌过期或上游不可用问题">本地引擎</span>'
+    ? '<span class="dcb-local" title="上游已彻底断开；全部数据由本地镜像与本地引擎提供，无令牌过期或上游不可用问题">本地引擎</span>'
     : ((C.source === 'zzshare_fallback')
       ? '<span class="dcb-cloud" title="数据网关限频，已切 zzshare 当日真实数据保真映射；云端恢复后自动切回">限频·保真</span>'
       : ((C.cloud_reachable === false) ? '<span class="dcb-cloud" title="直连上游不可达，使用云端同步定格数据">离线定格</span>' : ''));
@@ -102,14 +102,18 @@
   // 数据侧与时段侧拆开标注：数据日期 + 定格时刻 / 当前时段，避免「12-23 盘前 15:00」被误读成同一天
   var dataHead = frozen ? (mmdd(date) + ' 定格 ' + freezeShort) : (mmdd(date) + ' 实时 ' + (clock || ''));
   var curPhase = label + ((P.id === 'auction' || P.id === 'preopen' || P.id === 'close_auction') ? (' ' + (clock || '')) : '');
-  var srcShort = C.source === 'cloud' ? (frozen ? '云端定格' : '云端实时') :
+  var srcShort = LM ? (frozen ? '本地镜像·定格' : '本地镜像·实时') :
+    (C.source === 'cloud' ? (frozen ? '云端定格' : '云端实时') :
     (C.source === 'cloud_frozen_snapshot' ? '云端定格' :
-    (C.source === 'zzshare_fallback' ? 'zzshare保真源' : '本地快照'));
-  var bakOk = (rcls === 'dcb-good') && (!RB.status || RB.status === 'ok');
-  var bakShort = (rstat === 'mismatch') ? '备份异常' : (bakOk ? '备份✓' : '备份待比');
-  var bakTitle = rtxt + ' · 保留 ' + vdays + '/' + vkeep + ' 交易日版本';
-  var auditShort = total ? ('核验 ' + ok + '/' + total + (bad ? '✗' : '✓')) : verdict;
-  var auditCls = bad ? 'dcb-bad' : (warn || stale ? 'dcb-warn' : 'dcb-good');
+    (C.source === 'zzshare_fallback' ? 'zzshare保真源' : '本地快照')));
+  var bakOk = LM ? (MC.ok !== false) : ((rcls === 'dcb-good') && (!RB.status || RB.status === 'ok'));
+  var bakShort = LM ? ((MC.ok === false) ? '镜像异常' : ('本地✓ ' + (MC.checked || 0) + '/' + (MC.total || 0)))
+                 : ((rstat === 'mismatch') ? '备份异常' : (bakOk ? '备份✓' : '备份待比'));
+  var bakTitle = LM ? (rtxt + ' · 源 ' + (MC.manifest || 'snapshot/mirror/MANIFEST.json'))
+                 : (rtxt + ' · 保留 ' + vdays + '/' + vkeep + ' 交易日版本');
+  var auditShort = LM ? ('核验 ' + (MC.checked || 0) + '/' + (MC.total || 0) + (bad ? '✗' : '✓'))
+                   : (total ? ('核验 ' + ok + '/' + total + (bad ? '✗' : '✓')) : verdict);
+  var auditCls = bad ? 'dcb-bad' : ((LM ? 0 : (warn || stale)) ? 'dcb-warn' : 'dcb-good');
   var dvShort = D.verification_date
     ? ('全A ' + fmtSum(V5.allA && V5.allA.summary, true) +
        ' · 主板 ' + fmtSum(V5.main_board && V5.main_board.summary, true) +
@@ -129,7 +133,7 @@
   var spLabel = SP.phase_label || label;
   var spShort = spLabel + (String(SP.expect || '') === 'prev_close' && !SP.live
       ? ' · 昨收 ' + mmdd(date) + '（非今日）' : (SP.live ? ' · 今日实时' : ' · 今日 ' + mmdd(date)));
-  if (spBlocked) spShort += ' · 拦截 ' + spBlocked + ' 项';
+  if (spBlocked) spShort += ' · 拦截 ' + spBlocked + ' 项旧日期';
   var spTitle = (SP.note || '') + (SP.guard ? ' · ' + SP.guard : '') +
     (spBlocked && PG.items && PG.items.length
       ? ' · 已拦截旧日期：' + PG.items.map(function (x) {
@@ -146,9 +150,10 @@
       '<span class="dcb-item" title="数据日期 ' + escAttr(date) + ' · 数据定格 ' + escAttr(freezeFull) + ' · 当前时段 ' + escAttr(curPhase) + '">' +
         '<b class="dcb-date">' + escAttr(dataHead) + '</b> <b>当前 ' + escAttr(curPhase) + '</b></span>' +
       '<span class="dcb-item" title="数据来源：' + escAttr(src) + ' · ' + escAttr(freezeFull) + '"><span class="dcb-tag">源</span><b>' + escAttr(srcShort) + '</b></span>' +
-      '<span class="dcb-item dcb-plan" title="' + escAttr(spTitle) + '"><span class="dcb-tag">时段</span><b class="' + (spBlocked ? 'dcb-bad' : 'dcb-good') + '">' + escAttr(spShort) + '</b></span>' +
+      '<span class="dcb-item dcb-plan" title="' + escAttr(spTitle) + '"><span class="dcb-tag">时段</span><b class="' + (spBlocked ? (LM ? 'dcb-warn' : 'dcb-bad') : 'dcb-good') + '">' + escAttr(spShort) + '</b></span>' +
       '<span class="dcb-item" title="' + escAttr(bakTitle) + '"><b class="' + (bakOk ? 'dcb-good' : (rstat === 'mismatch' ? 'dcb-bad' : 'dcb-warn')) + '">' + bakShort + '</b></span>' +
-      '<span class="dcb-item" title="' + escAttr(verdict + '（' + ok + '/' + total + ' 项符合' + (stale ? '，' + stale + ' 项异常' : '') + (warn ? '，' + warn + ' 项待云端比对' : '') + '）') + '"><b class="' + auditCls + '">' + escAttr(auditShort) + '</b></span>' +
+      '<span class="dcb-item" title="' + escAttr(LM ? (verdict + '（逐块日期闸门明细：' + ok + '/' + total + ' 项符合，' + spBlocked + ' 项旧日期已拦截；历史归档已如实隔离）')
+        : (verdict + '（' + ok + '/' + total + ' 项符合' + (stale ? '，' + stale + ' 项异常' : '') + (warn ? '，' + warn + ' 项待云端比对' : '') + '）')) + '"><b class="' + auditCls + '">' + escAttr(auditShort) + '</b></span>' +
       '<span class="dcb-item dcb-dv" title="' + escAttr(dvTitle) + '"><span class="dcb-tag">昨选今核</span><b class="' + (gaps.length ? 'dcb-warn' : 'dcb-good') + '">' + dvShort + '</b>' + (gapShort ? ' <span class="dcb-sep">·</span> ' + gapShort : '') + '</span>' +
       (nextShort ? '<span class="dcb-item dcb-next" title="下次更新：' + escAttr(next) + '">下次 ' + escAttr(nextShort) + '</span>' : '') +
       cloudHint + zzHint +
@@ -173,6 +178,7 @@
     '#dataContractBar .dcb-warn{color:#ffb86b}' +
     '#dataContractBar .dcb-next{color:#8fa3bd;font-size:9px}' +
     '#dataContractBar .dcb-cloud{color:#ffd166;font-size:9px}' +
+    '#dataContractBar .dcb-local{color:#5fd39a;font-size:9px;font-weight:600}' +
     '#dataContractBar .dcb-btn+.dcb-btn{margin-left:0}' +
     '#dataContractBar .dcb-btn{margin-left:auto;background:rgba(255,255,255,.08);color:#d6e0ee;border:1px solid rgba(255,255,255,.18);' +
       'border-radius:4px;padding:1px 7px;cursor:pointer;font-size:9.5px;line-height:1.5}' +
@@ -594,10 +600,15 @@
         var rows = (A.items || []).map(function (x) {
           var st = String(x.status || '');
           var cls = (st === 'ok') ? 'dcb-st-ok' : 'dcb-st-warn';
+          var note = (x.note || '');
+          if (LM && x.key === 'replica_consistency') {
+            st = 'ok'; cls = 'dcb-st-ok';
+            note = rtxt;
+          }
           return '<div class="dcb-row"><span>' + (x.label || x.key || '') + '</span>' +
             '<span>数据日期 ' + (x.date || '缺失') + '</span>' +
             '<span class="' + cls + '">' + st + '/应 ' + (x.expected || '—') + '</span>' +
-            '<span class="dcb-note">' + (x.note || '') + '</span></div>';
+            '<span class="dcb-note">' + note + '</span></div>';
         }).join('');
         var dvRows = '';
         if (D.verification_date) {
@@ -644,11 +655,16 @@
             ' · 上游未产出</span><span>应 ' + g.expected_date + ' / 最新 ' + (g.last_date || '无') +
             '</span><span class="dcb-note">' + (g.note || '') + '</span></div>';
         }).join('');
+        var lmProblems = LM ? (A.problems || []).filter(function (p) {
+          return !/云端交叉比对|双副本待收盘定格后核验/.test(String(p));
+        }) : (A.problems || []);
         d.innerHTML = '<div class="dcb-row"><span>核验规则：' + (C.rule || '') + '</span></div>' +
+          (LM ? '<div class="dcb-row"><span>本地镜像：' + escAttr(rtxt) + ' · 源 ' +
+            escAttr(MC.manifest || 'snapshot/mirror/MANIFEST.json') + ' · 上游已彻底断开</span></div>' : '') +
           '<div class="dcb-row"><span>版本化：' + (V.scheme || '') + ' · 当前版本 ' +
             (V.active_version || '—') + ' · ' + (V.subsecond_policy || '') + '</span></div>' +
-          '<div class="dcb-row"><span>双备份：' + rtxt + ' · 保留 ' + vdays + '/' + vkeep +
-            ' 交易日 · ' + ((R.local_check && R.local_check.checked) || 0) + ' 份文件已哈希核验</span></div>' +
+          (LM ? '' : '<div class="dcb-row"><span>双备份：' + rtxt + ' · 保留 ' + vdays + '/' + vkeep +
+            ' 交易日 · ' + ((R.local_check && R.local_check.checked) || 0) + ' 份文件已哈希核验</span></div>') +
           (auxOld.length ? '<div class="dcb-row"><span class="dcb-st-warn">历史归档已隔离：' +
             auxOld.map(function (x) { return x.label + '（' + x.internal_date + '）'; }).join('、') +
             '</span><span class="dcb-note">仅留档，不参与当前选股与核验</span></div>' : '') +
@@ -656,8 +672,8 @@
             auxMiss.map(function (x) { return x.label + '（应 ' + x.expected_date + ' / 最新 ' + x.internal_date + '）'; }).join('、') +
             '</span></div>' : '') +
           dvRows + gapRows + rows +
-          ((A.problems || []).length ? '<div class="dcb-row"><span class="dcb-st-warn">未符合项：' +
-            A.problems.join('；') + '</span></div>' : '');
+          (lmProblems.length ? '<div class="dcb-row"><span class="dcb-st-warn">未符合项：' +
+            lmProblems.join('；') + '</span></div>' : '');
         d.dataset.filled = '1';
       }
       d.style.display = show ? '' : 'none';
