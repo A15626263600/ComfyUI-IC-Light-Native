@@ -1596,7 +1596,9 @@ def apply_gate(contract: Dict[str, Any], gate: Dict[str, Any], cp: Dict[str, Any
                   "date": aux.get("expected_date"), "expected": phase["data_date"],
                   "status": aux_status,
                   "note": ("隔离 " + str(aux.get("stale_count", 0)) + " 项历史归档 + " +
-                           str(aux.get("pending_count", 0)) + " 项上游未产出（已标注，不冒充当前）")
+                           str(aux.get("pending_count", 0)) + " 项" +
+                           ("本地镜像未含" if LOCAL_MIRROR_ONLY else "上游未产出") +
+                           "（已标注，不冒充当前）")
                           if (aux_bad or aux.get("pending_count", 0)) else "全部辅助归档日期一致"})
     contract["auxiliary_archive"] = aux
     # 第 14 项：参考组（派生日志）双备份：平台工作镜像 × 备份镜像 × 云盘导出 sha256
