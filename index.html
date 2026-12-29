@@ -963,21 +963,19 @@ body.learn-open #dataContractBar{visibility:hidden}
 <!-- ===================== 平台交换台（全局常驻版头） ===================== -->
 <div class="pbar" id="platformBar">
   <div class="pb-top">
-    <span class="pb-title">平台交换台 <i>9 个平台 · 点击卡片 / Alt+1~9 / Alt+S 交换</i></span>
+    <span class="pb-title">平台交换台 <i>8 个平台 · 点击卡片 / Alt+1~7 / Alt+S 交换</i></span>
     <span class="pb-cur" id="pbCur">当前平台 · <b>00 连板作战台</b></span>
     <div class="pb-actions"><button class="swap-btn" id="backPrevPlatform" type="button" title="返回上一级平台（Alt+B）"><span class="sw">↩</span> 返回上一级</button><button class="swap-btn" id="swapExchange" type="button"><span class="sw">⇄</span> 交换到下一平台</button></div>
   </div>
   <div class="pb-grid">
     <button class="pb-item active" data-pf="war"   style="--pc:var(--c-war)"   type="button"><span class="pb-no">00</span><span class="pb-txt"><span class="pb-name">连板作战台</span><span class="pb-sub">四板块 · 贝叶斯校准</span></span></button>
     <button class="pb-item" data-pf="theme" style="--pc:var(--c-theme)" type="button"><span class="pb-no">01</span><span class="pb-txt"><span class="pb-name">主线概念分析</span><span class="pb-sub">实时热度 · 阶段判定</span></span><span class="pb-live">1s 实时</span></button>
-    <button class="pb-item" data-pf="fund"  style="--pc:var(--c-fund)"  type="button"><span class="pb-no">02</span><span class="pb-txt"><span class="pb-name">资金分析对比</span><span class="pb-sub">板块 · 个股 · 象限</span></span><span class="pb-live">1s 实时</span></button>
-    <button class="pb-item" data-pf="ai"    style="--pc:var(--c-ai)"    type="button"><span class="pb-no">03</span><span class="pb-txt"><span class="pb-name">AI 智能分析</span><span class="pb-sub">14 因子 · 情景推演</span></span><span class="pb-live">深度</span></button>
-    <button class="pb-item" data-pf="quant" style="--pc:var(--c-quant)" type="button"><span class="pb-no">04</span><span class="pb-txt"><span class="pb-name">AI 量化交易</span><span class="pb-sub">策略 · 全股推荐排序</span></span><span class="pb-live">全量</span></button>
-    <button class="pb-item" data-pf="picks" style="--pc:var(--c-picks)" type="button"><span class="pb-no">05</span><span class="pb-txt"><span class="pb-name">AI 选股</span><span class="pb-sub">09:45 / 13:15 双时段</span></span><span class="pb-live">留痕</span></button>
-    <button class="pb-item" data-pf="alpha" style="--pc:var(--c-alpha)" type="button"><span class="pb-no">06</span><span class="pb-txt"><span class="pb-name">AI连板选股</span><span class="pb-sub">高胜率 · 持仓/空仓 · 自优化</span></span><span class="pb-live">每日</span></button>
-    <button class="pb-item" data-pf="lowdig" style="--pc:var(--c-lowdig)" type="button"><span class="pb-no">07</span><span class="pb-txt"><span class="pb-name">低位发掘</span><span class="pb-sub">AI自主 · 潜伏待起</span></span><span class="pb-live">AI自主</span></button>
-    <button class="pb-item" data-pf="event" style="--pc:var(--c-event)" type="button"><span class="pb-no">08</span><span class="pb-txt"><span class="pb-name">事件判读</span><span class="pb-sub">AI风险提示 · 全平台</span></span><span class="pb-live">AI判读</span></button>
-    <button class="pb-item" data-pf="allpicks" style="--pc:var(--c-allpicks)" type="button"><span class="pb-no">09</span><span class="pb-txt"><span class="pb-name">全平台选</span><span class="pb-sub">跨平台共识 · 去重汇总</span></span><span class="pb-live">AI汇总</span></button>
+    <button class="pb-item" data-pf="quant" style="--pc:var(--c-quant)" type="button"><span class="pb-no">02</span><span class="pb-txt"><span class="pb-name">AI 量化交易</span><span class="pb-sub">策略 · 全股推荐排序</span></span><span class="pb-live">全量</span></button>
+    <button class="pb-item" data-pf="picks" style="--pc:var(--c-picks)" type="button"><span class="pb-no">03</span><span class="pb-txt"><span class="pb-name">AI 选股</span><span class="pb-sub">09:45 / 13:15 双时段</span></span><span class="pb-live">留痕</span></button>
+    <button class="pb-item" data-pf="alpha" style="--pc:var(--c-alpha)" type="button"><span class="pb-no">04</span><span class="pb-txt"><span class="pb-name">AI连板选股</span><span class="pb-sub">高胜率 · 持仓/空仓 · 自优化</span></span><span class="pb-live">每日</span></button>
+    <button class="pb-item" data-pf="lowdig" style="--pc:var(--c-lowdig)" type="button"><span class="pb-no">05</span><span class="pb-txt"><span class="pb-name">低位发掘</span><span class="pb-sub">AI自主 · 潜伏待起</span></span><span class="pb-live">AI自主</span></button>
+    <button class="pb-item" data-pf="event" style="--pc:var(--c-event)" type="button"><span class="pb-no">06</span><span class="pb-txt"><span class="pb-name">事件判读</span><span class="pb-sub">AI风险提示 · 全平台</span></span><span class="pb-live">AI判读</span></button>
+    <button class="pb-item" data-pf="allpicks" style="--pc:var(--c-allpicks)" type="button"><span class="pb-no">07</span><span class="pb-txt"><span class="pb-name">全平台选</span><span class="pb-sub">跨平台共识 · 去重汇总</span></span><span class="pb-live">AI汇总</span></button>
   </div>
 </div>
 
@@ -1129,10 +1127,10 @@ body.learn-open #dataContractBar{visibility:hidden}
 <div id="pf-theme" class="platform-view" style="--pc:var(--c-theme)">
   <div class="swapbar" style="--pc:var(--c-theme)"><span class="sb-label">⇄ 交换平台</span>
     <button class="sb-chip" data-pf="war" type="button">00 连板作战台</button><button class="sb-chip cur" data-pf="theme" type="button">01 主线概念分析</button>
-    <button class="sb-chip" data-pf="fund" type="button">02 资金分析对比</button><button class="sb-chip" data-pf="ai" type="button">03 AI 智能分析</button>
-    <button class="sb-chip" data-pf="quant" type="button">04 AI 量化交易</button>
-    <button class="sb-chip" data-pf="picks" type="button">05 AI 选股</button>
-    <button class="sb-chip" data-pf="lowdig" type="button">07 低位发掘</button><button class="sb-chip" data-pf="event" type="button">08 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">09 全平台选</button>
+    
+    <button class="sb-chip" data-pf="quant" type="button">02 AI 量化交易</button>
+    <button class="sb-chip" data-pf="picks" type="button">03 AI 选股</button>
+    <button class="sb-chip" data-pf="lowdig" type="button">05 低位发掘</button><button class="sb-chip" data-pf="event" type="button">06 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">07 全平台选</button>
     <span class="sb-right">右下角 ⇄ 悬浮球 / Alt+S 可随时交换平台</span></div>
   <div class="vhead"><span class="vtag">PLATFORM 01 · MAINLINE CONCEPT ENGINE</span>
     <h2>主线概念分析平台 · 实时</h2>
@@ -1146,94 +1144,16 @@ body.learn-open #dataContractBar{visibility:hidden}
   <div class="disc"><b>口径说明：</b>热点主线来自东方财富涨停池按行业自动聚合（每个交易日收盘后自动生成，含涨停家数 / 连板家数 / 最高连板 / 首封时间；不含新闻催化，<b>不作为连板层级依据</b>）；实时均涨、涨停家数、封单、成交额、主力净额来自腾讯 1 秒行情 + 原站结构接口 + 真实分时快照。<b>连板口径双轨</b>：四大分析板块的连板分层沿用<b>上一交易日收盘梯队</b>作为 1进2 / 2进3 晋级观察基准（与同花顺「昨1板/昨2板」同口径）；<b>今日实时连板层级一律以东财实时涨停池 lbc 为权威源交叉校验</b>，逐只标注「今 N 板 · 已晋级 / 今未涨停 · 已断板」，并在二连板板块顶部给出今日实时梯队名单，两套口径不混用。非今日截面的连板梯队自动保鲜清空，已断板个股（如欧菲光 12-09 二板、12-10 断板）不再显示为连板。同一只个股可归属多个概念，涨停统计为「家次」而非去重家数。阶段判定是状态描述，不构成涨跌预测或投资建议。</div>
 </div>
 
-<!-- ===================== 平台 02：资金分析对比 ===================== -->
-<div id="pf-fund" class="platform-view" style="--pc:var(--c-fund)">
-  <div class="swapbar" style="--pc:var(--c-fund)"><span class="sb-label">⇄ 交换平台</span>
-    <button class="sb-chip" data-pf="war" type="button">00 连板作战台</button><button class="sb-chip" data-pf="theme" type="button">01 主线概念分析</button>
-    <button class="sb-chip cur" data-pf="fund" type="button">02 资金分析对比</button><button class="sb-chip" data-pf="ai" type="button">03 AI 智能分析</button>
-    <button class="sb-chip" data-pf="quant" type="button">04 AI 量化交易</button>
-    <button class="sb-chip" data-pf="picks" type="button">05 AI 选股</button>
-    <button class="sb-chip" data-pf="lowdig" type="button">07 低位发掘</button><button class="sb-chip" data-pf="event" type="button">08 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">09 全平台选</button>
-    <span class="sb-right">统一口径：封单/主力净额取原站，成交额/换手/量比取腾讯实时</span></div>
-  <div class="vhead"><span class="vtag">PLATFORM 02 · CAPITAL FLOW COMPARISON</span>
-    <h2>资金分析对比</h2>
-    <p>四大板块（上涨趋势 / 首板 / 二连板 / 3–6 连板）在封单厚度、成交额、主力净额、换手与量比上横向对比；个股给出主力净额 TOP 与净流出榜；象限图把「主力净额 × 换手」拆成锁筹、进攻、出货、观望四种资金状态。所有数值统一口径、不混用不同来源字段。</p>
-    <div class="vstat" id="fundStat"></div></div>
-  <div class="vpanel"><div class="vpanel-t"><span class="n">01</span>四大板块资金横向对比 · 1 秒实时</div>
-    <div class="vpanel-d">每根条按同组最大值归一化；封单缺失时按腾讯实时买一委托量折算；主力净额仅统计原站提供字段的样本。</div>
-    <div id="fundBars"></div></div>
-  <div class="vpanel"><div class="vpanel-t"><span class="n">02</span>个股资金榜 · 主力净额 / 封单 / 成交额 / 涨幅 / 概率</div>
-    <div class="vpanel-d">点击名称可查看该股贝叶斯概率校准与逐因子归因。</div>
-    <div id="fundTop"></div></div>
-  <div class="vgrid2">
-    <div class="vpanel" style="margin:0"><div class="vpanel-t"><span class="n">03</span>资金状态象限 · 主力净额 × 换手</div>
-      <div class="vpanel-d">红点为实时上涨、绿点为实时下跌；越靠右上越偏「放量进攻」，越靠右下越偏「锁筹惜售」。点击散点查看个股详情。</div>
-      <div class="quad" id="fundQuad"></div></div>
-    <div class="vpanel" style="margin:0"><div class="vpanel-t"><span class="n">04</span>AI 资金结构解读</div>
-      <div class="aiconcl" id="fundAI"></div></div>
-  </div>
-  <div class="disc"><b>口径与风险：</b>主力净额、流入流出比、封单金额来自原站结构接口，缺失时显示「--」并不参与判定；成交额、换手、量比、价格、涨跌幅来自腾讯 1 秒实时行情；不将东财、同花顺等不同口径的资金字段混合计算。资金流向是已发生成交的统计，不代表未来流向，不构成投资建议。</div>
-</div>
-
-<!-- ===================== 平台 03：AI 智能分析（更深） ===================== -->
-<div id="pf-ai" class="platform-view" style="--pc:var(--c-ai)">
-  <div class="swapbar" style="--pc:var(--c-ai)"><span class="sb-label">⇄ 交换平台</span>
-    <button class="sb-chip" data-pf="war" type="button">00 连板作战台</button><button class="sb-chip" data-pf="theme" type="button">01 主线概念分析</button>
-    <button class="sb-chip" data-pf="fund" type="button">02 资金分析对比</button><button class="sb-chip cur" data-pf="ai" type="button">03 AI 智能分析</button>
-    <button class="sb-chip" data-pf="quant" type="button">04 AI 量化交易</button>
-    <button class="sb-chip" data-pf="picks" type="button">05 AI 选股</button>
-    <button class="sb-chip" data-pf="lowdig" type="button">07 低位发掘</button><button class="sb-chip" data-pf="event" type="button">08 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">09 全平台选</button>
-    <span class="sb-right">选一只个股，查看完整 14 因子决策链</span></div>
-  <div class="vhead"><span class="vtag">PLATFORM 03 · DEEP BAYESIAN INTELLIGENCE</span>
-    <h2>AI 智能分析 · 14 因子深度校准</h2>
-    <p>在原 10 项证据（封板状态、封单强度、主力净额、流入流出比、量比、换手结构、题材强度、全网热点共振、市场情绪、风险控制）之上，V2 新增<b>主线传导、板块联动、封板稳定性、拥挤度</b>四项深度证据，形成 14 因子决策链。同时输出六大多因子画像、乐观/基准/悲观情景区间与逐因子反事实敏感度，把「为什么是这个概率」完整拆开。</p>
-    <div class="vstat" id="aiSub"></div>
-    <div class="evo" id="evoAI"></div>
-    <div style="margin-top:12px"><label style="font-size:10.5px;color:#9fb2d0;margin-right:9px">选择分析标的</label><select class="pick-sel" id="aiPick"></select></div></div>
-
-  <!-- ▼ V3：上涨趋势 AI 精选推荐（本平台核心：最能上涨概率的个股） -->
-  <div class="vpanel trpanel"><div class="vpanel-t"><span class="n">00</span>上涨趋势 AI 精选推荐 · 最能上涨概率的个股</div>
-    <div class="vpanel-d">从「上涨趋势」候选池出发，在 14 因子深度模型之上做<b>趋势专属二次校准</b>：叠加动量持续性、分时形态、资金真实性、主线共振，惩罚追高与拥挤，并按置信度收缩；先硬剔除 ST / 亏损 / 已封板 / 概念缺失 / 低置信样本，再<b>严格按趋势精选上涨概率降序</b>取 TOP N（综合评分仅裁决极接近的并列），最后施加「同主线 ≤2 只」分散约束。每只给出 AI 推荐理由、核心驱动点差、明日验证信号与失效条件。</div>
-    <div class="tr-tools">
-      <span class="tr-lab">精选数量</span>
-      <select class="select" id="trendTopN"><option value="3">TOP 3</option><option value="5" selected>TOP 5</option><option value="8">TOP 8</option><option value="10">TOP 10</option></select>
-      <button class="mchip" id="trendRecalc" type="button">↻ 重新推演</button>
-      <button class="mchip tr-hot" id="trendAnalyzeTop" type="button">★ 一键深度分析首选</button>
-      <span class="sb-right" id="trendAICount"></span>
-    </div>
-    <div class="trsum" id="trendAISum"></div>
-    <div class="trcards" id="trendAICards"></div>
-    <div class="disc"><b>模型口径：</b>「趋势精选上涨概率」是在 14 因子后验 logit 值上叠加 5 项趋势专属证据、并做置信收缩后的<b>条件概率估计</b>，不是真实胜率、不是涨跌预测；「综合推荐评分」= 概率 40% + 六因子 26% + 主线共振 14% + 置信 10% + 形态资金 10% − 拥挤/追高惩罚。卡片内「趋势三情景」与二次校准共用同一 logit 与置信收缩，<b>基准情景恰好等于精选概率</b>；「14 因子后验」为原始深度模型结果，两者口径分开标注。验证信号与失效条件是<b>条件触发式观察清单</b>，供盯盘核对，不是买卖指令。精选结果与概率随腾讯 1 秒行情更新，不构成投资建议。</div>
-  </div>
-
-  <div class="vpanel"><div class="vpanel-t"><span class="n">01</span>贝叶斯决策链 · 先验 → 10 项证据 → 4 项深度证据 → 后验</div>
-    <div class="vpanel-d">每一步都可追溯：先验取全网公开统计，证据来自实时量价/资金/题材/主线/分时，后验经 logistic 加权与证据收缩。</div>
-    <div class="chain" id="aiChain"></div></div>
-  <div class="vgrid2">
-    <div class="vpanel" style="margin:0"><div class="vpanel-t"><span class="n">02</span>14 因子证据贡献</div><div id="aiEv" class="evlist"></div></div>
-    <div class="vpanel" style="margin:0"><div class="vpanel-t"><span class="n">03</span>三情景概率推演</div>
-      <div class="vpanel-d">区间宽度由 14 项证据的分歧度（σ）决定，证据越互斥区间越宽。</div><div class="scen" id="aiScen"></div></div>
-  </div>
-  <div class="vgrid2">
-    <div class="vpanel" style="margin:0"><div class="vpanel-t"><span class="n">04</span>反事实敏感度 · 逐因子移除</div><div id="aiCounter" class="evlist"></div></div>
-    <div class="vpanel" style="margin:0"><div class="vpanel-t"><span class="n">05</span>六大多因子画像</div>
-      <div class="vpanel-d">动量 / 资金 / 题材 / 情绪 / 质量 / 流动性，均按可解释规则标准化到 0–100。</div>
-      <div class="factor6" id="aiF6"></div>
-      <div class="vpanel-t" style="margin-top:18px"><span class="n">06</span>AI 结论与风险清单</div><div class="aiconcl" id="aiConcl" style="margin-top:9px"></div></div>
-  </div>
-  <div class="disc"><b>模型性质：</b>「上涨概率」是<b>贝叶斯校准的条件概率估计</b>，不是真实胜率、不是涨跌预测、不构成投资建议；「晋级概率」与「次日上涨」是不同事件，分别校准。情景与反事实为模型敏感性分析，用于解释结论由哪些变量驱动，不代表未来会发生。原接口限频或字段缺失时页面明确标注置信度，绝不伪造数据。</div>
-</div>
-
-<!-- ===================== 平台 04：AI 量化交易（全个股推荐排序评分） ===================== -->
+<!-- ===================== 平台 02：AI 量化交易（全个股推荐排序评分） ===================== -->
 <div id="pf-quant" class="platform-view" style="--pc:var(--c-quant)">
   <div class="swapbar" style="--pc:var(--c-quant)"><span class="sb-label">⇄ 交换平台</span>
     <button class="sb-chip" data-pf="war" type="button">00 连板作战台</button><button class="sb-chip" data-pf="theme" type="button">01 主线概念分析</button>
-    <button class="sb-chip" data-pf="fund" type="button">02 资金分析对比</button><button class="sb-chip" data-pf="ai" type="button">03 AI 智能分析</button>
-    <button class="sb-chip cur" data-pf="quant" type="button">04 AI 量化交易</button>
-    <button class="sb-chip" data-pf="picks" type="button">05 AI 选股</button>
-    <button class="sb-chip" data-pf="lowdig" type="button">07 低位发掘</button><button class="sb-chip" data-pf="event" type="button">08 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">09 全平台选</button>
+    
+    <button class="sb-chip cur" data-pf="quant" type="button">02 AI 量化交易</button>
+    <button class="sb-chip" data-pf="picks" type="button">03 AI 选股</button>
+    <button class="sb-chip" data-pf="lowdig" type="button">05 低位发掘</button><button class="sb-chip" data-pf="event" type="button">06 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">07 全平台选</button>
     <span class="sb-right">全部个股 · 排序 · 评分 · 策略适配</span></div>
-  <div class="vhead"><span class="vtag">PLATFORM 04 · AI-DRIVEN QUANT ENGINE</span>
+  <div class="vhead"><span class="vtag">PLATFORM 02 · AI-DRIVEN QUANT ENGINE</span>
     <h2>AI 主导量化交易平台</h2>
     <p>由 AI 依据当前市场环境（上涨占比、连板梯队高度、封板率先验、主线共振强度、换手结构）动态判定<b>主导量化策略</b>，并对<b>全部样本个股</b>逐只输出综合推荐评分与排序：融合 14 因子后验上涨概率、六大多因子、全网主线共振、置信度收缩、晋级概率与风险调整。排序、概率、涨幅、主线成分股实时均涨随 1 秒行情更新，表头可切换排序键。</p>
     <div class="vstat" id="quantStat"></div><div class="evo" id="evoQuant"></div></div>
@@ -1243,10 +1163,10 @@ body.learn-open #dataContractBar{visibility:hidden}
 
   <!-- ▼ V3：上涨趋势 AI 量化精选（与 AI 智能分析共用同一套选股引擎） -->
   <div class="vpanel"><div class="vpanel-t"><span class="n">02</span>上涨趋势 AI 量化精选 · 推荐评分个股 + 策略适配 + 条件触发</div>
-    <div class="vpanel-d">与平台 03 共用同一套趋势精选引擎，但换成量化视角：对每只精选股计算<b>五套策略的个股适配度</b>并给出主导跟踪方式；「验证条件」按量比、主线强度、题材宽度、分时回撤、涨幅过热度给出<b>可核对的条件触发清单</b>（✓ 数 = 当前已满足条数），「失效条件」说明什么情况下推荐逻辑不再成立。点「AI 归因」跳到 14 因子深度分析，点「榜中定位」在下方全量榜中找到该股。</div>
+    <div class="vpanel-d">与趋势精选卡片共用同一套选股引擎，但换成量化视角：对每只精选股计算<b>五套策略的个股适配度</b>并给出主导跟踪方式；「验证条件」按量比、主线强度、题材宽度、分时回撤、涨幅过热度给出<b>可核对的条件触发清单</b>（✓ 数 = 当前已满足条数），「失效条件」说明什么情况下推荐逻辑不再成立。点「AI 归因」跳到 14 因子深度分析，点「榜中定位」在下方全量榜中找到该股。</div>
     <div class="tr-tools">
       <label class="tr-chk"><input type="checkbox" id="trendOnly"> 全部个股榜仅看 AI 趋势精选</label>
-      <button class="mchip" id="trendGoAI" type="button">去 AI 智能分析看精选 ↗</button>
+      <button class="mchip" id="trendGoAI" type="button">查看首只精选详情 ↗</button>
       <span class="sb-right" id="trendQuantCount"></span>
     </div>
     <div class="trsum" id="trendQuantSum"></div>
@@ -1279,15 +1199,15 @@ body.learn-open #dataContractBar{visibility:hidden}
   <div class="disc"><b>重要声明：</b>本平台的「信号分层 / 综合评分 / 策略适配度」全部是<b>量化观察优先级与信息整理工具</b>，仅供盯盘排序与研究使用，<b>不是买卖指令、不是收益预测、不构成任何投资建议</b>。评分基于全网公开统计先验、原站结构接口、同花顺 iFinD 概念、全网检索热点与腾讯 1 秒行情的可解释计算；数据限频或缺失时会以降低置信度的方式体现，不会伪造。市场有风险，决策请自行独立判断。</div>
 </div>
 
-<!-- ===================== 平台 05：09:45 / 13:15 双时段 AI 选股（云端留痕 + 验证） ===================== -->
+<!-- ===================== 平台 03：09:45 / 13:15 双时段 AI 选股（云端留痕 + 验证） ===================== -->
 <div id="pf-picks" class="platform-view" style="--pc:var(--c-picks)">
   <div class="swapbar" style="--pc:var(--c-picks)"><span class="sb-label">⇄ 交换平台</span>
     <button class="sb-chip" data-pf="war" type="button">00 连板作战台</button><button class="sb-chip" data-pf="theme" type="button">01 主线概念分析</button>
-    <button class="sb-chip" data-pf="fund" type="button">02 资金分析对比</button><button class="sb-chip" data-pf="ai" type="button">03 AI 智能分析</button>
-    <button class="sb-chip" data-pf="quant" type="button">04 AI 量化交易</button><button class="sb-chip cur" data-pf="picks" type="button">05 AI 选股</button>
-    <button class="sb-chip" data-pf="lowdig" type="button">07 低位发掘</button><button class="sb-chip" data-pf="event" type="button">08 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">09 全平台选</button>
+    
+    <button class="sb-chip" data-pf="quant" type="button">02 AI 量化交易</button><button class="sb-chip cur" data-pf="picks" type="button">03 AI 选股</button>
+    <button class="sb-chip" data-pf="lowdig" type="button">05 低位发掘</button><button class="sb-chip" data-pf="event" type="button">06 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">07 全平台选</button>
     <span class="sb-right">09:45 / 13:15 双时段 · 各池 1 只 · 剔除一字板 · 次日验证</span></div>
-  <div class="vhead"><span class="vtag">PLATFORM 05 · DUAL-SESSION AI PICKS</span>
+  <div class="vhead"><span class="vtag">PLATFORM 03 · DUAL-SESSION AI PICKS</span>
     <h2>09:45 / 13:15 多梯队 AI 选股 · 核对与验证</h2>
     <p><b>09:45</b> 从趋势股、首板、2–6 连板、板块龙头各选 1 只；<b>13:15</b> 专门从首板、2–6 连板中选取模型上涨概率最高的各 1 只。两个会话均剔除一字板、分别本地留痕，次日按「选中价→当日收盘」自动验证，并生成同日双会话对比。</p>
     <div class="vstat" id="p945Stat"></div>
@@ -1309,7 +1229,7 @@ body.learn-open #dataContractBar{visibility:hidden}
 </div>
 
 
-<!-- ===================== 平台 06：AI连板选股（高胜率 · 持仓/空仓 · 自优化）【新增，原有板块未改动】 ===================== -->
+<!-- ===================== 平台 04：AI连板选股（高胜率 · 持仓/空仓 · 自优化）【新增，原有板块未改动】 ===================== -->
 <div id="pf-alpha" class="platform-view" style="--pc:var(--c-alpha)">
   <style>
   #pf-alpha .alpha-wrap{max-width:1180px;margin:0 auto}
@@ -1361,13 +1281,13 @@ body.learn-open #dataContractBar{visibility:hidden}
   </style>
   <div class="swapbar" style="--pc:var(--c-alpha)"><span class="sb-label">⇄ 交换平台</span>
     <button class="sb-chip" data-pf="war" type="button">00 连板作战台</button><button class="sb-chip" data-pf="theme" type="button">01 主线概念分析</button>
-    <button class="sb-chip" data-pf="fund" type="button">02 资金分析对比</button><button class="sb-chip" data-pf="ai" type="button">03 AI 智能分析</button>
-    <button class="sb-chip" data-pf="quant" type="button">04 AI 量化交易</button><button class="sb-chip" data-pf="picks" type="button">05 AI 选股</button>
-    <button class="sb-chip cur" data-pf="alpha" type="button">06 AI连板选股</button>
-    <button class="sb-chip" data-pf="lowdig" type="button">07 低位发掘</button><button class="sb-chip" data-pf="event" type="button">08 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">09 全平台选</button>
+    
+    <button class="sb-chip" data-pf="quant" type="button">02 AI 量化交易</button><button class="sb-chip" data-pf="picks" type="button">03 AI 选股</button>
+    <button class="sb-chip cur" data-pf="alpha" type="button">04 AI连板选股</button>
+    <button class="sb-chip" data-pf="lowdig" type="button">05 低位发掘</button><button class="sb-chip" data-pf="event" type="button">06 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">07 全平台选</button>
     <span class="sb-right">确定性四层叠加 · 每日最多3只/同板块≤2只 · 隔天验证 · 自优化</span></div>
   <div class="alpha-wrap">
-    <div class="a-top"><div class="no">06</div>
+    <div class="a-top"><div class="no">04</div>
       <div><h2>AI 连板选股 · 高胜率板块</h2><div class="sub">确定性四层叠加 · 持仓/空仓决策 · 隔天验证 · 样本达标自动优化</div></div>
       <div class="ver" id="alphaVer">模型 v1.0</div>
       <button class="hg-open-btn" data-hg-open="alpha" type="button">AI命中规律参考组</button><button class="hg-open-btn af-open-btn" data-af-open="1" type="button">AI 预测</button></div>
@@ -1395,7 +1315,7 @@ body.learn-open #dataContractBar{visibility:hidden}
   </div>
 </div>
 
-<!-- ===================== 平台 07：低位发掘 · AI 自主潜伏分析 ===================== -->
+<!-- ===================== 平台 05：低位发掘 · AI 自主潜伏分析 ===================== -->
 <style>
   #pf-lowdig .ld-wrap{padding:16px 18px 24px}
   #pf-lowdig .ld-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -1433,13 +1353,13 @@ body.learn-open #dataContractBar{visibility:hidden}
 <div id="pf-lowdig" class="platform-view" style="--pc:var(--c-lowdig)">
   <div class="swapbar" style="--pc:var(--c-lowdig)"><span class="sb-label">⇄ 交换平台</span>
     <button class="sb-chip" data-pf="war" type="button">00 连板作战台</button><button class="sb-chip" data-pf="theme" type="button">01 主线概念分析</button>
-    <button class="sb-chip" data-pf="fund" type="button">02 资金分析对比</button><button class="sb-chip" data-pf="ai" type="button">03 AI 智能分析</button>
-    <button class="sb-chip" data-pf="quant" type="button">04 AI 量化交易</button><button class="sb-chip" data-pf="picks" type="button">05 AI 选股</button>
-    <button class="sb-chip" data-pf="alpha" type="button">06 AI连板选股</button>
-    <button class="sb-chip cur" data-pf="lowdig" type="button">07 低位发掘</button>
+    
+    <button class="sb-chip" data-pf="quant" type="button">02 AI 量化交易</button><button class="sb-chip" data-pf="picks" type="button">03 AI 选股</button>
+    <button class="sb-chip" data-pf="alpha" type="button">04 AI连板选股</button>
+    <button class="sb-chip cur" data-pf="lowdig" type="button">05 低位发掘</button>
     <span class="sb-right">无需设置 · AI 自主分析低位 / 资金潜伏 / 起爆前兆 · 实时刷新</span></div>
   <div class="ld-wrap">
-    <div class="ld-top"><div class="no">07</div>
+    <div class="ld-top"><div class="no">05</div>
       <div><h2>低位发掘 · AI 自主潜伏分析</h2><div class="sub">无需设置参数 · AI 自动从真实行情中筛选「位置低 + 资金潜伏 + 起爆前兆」并给出上涨倾向</div></div>
       <span class="ld-auto">✦ AI 自主推荐</span></div>
     <div class="ld-sum" id="ldSum"></div>
@@ -1555,14 +1475,14 @@ body.learn-open #dataContractBar{visibility:hidden}
 <div id="pf-event" class="platform-view" style="--pc:var(--c-event)">
   <div class="swapbar" style="--pc:var(--c-event)"><span class="sb-label">⇄ 交换平台</span>
     <button class="sb-chip" data-pf="war" type="button">00 连板作战台</button><button class="sb-chip" data-pf="theme" type="button">01 主线概念分析</button>
-    <button class="sb-chip" data-pf="fund" type="button">02 资金分析对比</button><button class="sb-chip" data-pf="ai" type="button">03 AI 智能分析</button>
-    <button class="sb-chip" data-pf="quant" type="button">04 AI 量化交易</button><button class="sb-chip" data-pf="picks" type="button">05 AI 选股</button>
-    <button class="sb-chip" data-pf="alpha" type="button">06 AI连板选股</button>
-    <button class="sb-chip" data-pf="lowdig" type="button">07 低位发掘</button>
-    <button class="sb-chip cur" data-pf="event" type="button">08 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">09 全平台选</button>
+    
+    <button class="sb-chip" data-pf="quant" type="button">02 AI 量化交易</button><button class="sb-chip" data-pf="picks" type="button">03 AI 选股</button>
+    <button class="sb-chip" data-pf="alpha" type="button">04 AI连板选股</button>
+    <button class="sb-chip" data-pf="lowdig" type="button">05 低位发掘</button>
+    <button class="sb-chip cur" data-pf="event" type="button">06 事件判读</button><button class="sb-chip" data-pf="allpicks" type="button">07 全平台选</button>
     <span class="sb-right">市场事件智能判读 · 全平台选股风险提示 · 不改名单与模型</span></div>
   <div class="ev-wrap">
-    <div class="ev-top"><div class="no">08</div>
+    <div class="ev-top"><div class="no">06</div>
       <div><h2>事件判读 · 全平台风险提示</h2><div class="sub">判读真实市场事件，逐只覆盖全平台选股，给出可解释的风险等级与提示</div></div>
       <span class="ev-mode" id="evMode">判读中…</span>
       <div class="ev-actions"><button class="ev-btn" id="evRefresh" type="button">↻ 重新判读</button><button class="ev-btn" id="evInputBtn" type="button">＋ 录入事件</button></div></div>
@@ -1587,15 +1507,15 @@ body.learn-open #dataContractBar{visibility:hidden}
 <div id="pf-allpicks" class="platform-view" style="--pc:var(--c-allpicks)">
   <div class="swapbar" style="--pc:var(--c-allpicks)"><span class="sb-label">⇄ 交换平台</span>
     <button class="sb-chip" data-pf="war" type="button">00 连板作战台</button><button class="sb-chip" data-pf="theme" type="button">01 主线概念分析</button>
-    <button class="sb-chip" data-pf="fund" type="button">02 资金分析对比</button><button class="sb-chip" data-pf="ai" type="button">03 AI 智能分析</button>
-    <button class="sb-chip" data-pf="quant" type="button">04 AI 量化交易</button><button class="sb-chip" data-pf="picks" type="button">05 AI 选股</button>
-    <button class="sb-chip" data-pf="alpha" type="button">06 AI连板选股</button>
-    <button class="sb-chip" data-pf="lowdig" type="button">07 低位发掘</button>
-    <button class="sb-chip" data-pf="event" type="button">08 事件判读</button>
-    <button class="sb-chip cur" data-pf="allpicks" type="button">09 全平台选</button>
+    
+    <button class="sb-chip" data-pf="quant" type="button">02 AI 量化交易</button><button class="sb-chip" data-pf="picks" type="button">03 AI 选股</button>
+    <button class="sb-chip" data-pf="alpha" type="button">04 AI连板选股</button>
+    <button class="sb-chip" data-pf="lowdig" type="button">05 低位发掘</button>
+    <button class="sb-chip" data-pf="event" type="button">06 事件判读</button>
+    <button class="sb-chip cur" data-pf="allpicks" type="button">07 全平台选</button>
     <span class="sb-right">跨平台真实选股去重汇总 · 共识排序 · 风险提示 · 不改名单与模型</span></div>
   <div class="ap-wrap">
-    <div class="ap-top"><div class="no">09</div>
+    <div class="ap-top"><div class="no">07</div>
       <div><h2>全平台选 · 跨平台共识汇总</h2><div class="sub">只读聚合各平台真实已落盘选股，按代码去重、按跨平台共识排序，附概念与 08 风险提示</div></div>
       <span class="ap-mode" id="apMode">汇总中…</span>
       <div class="ap-actions"><button class="ap-btn" id="apRefresh" type="button">↻ 刷新汇总</button></div></div>
@@ -1811,7 +1731,7 @@ body.learn-open #dataContractBar{visibility:hidden}
  }
 }</script>
 <script>
-/* ===== 平台 06：AI连板选股 渲染逻辑（新增，独立于原有 6 板块） ===== */
+/* ===== 平台 04：AI连板选股 渲染逻辑（新增，独立于原有 6 板块） ===== */
 (function(){
   var FALL=null;
   try{FALL=JSON.parse(document.getElementById('alphaFallbackData').textContent)}catch(e){FALL=null}
@@ -5192,14 +5112,12 @@ setInterval(()=>{if(!document.hidden)loadTop5(true)},60000);
 const PF=[
  {id:'war',  no:'00',name:'连板作战台', sub:'四板块 · 贝叶斯校准',   c:'var(--c-war)',   live:''},
  {id:'theme',no:'01',name:'主线概念分析', sub:'实时热度 · 阶段判定',   c:'var(--c-theme)', live:'1s 实时'},
- {id:'fund', no:'02',name:'资金分析对比', sub:'板块 · 个股 · 象限',    c:'var(--c-fund)',  live:'1s 实时'},
- {id:'ai',   no:'03',name:'AI 智能分析',  sub:'14 因子 · 情景推演',    c:'var(--c-ai)',    live:'AI 深度'},
- {id:'quant',no:'04',name:'AI 量化交易',  sub:'策略 · 全股推荐排序',   c:'var(--c-quant)', live:'全量评分'},
- {id:'picks',no:'05',name:'AI 选股', sub:'09:45 / 13:15 双时段',  c:'var(--c-picks)', live:'本地留痕'},
- {id:'alpha',no:'06',name:'AI连板选股', sub:'高胜率 · 持仓/空仓 · 自优化', c:'var(--c-alpha)', live:'每日信号'},
- {id:'lowdig',no:'07',name:'低位发掘', sub:'AI自主 · 潜伏待起', c:'var(--c-lowdig)', live:'AI自主'},
- {id:'event',no:'08',name:'事件判读', sub:'AI风险提示 · 全平台', c:'var(--c-event)', live:'AI判读'},
- {id:'allpicks',no:'09',name:'全平台选', sub:'跨平台共识 · 去重汇总', c:'var(--c-allpicks)', live:'AI汇总'}
+ {id:'quant',no:'02',name:'AI 量化交易',  sub:'策略 · 全股推荐排序',   c:'var(--c-quant)', live:'全量评分'},
+ {id:'picks',no:'03',name:'AI 选股', sub:'09:45 / 13:15 双时段',  c:'var(--c-picks)', live:'本地留痕'},
+ {id:'alpha',no:'04',name:'AI连板选股', sub:'高胜率 · 持仓/空仓 · 自优化', c:'var(--c-alpha)', live:'每日信号'},
+ {id:'lowdig',no:'05',name:'低位发掘', sub:'AI自主 · 潜伏待起', c:'var(--c-lowdig)', live:'AI自主'},
+ {id:'event',no:'06',name:'事件判读', sub:'AI风险提示 · 全平台', c:'var(--c-event)', live:'AI判读'},
+ {id:'allpicks',no:'07',name:'全平台选', sub:'跨平台共识 · 去重汇总', c:'var(--c-allpicks)', live:'AI汇总'}
 ];
 Object.assign(state,{platform:'war',pfRendered:{war:true,theme:false,fund:false,ai:false,quant:false,picks:false,alpha:false,lowdig:false,event:false,allpicks:false},
   rankSort:'up',rankDir:-1,rankQuery:'',rankBoard:'all',deepCode:null,themeStats:[],fundStats:null,
@@ -5385,7 +5303,7 @@ function computeThemeStats(){
   return out.sort((a,b)=>b.score-a.score);
 }
 
-/* ---------- 平台 07：低位发掘 · AI 自主潜伏分析（无需设置，自动从真实行情筛选） ---------- */
+/* ---------- 平台 05：低位发掘 · AI 自主潜伏分析（无需设置，自动从真实行情筛选） ---------- */
 function lowDigAnalyze(x){
   const q=state.quotes[x.code]||{},c=x.calc||{};
   const pct=q.pct!=null?num(q.pct):num(x.chg);
@@ -5690,8 +5608,6 @@ function backPrevPlatform(){
 }
 function renderPlatform(id){
   if(id==='theme')renderTheme();
-  else if(id==='fund')renderFund();
-  else if(id==='ai')renderAI();
   else if(id==='quant')renderQuant();
   else if(id==='picks')renderPicks();
   else if(id==='alpha')renderAlpha();
@@ -5701,8 +5617,6 @@ function renderPlatform(id){
 }
 function refreshPlatform(id){
   if(id==='theme')renderTheme();
-  else if(id==='fund')renderFund();
-  else if(id==='ai')renderAI();
   else if(id==='quant')renderQuant();
   else if(id==='picks')renderPicks();
   else if(id==='alpha')renderAlpha();
@@ -5711,7 +5625,7 @@ function refreshPlatform(id){
   else if(id==='allpicks')renderAllPicks(true);
 }
 
-/* ---------- 平台 05：09:45 / 13:15 双时段多梯队 AI 选股 ---------- */
+/* ---------- 平台 03：09:45 / 13:15 双时段多梯队 AI 选股 ---------- */
 function p945QuoteTime(s){
   s=String(s||'');
   const m=s.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/);
@@ -6163,7 +6077,7 @@ function liveAI(){
   set('4 项深度证据',sign(D.deepProb-c.upProb)+' pt');set('14 因子后验',D.deepProb.toFixed(1)+'%');
 }
 
-/* ---------- 平台 04：AI 量化交易（策略适配 + 全个股推荐排序评分） ---------- */
+/* ---------- 平台 02：AI 量化交易（策略适配 + 全个股推荐排序评分） ---------- */
 const STRATS=[
  {n:'趋势跟随',d:'量价与均线多头排列，适合上涨趋势候选池',base:'momentum'},
  {n:'首板打板',d:'封单厚度 + 早盘封板，首板隔日溢价为先验',base:'capital'},
@@ -6299,9 +6213,8 @@ function bindPlatforms(){
   const back=$('#backHub');
   if(back){back.textContent='⇄ 交换平台';back.className='btn swap-btn';back.setAttribute('href','#');back.onclick=e=>{e.preventDefault();swapExchange()}}
   const old=$('#oldFirstboard');
-  if(old){old.textContent='AI 深度分析 ↗';old.className='btn';old.setAttribute('href','#');old.onclick=e=>{e.preventDefault();switchPlatform('ai')}}
+  if(old){old.textContent='个股深度分析 ↗';old.className='btn';old.setAttribute('href','#');old.onclick=e=>{e.preventDefault();const c=state.deepCode||(state.universe[0]&&state.universe[0].code);if(c)openDetail(c)}}
   // AI 平台选股
-  const pick=$('#aiPick');if(pick)pick.onchange=()=>{state.deepCode=pick.value;renderAI()};
   // 量化平台排序/筛选
   const q=$('#rankQuery');if(q)q.oninput=()=>{state.rankQuery=q.value;renderRank()};
   const b=$('#rankBoard');if(b)b.onchange=()=>{state.rankBoard=b.value;renderRank()};
@@ -6309,7 +6222,7 @@ function bindPlatforms(){
   const head=$('#rankHead');
   if(head)head.onclick=e=>{const th=e.target.closest('th[data-sortkey]');if(!th)return;const k=th.dataset.sortkey;
     if(state.rankSort===k)state.rankDir*=-1;else{state.rankSort=k;state.rankDir=-1}renderRank()};
-  // 键盘快捷键：Alt+1..9 切平台，Alt+S 交换
+  // 键盘快捷键：Alt+1..7 切平台，Alt+S 交换
   document.addEventListener('keydown',e=>{if(!e.altKey)return;
     if(e.key==='s'||e.key==='S'){e.preventDefault();swapExchange();return}
     if(e.key==='b'||e.key==='B'){e.preventDefault();backPrevPlatform();return}
@@ -6552,7 +6465,7 @@ function trendSumHTML(C,withStrategy){
       (withStrategy?'策略列给出该股最适配的量化跟踪方式。':'')+'</div>';
 }
 
-/* ---------- 平台 03：AI 智能分析的趋势精选卡片 ---------- */
+/* ---------- 平台 02：AI 量化精选的趋势卡片 ---------- */
 function trendAICardHTML(o,i){
   const x=o.x,D=o.D,F=D.F,V=trendVerify(o),R=trendRisks(o);
   const drive=D.counter.filter(e=>e.pt>0).slice(0,3);
@@ -6595,7 +6508,7 @@ function renderTrendAI(){
   setTimeout(()=>{try{box.querySelectorAll('canvas[data-chart]').forEach(c=>drawChart(c,c.dataset.chart))}catch(e){}},30);
 }
 
-/* ---------- 平台 04：AI 量化的趋势精选表（策略适配 + 条件触发） ---------- */
+/* ---------- 平台 02：AI 量化的趋势精选表（策略适配 + 条件触发） ---------- */
 function renderTrendQuant(){
   const body=$('#trendQuantBody');if(!body)return;
   const C=trendEngine(true);
@@ -6638,11 +6551,8 @@ function bindTrendCards(root){
       const code=b.dataset.tdeep||b.dataset.topen||b.dataset.tquant||b.dataset.tlocate;
       if(b.dataset.tdeep){
         state.deepCode=code;
-        if(state.platform!=='ai')switchPlatform('ai');
-        const sel=$('#aiPick');if(sel)sel.value=code;
-        try{renderAI()}catch(e){}
-        const p=document.querySelector('#pf-ai .vpanel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});
-        toast('已载入 14 因子深度分析');
+        try{openDetail(code)}catch(e){}
+        toast('已打开个股 14 因子详情');
       }else if(b.dataset.topen){
         try{openDetail(code)}catch(e){}
       }else if(b.dataset.tquant){
@@ -6738,15 +6648,14 @@ function bindTrend(){
     const code=card&&card.dataset.tcode;
     if(!code){toast('当前无精选标的');return;}
     state.deepCode=code;
-    const sel=$('#aiPick');if(sel)sel.value=code;
-    try{renderAI()}catch(e){}
-    const p=document.querySelector('#pf-ai .vpanel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});
+    try{openDetail(code)}catch(e){}
     const x=state.universe.find(y=>y.code===code);
-    toast('已载入首选 '+(x?x.name:code)+' 的 14 因子深度分析');
+    toast('已打开首选 '+(x?x.name:code)+' 的 14 因子深度分析');
   };
   const ga=$('#trendGoAI');if(ga)ga.onclick=()=>{
-    if(state.platform!=='ai')switchPlatform('ai');
-    const p=document.querySelector('.trpanel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});
+    const card=document.querySelector('#trendQuantBody tr[data-tcode]');
+    const code=card&&card.dataset.tcode||(state.universe[0]&&state.universe[0].code);
+    if(code)openDetail(code);
   };
   const to=$('#trendOnly');if(to)to.onchange=()=>{
     state.trendOnly=to.checked;trendEngine(true);
