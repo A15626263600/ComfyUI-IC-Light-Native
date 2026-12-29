@@ -2867,8 +2867,9 @@ window.__qtLive=(function(){
     var codes=codesInDom();if(!codes.length)return;
     var now=Date.now(),fz=isFrozen();
     var missing=codes.some(function(c){return !Q[c];});
-    // 静止阶段收盘价不变：仅补齐缺失行情 / 每 5 分钟校验一次，不再每 3 秒重绘
-    if(fz){ if(missing||now-LAST>300000)load(codes); return; }
+    // 静止阶段收盘价不变：缺失行情 30 秒退避补一次、每 5 分钟强制校验一次，
+    // 避免个别无行情标的导致每 3 秒反复请求与整页重绘
+    if(fz){ if(now-LAST>=300000||(missing&&now-LAST>=30000))load(codes); return; }
     else { if(now-LAST>=2500||missing)load(codes);else paint(); }
   }
   function kick(){
