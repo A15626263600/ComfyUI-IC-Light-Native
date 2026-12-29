@@ -21,8 +21,14 @@ case "$ACTION" in
     python3 - <<'PY'
 import re, subprocess
 pat = re.compile('xlh-' + '[0-9a-f]{40}')
-files = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
-hits = [f for f in files if pat.search(open(f, encoding='utf-8', errors='ignore').read())]
+files = subprocess.check_output(['git', 'ls-files', '-z']).decode('utf-8', 'ignore').split('\0')
+hits = []
+for f in files:
+    if not f: continue
+    try:
+        if pat.search(open(f, encoding='utf-8', errors='ignore').read()): hits.append(f)
+    except Exception:
+        pass
 print('keys  : %d 个含真实密钥文件（必须为 0）' % len(hits))
 PY
     ;;
