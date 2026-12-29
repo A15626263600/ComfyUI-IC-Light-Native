@@ -7226,6 +7226,81 @@ html.hg-lock{overflow:hidden!important}
 @media(max-width:760px){.qt-tm{margin-left:0}}
 .af-adv-kv{font-size:11px;color:var(--ink);line-height:1.65;margin-top:3px}
 .af-err{font-size:11px;color:#f5b36b;margin-top:4px;line-height:1.6}
+/* ===== 全平台个股涨跌统一强标识（红涨绿跌 · 放大 · 色块 · ▲▼ 箭头） =====
+   覆盖：00 连板作战台 / 01 主线概念 / 02 AI量化 / 03 AI选股 / 04 AI连板 /
+   05 低位发掘 / 06 事件判读 / 07 全平台选 / 09:45·13:15 快照 / 个股详情弹层；
+   仅增强展示样式，不改任何数值、模型、名单与定格哈希。 */
+:root{
+  --up:#ff6258;--down:#2ee08a;
+  --up-bg:rgba(255,98,88,.18);--up-bd:rgba(255,98,88,.56);--up-sh:0 2px 10px rgba(255,98,88,.18);
+  --down-bg:rgba(46,224,138,.16);--down-bd:rgba(46,224,138,.52);--down-sh:0 2px 10px rgba(46,224,138,.16);
+}
+.up,.eh-up,.ap-up,.p945-up{--chg-c:var(--up);--chg-bg:var(--up-bg);--chg-bd:var(--up-bd);--chg-sh:var(--up-sh)}
+.down,.eh-down,.ap-down,.p945-down{--chg-c:var(--down);--chg-bg:var(--down-bg);--chg-bd:var(--down-bd);--chg-sh:var(--down-sh)}
+/* 内联涨跌徽章：实时条 / 概念 / 五股 / 芯片 / 事件 / 04·06 实时监测 */
+.qt-pc.up,.qt-pc.down,.eh-pc.eh-up,.eh-pc.eh-down,
+.dv.up,.dv.down,.ab-tag.up,.ab-tag.down,
+[data-lv="mem"].up,[data-lv="mem"].down,
+[data-tf="pct"].up,[data-tf="pct"].down,
+.t5-vf i.up,.t5-vf i.down,
+.ap-quote.ap-up,.ap-quote.ap-down,.ev-q.ap-up,.ev-q.ap-down,
+.mchip b.up,.mchip b.down{
+  display:inline-flex!important;align-items:center;gap:3px;
+  font-size:13px!important;font-weight:860!important;line-height:1.2!important;
+  padding:3px 7px!important;border-radius:6px!important;white-space:nowrap!important;
+  border:1px solid var(--chg-bd)!important;background:var(--chg-bg)!important;
+  color:var(--chg-c)!important;box-shadow:var(--chg-sh)!important;
+  font-variant-numeric:tabular-nums!important;
+}
+/* 个股详情弹层：现价与涨幅主视觉 */
+.stock-quote .pct.up,.stock-quote .pct.down{
+  font-size:19px!important;font-weight:900!important;line-height:1.15!important;
+  padding:4px 9px!important;border-radius:8px!important;white-space:nowrap!important;
+  border:1px solid var(--chg-bd)!important;background:var(--chg-bg)!important;
+  color:var(--chg-c)!important;box-shadow:var(--chg-sh)!important;
+  display:inline-flex!important;align-items:center;gap:4px;font-variant-numeric:tabular-nums!important;
+}
+.stock-quote .price.up,.stock-quote .price.down{font-size:17px!important;font-weight:880!important;color:var(--chg-c)!important}
+.qt-px.up,.qt-px.down,.eh-px.eh-up,.eh-px.eh-down{font-size:14px!important;font-weight:880!important;color:var(--chg-c)!important}
+.qt-st.up,.qt-st.down{font-size:10px!important;font-weight:820!important;padding:2px 6px!important;
+  border:1px solid var(--chg-bd)!important;background:var(--chg-bg)!important;color:var(--chg-c)!important}
+.ap-arrow{font-size:1.1em;margin-right:2px}
+/* 表格涨跌列：主表 / 实时列 / 09:45·13:15 回填核对表 */
+.rank-tbl td[data-f="pct"].up,.rank-tbl td[data-f="pct"].down,
+.vtable td[data-live-pct].up,.vtable td[data-live-pct].down,
+td.p945-up,td.p945-down,b.eh-up,b.eh-down{
+  font-size:15px!important;font-weight:880!important;color:var(--chg-c)!important;
+  background:var(--chg-bg)!important;box-shadow:inset 0 0 0 1px var(--chg-bd)!important;
+  font-variant-numeric:tabular-nums!important;
+}
+b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.rank-tbl td[data-f="pct"],.vtable td[data-live-pct]{padding-left:10px!important;padding-right:10px!important}
+/* 统一 ▲▼ 方向箭头（已有 ap-arrow 的 06/07 与带「今」前缀的五股标签不重复加） */
+.qt-pc.up::before,.eh-pc.eh-up::before,.stock-quote .pct.up::before,
+.rank-tbl td[data-f="pct"].up::before,.vtable td[data-live-pct].up::before,
+[data-lv="mem"].up::before,[data-tf="pct"].up::before,.mchip b.up::before,
+.dv.up::before,.ab-tag.up::before,td.p945-up::before,b.eh-up::before{
+  content:'▲';font-size:.84em;line-height:1;margin-right:3px;font-weight:900;
+}
+.qt-pc.down::before,.eh-pc.eh-down::before,.stock-quote .pct.down::before,
+.rank-tbl td[data-f="pct"].down::before,.vtable td[data-live-pct].down::before,
+[data-lv="mem"].down::before,[data-tf="pct"].down::before,.mchip b.down::before,
+.dv.down::before,.ab-tag.down::before,td.p945-down::before,b.eh-down::before{
+  content:'▼';font-size:.84em;line-height:1;margin-right:3px;font-weight:900;
+}
+/* 其余涨跌数值（资金流 / 板块涨幅 / IC 等）提高对比度与字重，保持红涨绿跌 */
+.ab-flow-row .fv.up,.ab-flow-row .fv.down,.t5-roll-k .up,.t5-roll-k .down,
+.t5-ref-vf.up,.t5-ref-vf.down,.trc-scen b.up,.trc-scen b.down,
+.trsum-i.up b,.trc-num b.up{font-weight:850!important;color:var(--chg-c)!important}
+@media(max-width:760px){
+  .stock-quote .pct.up,.stock-quote .pct.down{font-size:16px!important;padding:3px 7px!important}
+  .qt-pc.up,.qt-pc.down,.eh-pc.eh-up,.eh-pc.eh-down,
+  .dv.up,.dv.down,[data-lv="mem"].up,[data-lv="mem"].down,
+  [data-tf="pct"].up,[data-tf="pct"].down,.t5-vf i.up,.t5-vf i.down,
+  .ap-quote.ap-up,.ap-quote.ap-down,.ev-q.ap-up,.ev-q.ap-down{font-size:12px!important;padding:2px 6px!important}
+  .rank-tbl td[data-f="pct"].up,.rank-tbl td[data-f="pct"].down,
+  .vtable td[data-live-pct].up,.vtable td[data-live-pct].down{font-size:13px!important}
+}
 </style>
 <div class="eh-panel" id="ehPanel">
   <div class="eh-head">
