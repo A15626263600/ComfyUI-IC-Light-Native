@@ -353,11 +353,20 @@ def start_scheduler(cloud_get_fn=None, interval: float = 20.0) -> None:
 
     def _loop():
         last_key = None
+        open_check_day = None
         while True:
             try:
                 now = bj_now()
                 hm = now.hour * 60 + now.minute
                 today = now.date().isoformat()
+                # 开盘就立马核查：交易日 09:30 第一次强制核查，其后幂等刷新
+                if is_trading_day(today) and hm >= 9 * 60 + 30 and open_check_day != today:
+                    try:
+                        import engine.open_check as open_check
+                        open_check.run(now=now, force=True)
+                        open_check_day = today
+                    except Exception:
+                        pass
                 key = None
                 if is_trading_day(today):
                     for name, due, _, _ in CHECKPOINTS:
@@ -398,6 +407,17 @@ def start_scheduler(cloud_get_fn=None, interval: float = 20.0) -> None:
                 try:
                     import engine.alpha_shadow as alpha_shadow
                     alpha_shadow.tick(now=now)
+                except Exception:
+                    pass
+                # 禁止旧数据当新数据 + 数据自动重跑：开盘核查、时点缺失自动重跑
+                try:
+                    import engine.auto_rerun as auto_rerun
+                    auto_rerun.tick(now=now)
+                except Exception:
+                    pass
+                try:
+                    import engine.open_check as open_check
+                    open_check.run(now=now)
                 except Exception:
                     pass
             except Exception:
