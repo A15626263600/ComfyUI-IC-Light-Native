@@ -420,6 +420,12 @@ def start_scheduler(cloud_get_fn=None, interval: float = 20.0) -> None:
                     open_check.run(now=now)
                 except Exception:
                     pass
+                # 日K形态旁路标注：收盘后基于真实日K全A扫描（幂等，不进入线上选池与概率）
+                try:
+                    import engine.pattern_daily as pattern_daily
+                    pattern_daily.tick(now=now)
+                except Exception:
+                    pass
             except Exception:
                 pass
             time.sleep(interval)

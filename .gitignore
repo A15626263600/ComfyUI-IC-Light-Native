@@ -13,6 +13,7 @@ __pycache__/
 data/auto_guard.json
 data/alpha_shadow.json
 data/open_check.json
+data/pattern_scan.json
 data/enhance_comp_llm.json
 data/enhance_comp_llm_fail.json
 data/cloud_lastgood/

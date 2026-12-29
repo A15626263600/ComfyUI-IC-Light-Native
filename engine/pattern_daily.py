@@ -224,13 +224,26 @@ def ensure(force: bool = False) -> Dict[str, Any]:
             fcntl.flock(lk.fileno(), fcntl.LOCK_UN)
 
 
+_MEM_CACHE_KEY: Optional[Tuple[float, int]] = None
+
+
 def tick(now: Optional[datetime] = None, force: bool = False) -> Dict[str, Any]:
-    """收盘后日K刷新完毕再跑（交易日 15:10 起）；内部幂等，异常不影响线上。"""
+    """收盘后日K刷新完毕再跑（交易日 15:10 起）；mtime+size 未变即幂等跳过，异常不影响线上。"""
+    global _MEM_CACHE_KEY
     n = now or _bj_now()
     hm = n.hour * 60 + n.minute
     if not force and hm < 15 * 60 + 10:
         return {"status": "not_due"}
-    return ensure(force=force)
+    try:
+        st = os.stat(CACHE_FILE)
+        key: Optional[Tuple[float, int]] = (st.st_mtime, st.st_size)
+    except OSError:
+        return {"status": "cache_missing"}
+    if not force and key == _MEM_CACHE_KEY:
+        return {"status": "unchanged"}
+    doc = ensure(force=force)
+    _MEM_CACHE_KEY = key
+    return {"status": "ok", "date": doc.get("date"), "counts": doc.get("counts")}
 
 
 def self_test() -> None:

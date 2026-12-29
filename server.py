@@ -1677,6 +1677,22 @@ def gateway(path):
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
 
+    # 日K形态旁路标注（只读日K缓存，绝不改核心模型、四因子与线上概率）
+    if path == "api/ext/pattern-scan":
+        import engine.pattern_daily as pattern_daily
+        body = dict(pattern_daily.ensure(force=_flag("refresh", "force")) or {})
+        bd = str(body.get("date") or "").replace("-", "")
+        if body.get("stale") or (bd and bd != phase["data_date"].replace("-", "")):
+            body["stale"] = True
+            body["start_parallel_bull"] = []
+            body["acceleration_exclude"] = []
+            body["_veto"] = {"stale": True, "status": "stale", "date": body.get("date"),
+                             "expected": phase["data_date"],
+                             "reason": "日K形态缓存非当日，禁止旧形态当当日结论"}
+        body["ok"] = True
+        body["_data_tag"] = data_tag(path, "local_derived", phase, False)
+        return json_response(body)
+
     # 2f) zzshare SDK 运行时状态（缺失自动安装；?retry=1 立即后台重试一次；失败不影响平台）
     if path == "api/ext/zzshare-env":
         try:
