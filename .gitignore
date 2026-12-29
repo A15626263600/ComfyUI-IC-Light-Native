@@ -12,6 +12,7 @@ __pycache__/
 # 运行时缓存与自动落盘（不入库）
 data/auto_guard.json
 data/alpha_shadow.json
+data/open_check.json
 data/enhance_comp_llm.json
 data/enhance_comp_llm_fail.json
 data/cloud_lastgood/
