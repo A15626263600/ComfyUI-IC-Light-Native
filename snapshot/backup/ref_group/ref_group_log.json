@@ -6,7 +6,7 @@
   "fit_end": "2026-12-22",
   "objective": "next_open_to_close_up",
   "objective_label": "次日开盘买→次日收盘，剔次日一字板",
-  "updated_at": "2026-12-29T14:20:50+08:00",
+  "updated_at": "2026-12-29T14:32:15+08:00",
   "entries": [
     {
       "id": "ref-2026-12-11",
@@ -23495,10 +23495,10 @@
         "avg_return_la": -0.1289
       },
       "base_fwd": {
-        "n": 15,
-        "hit": 8,
-        "hit_rate": 0.5333,
-        "avg_return_la": 0.2221
+        "n": 5,
+        "hit": 3,
+        "hit_rate": 0.6,
+        "avg_return_la": 1.1356
       }
     },
     "main_board": {
@@ -23521,10 +23521,10 @@
         "avg_return_la": 0.7349
       },
       "base_fwd": {
-        "n": 15,
-        "hit": 8,
-        "hit_rate": 0.5333,
-        "avg_return_la": 0.7877
+        "n": 5,
+        "hit": 3,
+        "hit_rate": 0.6,
+        "avg_return_la": 0.853
       }
     }
   },
@@ -23594,10 +23594,10 @@
       "avg_return_la": 0.6326
     },
     "base_allA": {
-      "n": 15,
-      "hit": 8,
-      "hit_rate": 0.5333,
-      "avg_return_la": 0.2221
+      "n": 10,
+      "hit": 4,
+      "hit_rate": 0.4,
+      "avg_return_la": -0.9113
     },
     "main_board": {
       "n": 15,
@@ -23606,43 +23606,43 @@
       "avg_return_la": 1.4298
     },
     "base_main_board": {
-      "n": 15,
-      "hit": 8,
-      "hit_rate": 0.5333,
-      "avg_return_la": 0.7877
+      "n": 10,
+      "hit": 4,
+      "hit_rate": 0.4,
+      "avg_return_la": -0.0629
     }
   },
   "wf_replay": {
-    "sig": "5294fb6a0bd26f",
+    "sig": "8613453836728d",
     "rule_version": "ref-2026-12-23-gene8b",
     "note": "历史走前研究模拟：每期只用 target_date≤当期基准日 的主五股已到期样本学习基因、8选5；非当时实盘预登记名单，不写入实盘台账，不与前瞻成绩混算。",
     "from": "2026-12-11",
-    "to": "2026-12-28",
-    "periods": 12,
+    "to": "2026-12-24",
+    "periods": 10,
     "summary": {
       "allA": {
-        "n": 55,
-        "hit": 28,
-        "hit_rate": 0.5091,
-        "avg_return_la": 0.2254
+        "n": 50,
+        "hit": 25,
+        "hit_rate": 0.5,
+        "avg_return_la": 0.0874
       },
       "base_allA": {
-        "n": 55,
-        "hit": 27,
-        "hit_rate": 0.4909,
-        "avg_return_la": -0.0251
+        "n": 50,
+        "hit": 23,
+        "hit_rate": 0.46,
+        "avg_return_la": -0.2765
       },
       "main_board": {
-        "n": 55,
-        "hit": 24,
-        "hit_rate": 0.4364,
-        "avg_return_la": 0.0731
+        "n": 50,
+        "hit": 22,
+        "hit_rate": 0.44,
+        "avg_return_la": 0.1275
       },
       "base_main_board": {
-        "n": 54,
-        "hit": 30,
-        "hit_rate": 0.5556,
-        "avg_return_la": 0.9355
+        "n": 49,
+        "hit": 26,
+        "hit_rate": 0.5306,
+        "avg_return_la": 0.777
       }
     },
     "details": [
@@ -24086,14 +24086,14 @@
           "n": 5,
           "hit": 1,
           "hit_rate": 0.2,
-          "avg_return_la": -2.3319,
+          "avg_return_la": -2.3318,
           "excluded_yiziban": 0
         },
         "allA_base": {
           "n": 5,
           "hit": 1,
           "hit_rate": 0.2,
-          "avg_return_la": -2.9584
+          "avg_return_la": -2.9582
         },
         "main_board": {
           "names": [
@@ -24106,108 +24106,14 @@
           "n": 5,
           "hit": 1,
           "hit_rate": 0.2,
-          "avg_return_la": -1.836,
+          "avg_return_la": -1.8359,
           "excluded_yiziban": 0
         },
         "main_base": {
           "n": 5,
           "hit": 1,
           "hit_rate": 0.2,
-          "avg_return_la": -0.979
-        }
-      },
-      {
-        "base_date": "2026-12-25",
-        "target_date": "2026-12-28",
-        "train_n": 50,
-        "train_max_target": "2026-12-25",
-        "mode": "gene_learned",
-        "allA": {
-          "names": [
-            "三川智慧",
-            "德豪润达",
-            "科恒股份",
-            "英洛华",
-            "嘉美包装"
-          ],
-          "n": 5,
-          "hit": 3,
-          "hit_rate": 0.6,
-          "avg_return_la": 1.6051,
-          "excluded_yiziban": 0
-        },
-        "allA_base": {
-          "n": 5,
-          "hit": 4,
-          "hit_rate": 0.8,
-          "avg_return_la": 2.489
-        },
-        "main_board": {
-          "names": [
-            "德豪润达",
-            "英洛华",
-            "嘉美包装",
-            "粤宏远Ａ",
-            "联域股份"
-          ],
-          "n": 5,
-          "hit": 2,
-          "hit_rate": 0.4,
-          "avg_return_la": -0.4705,
-          "excluded_yiziban": 0
-        },
-        "main_base": {
-          "n": 5,
-          "hit": 4,
-          "hit_rate": 0.8,
-          "avg_return_la": 2.489
-        }
-      },
-      {
-        "base_date": "2026-12-28",
-        "target_date": "2026-12-29",
-        "train_n": 55,
-        "train_max_target": "2026-12-28",
-        "mode": "gene_learned",
-        "allA": {
-          "names": [
-            "广东鸿图",
-            "龙蟠科技",
-            "科恒股份",
-            "恒宝股份",
-            "安妮股份"
-          ],
-          "n": 0,
-          "hit": 0,
-          "hit_rate": null,
-          "avg_return_la": null,
-          "excluded_yiziban": 0
-        },
-        "allA_base": {
-          "n": 0,
-          "hit": 0,
-          "hit_rate": null,
-          "avg_return_la": null
-        },
-        "main_board": {
-          "names": [
-            "广东鸿图",
-            "麦加芯彩",
-            "龙蟠科技",
-            "恒宝股份",
-            "安妮股份"
-          ],
-          "n": 0,
-          "hit": 0,
-          "hit_rate": null,
-          "avg_return_la": null,
-          "excluded_yiziban": 0
-        },
-        "main_base": {
-          "n": 0,
-          "hit": 0,
-          "hit_rate": null,
-          "avg_return_la": null
+          "avg_return_la": -0.9788
         }
       }
     ]
@@ -24833,49 +24739,49 @@
   "pattern": {
     "as_of": "2026-12-29",
     "window_days": 30,
-    "from": "2026-11-25",
-    "to": "2026-12-25",
-    "periods": 10,
-    "n": 50,
+    "from": "2026-11-23",
+    "to": "2026-12-23",
+    "periods": 8,
+    "n": 40,
     "overall_hit_rate": 0.5,
-    "overall_avg_return_la": -0.024,
+    "overall_avg_return_la": 0.029,
     "factors": {
       "vr": {
         "label": "量比",
         "unit": "",
         "current": ">=3.5",
-        "n_hit": 25,
-        "n_miss": 25,
-        "hit_med": 4.29,
-        "miss_med": 3.81,
-        "hit_mean": 4.156,
-        "miss_mean": 3.507,
-        "auc": 0.619,
-        "cur_n": 31,
-        "cur_hr": 0.516,
-        "cur_avg": 0.479,
+        "n_hit": 20,
+        "n_miss": 20,
+        "hit_med": 4.345,
+        "miss_med": 3.413,
+        "hit_mean": 4.076,
+        "miss_mean": 3.244,
+        "auc": 0.657,
+        "cur_n": 22,
+        "cur_hr": 0.545,
+        "cur_avg": 0.981,
         "signal": "中性",
         "best_th": 5.0,
-        "best_n": 12,
-        "best_hr": 0.833,
+        "best_n": 9,
+        "best_hr": 0.889,
         "drift": true
       },
       "amp": {
         "label": "振幅",
         "unit": "%",
         "current": "<=12.5",
-        "n_hit": 19,
-        "n_miss": 16,
-        "hit_med": 12.5,
-        "miss_med": 12.972,
-        "hit_mean": 12.188,
-        "miss_mean": 13.89,
-        "auc": 0.612,
-        "cur_n": 17,
-        "cur_hr": 0.588,
-        "cur_avg": 0.119,
+        "n_hit": 14,
+        "n_miss": 11,
+        "hit_med": 12.904,
+        "miss_med": 13.236,
+        "hit_mean": 12.568,
+        "miss_mean": 14.502,
+        "auc": 0.636,
+        "cur_n": 11,
+        "cur_hr": 0.636,
+        "cur_avg": 0.574,
         "signal": "一致",
-        "best_th": 11.0,
+        "best_th": 12.5,
         "best_n": 11,
         "best_hr": 0.636,
         "drift": false
@@ -24884,57 +24790,57 @@
         "label": "波动",
         "unit": "",
         "current": "<=5.3",
-        "n_hit": 25,
-        "n_miss": 25,
-        "hit_med": 4.655,
-        "miss_med": 4.977,
-        "hit_mean": 4.844,
-        "miss_mean": 5.502,
-        "auc": 0.654,
-        "cur_n": 31,
-        "cur_hr": 0.581,
-        "cur_avg": 1.297,
+        "n_hit": 20,
+        "n_miss": 20,
+        "hit_med": 4.657,
+        "miss_med": 4.97,
+        "hit_mean": 4.938,
+        "miss_mean": 5.597,
+        "auc": 0.63,
+        "cur_n": 25,
+        "cur_hr": 0.56,
+        "cur_avg": 1.262,
         "signal": "一致",
         "best_th": 4.5,
-        "best_n": 16,
-        "best_hr": 0.625,
+        "best_n": 12,
+        "best_hr": 0.583,
         "drift": false
       },
       "base_pct": {
         "label": "T日涨幅",
         "unit": "%",
         "current": "<=4.5",
-        "n_hit": 25,
-        "n_miss": 25,
-        "hit_med": 3.75,
-        "miss_med": 5.8,
-        "hit_mean": 3.489,
-        "miss_mean": 4.73,
-        "auc": 0.57,
-        "cur_n": 23,
-        "cur_hr": 0.565,
-        "cur_avg": 1.322,
+        "n_hit": 20,
+        "n_miss": 20,
+        "hit_med": 3.555,
+        "miss_med": 5.61,
+        "hit_mean": 3.729,
+        "miss_mean": 4.83,
+        "auc": 0.569,
+        "cur_n": 19,
+        "cur_hr": 0.579,
+        "cur_avg": 1.544,
         "signal": "一致",
         "best_th": 4.0,
-        "best_n": 22,
-        "best_hr": 0.591,
+        "best_n": 18,
+        "best_hr": 0.611,
         "drift": false
       },
       "board": {
         "label": "主板",
         "unit": "",
         "current": "主板",
-        "n_hit": 34,
-        "n_miss": 16,
+        "n_hit": 26,
+        "n_miss": 14,
         "hit_med": null,
         "miss_med": null,
         "hit_mean": null,
         "miss_mean": null,
-        "main_hr": 0.588,
-        "other_hr": 0.312,
+        "main_hr": 0.577,
+        "other_hr": 0.357,
         "auc": null,
-        "cur_n": 34,
-        "cur_hr": 0.588,
+        "cur_n": 26,
+        "cur_hr": 0.577,
         "cur_avg": null,
         "signal": "一致",
         "best_th": null,
@@ -24947,70 +24853,70 @@
       {
         "k": "vr",
         "label": "量比≥3.5",
-        "ok_n": 31,
-        "ok_hr": 0.516,
-        "ok_avg": 0.479,
-        "no_n": 19,
-        "no_hr": 0.474,
-        "no_avg": -0.843,
-        "lift": 0.042
+        "ok_n": 22,
+        "ok_hr": 0.545,
+        "ok_avg": 0.981,
+        "no_n": 18,
+        "no_hr": 0.444,
+        "no_avg": -1.134,
+        "lift": 0.101
       },
       {
         "k": "amp",
         "label": "振幅≤12.5%",
-        "ok_n": 17,
-        "ok_hr": 0.588,
-        "ok_avg": 0.119,
-        "no_n": 18,
+        "ok_n": 11,
+        "ok_hr": 0.636,
+        "ok_avg": 0.574,
+        "no_n": 14,
         "no_hr": 0.5,
-        "no_avg": 0.994,
-        "lift": 0.088
+        "no_avg": 1.139,
+        "lift": 0.136
       },
       {
         "k": "vola",
         "label": "波动≤5.3",
-        "ok_n": 31,
-        "ok_hr": 0.581,
-        "ok_avg": 1.297,
-        "no_n": 19,
-        "no_hr": 0.368,
-        "no_avg": -2.179,
-        "lift": 0.213
+        "ok_n": 25,
+        "ok_hr": 0.56,
+        "ok_avg": 1.262,
+        "no_n": 15,
+        "no_hr": 0.4,
+        "no_avg": -2.026,
+        "lift": 0.16
       },
       {
         "k": "base_pct",
         "label": "T日涨幅≤4.5%",
-        "ok_n": 23,
-        "ok_hr": 0.565,
-        "ok_avg": 1.322,
-        "no_n": 27,
-        "no_hr": 0.444,
-        "no_avg": -1.17,
-        "lift": 0.121
+        "ok_n": 19,
+        "ok_hr": 0.579,
+        "ok_avg": 1.544,
+        "no_n": 21,
+        "no_hr": 0.429,
+        "no_avg": -1.341,
+        "lift": 0.15
       },
       {
         "k": "board",
         "label": "主板",
-        "ok_n": 34,
-        "ok_hr": 0.588,
-        "ok_avg": 1.11,
-        "no_n": 16,
-        "no_hr": 0.312,
-        "no_avg": -2.431,
-        "lift": 0.276
+        "ok_n": 26,
+        "ok_hr": 0.577,
+        "ok_avg": 1.024,
+        "no_n": 14,
+        "no_hr": 0.357,
+        "no_avg": -1.819,
+        "lift": 0.22
       }
     ],
     "ref_vs_base": {
       "ref_n": 33,
       "ref_hit_rate": 0.636,
       "ref_avg": 2.093,
-      "base_n": 50,
+      "base_n": 40,
       "base_hit_rate": 0.5,
-      "base_avg": -0.024
+      "base_avg": 0.029
     },
     "verdict": "主五股 1 项单因子分位阈值有漂移迹象（量比）；供基因模型权重参考",
     "note": "主五股单因子漂移观察（滚动 30 天、主口径、上游台账因子）；参考组自身的活跃基因规则见上方「动态命中基因」。不构成投资建议。",
-    "data_sig": "62ccc543acbe"
+    "data_sig": "9f956fa31a52"
   },
   "pattern_history": [
     {
@@ -26108,49 +26014,49 @@
     {
       "as_of": "2026-12-29",
       "window_days": 30,
-      "from": "2026-11-25",
-      "to": "2026-12-25",
-      "periods": 10,
-      "n": 50,
+      "from": "2026-11-23",
+      "to": "2026-12-23",
+      "periods": 8,
+      "n": 40,
       "overall_hit_rate": 0.5,
-      "overall_avg_return_la": -0.024,
+      "overall_avg_return_la": 0.029,
       "factors": {
         "vr": {
           "label": "量比",
           "unit": "",
           "current": ">=3.5",
-          "n_hit": 25,
-          "n_miss": 25,
-          "hit_med": 4.29,
-          "miss_med": 3.81,
-          "hit_mean": 4.156,
-          "miss_mean": 3.507,
-          "auc": 0.619,
-          "cur_n": 31,
-          "cur_hr": 0.516,
-          "cur_avg": 0.479,
+          "n_hit": 20,
+          "n_miss": 20,
+          "hit_med": 4.345,
+          "miss_med": 3.413,
+          "hit_mean": 4.076,
+          "miss_mean": 3.244,
+          "auc": 0.657,
+          "cur_n": 22,
+          "cur_hr": 0.545,
+          "cur_avg": 0.981,
           "signal": "中性",
           "best_th": 5.0,
-          "best_n": 12,
-          "best_hr": 0.833,
+          "best_n": 9,
+          "best_hr": 0.889,
           "drift": true
         },
         "amp": {
           "label": "振幅",
           "unit": "%",
           "current": "<=12.5",
-          "n_hit": 19,
-          "n_miss": 16,
-          "hit_med": 12.5,
-          "miss_med": 12.972,
-          "hit_mean": 12.188,
-          "miss_mean": 13.89,
-          "auc": 0.612,
-          "cur_n": 17,
-          "cur_hr": 0.588,
-          "cur_avg": 0.119,
+          "n_hit": 14,
+          "n_miss": 11,
+          "hit_med": 12.904,
+          "miss_med": 13.236,
+          "hit_mean": 12.568,
+          "miss_mean": 14.502,
+          "auc": 0.636,
+          "cur_n": 11,
+          "cur_hr": 0.636,
+          "cur_avg": 0.574,
           "signal": "一致",
-          "best_th": 11.0,
+          "best_th": 12.5,
           "best_n": 11,
           "best_hr": 0.636,
           "drift": false
@@ -26159,57 +26065,57 @@
           "label": "波动",
           "unit": "",
           "current": "<=5.3",
-          "n_hit": 25,
-          "n_miss": 25,
-          "hit_med": 4.655,
-          "miss_med": 4.977,
-          "hit_mean": 4.844,
-          "miss_mean": 5.502,
-          "auc": 0.654,
-          "cur_n": 31,
-          "cur_hr": 0.581,
-          "cur_avg": 1.297,
+          "n_hit": 20,
+          "n_miss": 20,
+          "hit_med": 4.657,
+          "miss_med": 4.97,
+          "hit_mean": 4.938,
+          "miss_mean": 5.597,
+          "auc": 0.63,
+          "cur_n": 25,
+          "cur_hr": 0.56,
+          "cur_avg": 1.262,
           "signal": "一致",
           "best_th": 4.5,
-          "best_n": 16,
-          "best_hr": 0.625,
+          "best_n": 12,
+          "best_hr": 0.583,
           "drift": false
         },
         "base_pct": {
           "label": "T日涨幅",
           "unit": "%",
           "current": "<=4.5",
-          "n_hit": 25,
-          "n_miss": 25,
-          "hit_med": 3.75,
-          "miss_med": 5.8,
-          "hit_mean": 3.489,
-          "miss_mean": 4.73,
-          "auc": 0.57,
-          "cur_n": 23,
-          "cur_hr": 0.565,
-          "cur_avg": 1.322,
+          "n_hit": 20,
+          "n_miss": 20,
+          "hit_med": 3.555,
+          "miss_med": 5.61,
+          "hit_mean": 3.729,
+          "miss_mean": 4.83,
+          "auc": 0.569,
+          "cur_n": 19,
+          "cur_hr": 0.579,
+          "cur_avg": 1.544,
           "signal": "一致",
           "best_th": 4.0,
-          "best_n": 22,
-          "best_hr": 0.591,
+          "best_n": 18,
+          "best_hr": 0.611,
           "drift": false
         },
         "board": {
           "label": "主板",
           "unit": "",
           "current": "主板",
-          "n_hit": 34,
-          "n_miss": 16,
+          "n_hit": 26,
+          "n_miss": 14,
           "hit_med": null,
           "miss_med": null,
           "hit_mean": null,
           "miss_mean": null,
-          "main_hr": 0.588,
-          "other_hr": 0.312,
+          "main_hr": 0.577,
+          "other_hr": 0.357,
           "auc": null,
-          "cur_n": 34,
-          "cur_hr": 0.588,
+          "cur_n": 26,
+          "cur_hr": 0.577,
           "cur_avg": null,
           "signal": "一致",
           "best_th": null,
@@ -26222,70 +26128,70 @@
         {
           "k": "vr",
           "label": "量比≥3.5",
-          "ok_n": 31,
-          "ok_hr": 0.516,
-          "ok_avg": 0.479,
-          "no_n": 19,
-          "no_hr": 0.474,
-          "no_avg": -0.843,
-          "lift": 0.042
+          "ok_n": 22,
+          "ok_hr": 0.545,
+          "ok_avg": 0.981,
+          "no_n": 18,
+          "no_hr": 0.444,
+          "no_avg": -1.134,
+          "lift": 0.101
         },
         {
           "k": "amp",
           "label": "振幅≤12.5%",
-          "ok_n": 17,
-          "ok_hr": 0.588,
-          "ok_avg": 0.119,
-          "no_n": 18,
+          "ok_n": 11,
+          "ok_hr": 0.636,
+          "ok_avg": 0.574,
+          "no_n": 14,
           "no_hr": 0.5,
-          "no_avg": 0.994,
-          "lift": 0.088
+          "no_avg": 1.139,
+          "lift": 0.136
         },
         {
           "k": "vola",
           "label": "波动≤5.3",
-          "ok_n": 31,
-          "ok_hr": 0.581,
-          "ok_avg": 1.297,
-          "no_n": 19,
-          "no_hr": 0.368,
-          "no_avg": -2.179,
-          "lift": 0.213
+          "ok_n": 25,
+          "ok_hr": 0.56,
+          "ok_avg": 1.262,
+          "no_n": 15,
+          "no_hr": 0.4,
+          "no_avg": -2.026,
+          "lift": 0.16
         },
         {
           "k": "base_pct",
           "label": "T日涨幅≤4.5%",
-          "ok_n": 23,
-          "ok_hr": 0.565,
-          "ok_avg": 1.322,
-          "no_n": 27,
-          "no_hr": 0.444,
-          "no_avg": -1.17,
-          "lift": 0.121
+          "ok_n": 19,
+          "ok_hr": 0.579,
+          "ok_avg": 1.544,
+          "no_n": 21,
+          "no_hr": 0.429,
+          "no_avg": -1.341,
+          "lift": 0.15
         },
         {
           "k": "board",
           "label": "主板",
-          "ok_n": 34,
-          "ok_hr": 0.588,
-          "ok_avg": 1.11,
-          "no_n": 16,
-          "no_hr": 0.312,
-          "no_avg": -2.431,
-          "lift": 0.276
+          "ok_n": 26,
+          "ok_hr": 0.577,
+          "ok_avg": 1.024,
+          "no_n": 14,
+          "no_hr": 0.357,
+          "no_avg": -1.819,
+          "lift": 0.22
         }
       ],
       "ref_vs_base": {
         "ref_n": 33,
         "ref_hit_rate": 0.636,
         "ref_avg": 2.093,
-        "base_n": 50,
+        "base_n": 40,
         "base_hit_rate": 0.5,
-        "base_avg": -0.024
+        "base_avg": 0.029
       },
       "verdict": "主五股 1 项单因子分位阈值有漂移迹象（量比）；供基因模型权重参考",
       "note": "主五股单因子漂移观察（滚动 30 天、主口径、上游台账因子）；参考组自身的活跃基因规则见上方「动态命中基因」。不构成投资建议。",
-      "data_sig": "62ccc543acbe"
+      "data_sig": "9f956fa31a52"
     }
   ],
   "pattern_policy": {
