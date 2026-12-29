@@ -567,6 +567,7 @@ def local_mirror_contract_view(contract: Dict[str, Any]) -> Dict[str, Any]:
     v["cloud_reachable"] = False
     v["upstream_removed"] = True
     v["mirror_check"] = mc
+    v["ok_data"] = bool(mc["ok"])
     # 本地镜像模式：时段与校时以服务端按北京时间实时计算的 phase 为准，不用镜像里旧 session 的定格时刻
     ph = contract.get("phase") or {}
     if ph:

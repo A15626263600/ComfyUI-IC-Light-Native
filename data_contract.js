@@ -87,7 +87,7 @@
     : '待生成';
   var gapText = gaps.length
     ? (' · 缺口：' + gaps.map(function (g) {
-        return String(g.label || g.key).replace(' AI 选股', '').replace('（收盘定格）', '') + '上游未产出';
+        return String(g.label || g.key).replace(' AI 选股', '').replace('（收盘定格）', '') + (LM ? '本地镜像未含' : '上游未产出');
       }).join('、'))
     : '';
 
@@ -652,7 +652,7 @@
         }
         var gapRows = gaps.map(function (g) {
           return '<div class="dcb-row"><span class="dcb-st-warn">' + (g.label || g.key) +
-            ' · 上游未产出</span><span>应 ' + g.expected_date + ' / 最新 ' + (g.last_date || '无') +
+            ' · ' + (LM ? '本地镜像未含' : '上游未产出') + '</span><span>应 ' + g.expected_date + ' / 最新 ' + (g.last_date || '无') +
             '</span><span class="dcb-note">' + (g.note || '') + '</span></div>';
         }).join('');
         var lmProblems = LM ? (A.problems || []).filter(function (p) {
@@ -668,7 +668,7 @@
           (auxOld.length ? '<div class="dcb-row"><span class="dcb-st-warn">历史归档已隔离：' +
             auxOld.map(function (x) { return x.label + '（' + x.internal_date + '）'; }).join('、') +
             '</span><span class="dcb-note">仅留档，不参与当前选股与核验</span></div>' : '') +
-          (auxMiss.length ? '<div class="dcb-row"><span class="dcb-st-warn">上游未产出：' +
+          (auxMiss.length ? '<div class="dcb-row"><span class="dcb-st-warn">' + (LM ? '本地镜像未含：' : '上游未产出：') +
             auxMiss.map(function (x) { return x.label + '（应 ' + x.expected_date + ' / 最新 ' + x.internal_date + '）'; }).join('、') +
             '</span></div>' : '') +
           dvRows + gapRows + rows +

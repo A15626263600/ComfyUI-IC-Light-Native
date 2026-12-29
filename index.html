@@ -1286,7 +1286,7 @@ body.learn-open #dataContractBar{visibility:hidden}
     <span class="sb-right">09:45 / 13:15 双时段 · 各池 1 只 · 剔除一字板 · 次日验证</span></div>
   <div class="vhead"><span class="vtag">PLATFORM 05 · DUAL-SESSION AI PICKS</span>
     <h2>09:45 / 13:15 多梯队 AI 选股 · 核对与验证</h2>
-    <p><b>09:45</b> 从趋势股、首板、2–6 连板、板块龙头各选 1 只；<b>13:15</b> 专门从首板、2–6 连板中选取模型上涨概率最高的各 1 只。两个会话均剔除一字板、分别云端留痕，次日按「选中价→当日收盘」自动验证，并生成同日双会话对比。</p>
+    <p><b>09:45</b> 从趋势股、首板、2–6 连板、板块龙头各选 1 只；<b>13:15</b> 专门从首板、2–6 连板中选取模型上涨概率最高的各 1 只。两个会话均剔除一字板、分别本地留痕，次日按「选中价→当日收盘」自动验证，并生成同日双会话对比。</p>
     <div class="vstat" id="p945Stat"></div>
     <div class="hg-bar"><button class="hg-open-btn" data-hg-open="picks" type="button">AI命中规律参考组</button><button class="hg-open-btn af-open-btn" data-af-open="1" type="button">AI 预测</button><span class="hg-bar-hint">同一选股法 × 10日AI命中基因 · 参考组同数量 5 只</span></div>
     <div class="p945-session-tabs" id="p945SessionTabs">
@@ -5174,7 +5174,7 @@ const PF=[
  {id:'fund', no:'02',name:'资金分析对比', sub:'板块 · 个股 · 象限',    c:'var(--c-fund)',  live:'1s 实时'},
  {id:'ai',   no:'03',name:'AI 智能分析',  sub:'14 因子 · 情景推演',    c:'var(--c-ai)',    live:'AI 深度'},
  {id:'quant',no:'04',name:'AI 量化交易',  sub:'策略 · 全股推荐排序',   c:'var(--c-quant)', live:'全量评分'},
- {id:'picks',no:'05',name:'AI 选股', sub:'09:45 / 13:15 双时段',  c:'var(--c-picks)', live:'云端留痕'},
+ {id:'picks',no:'05',name:'AI 选股', sub:'09:45 / 13:15 双时段',  c:'var(--c-picks)', live:'本地留痕'},
  {id:'alpha',no:'06',name:'AI连板选股', sub:'高胜率 · 持仓/空仓 · 自优化', c:'var(--c-alpha)', live:'每日信号'},
  {id:'lowdig',no:'07',name:'低位发掘', sub:'AI自主 · 潜伏待起', c:'var(--c-lowdig)', live:'AI自主'},
  {id:'event',no:'08',name:'事件判读', sub:'AI风险提示 · 全平台', c:'var(--c-event)', live:'AI判读'},
