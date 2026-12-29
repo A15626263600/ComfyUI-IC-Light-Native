@@ -6,7 +6,7 @@
   "fit_end": "2026-12-22",
   "objective": "next_open_to_close_up",
   "objective_label": "次日开盘买→次日收盘，剔次日一字板",
-  "updated_at": "2026-12-29T14:40:44+08:00",
+  "updated_at": "2026-12-29T15:05:39+08:00",
   "entries": [
     {
       "id": "ref-2026-12-11",
@@ -23443,6 +23443,15 @@
       "outcome": {
         "allA": {
           "status": "pending",
+          "objective": "next_open_to_close_up",
+          "verified_at": "2026-12-29T15:05:39+08:00",
+          "source": "top5_outcome+kline_ohlc",
+          "source_counts": {
+            "top5": 0,
+            "kline": 0
+          },
+          "expected": 5,
+          "pending_count": 5,
           "rows": [],
           "summary": {
             "n": 0,
@@ -23450,12 +23459,19 @@
             "hit_rate": null,
             "avg_return_la": null,
             "excluded_yiziban": 0
-          },
-          "expected": 5,
-          "pending_count": 5
+          }
         },
         "main_board": {
           "status": "pending",
+          "objective": "next_open_to_close_up",
+          "verified_at": "2026-12-29T15:05:39+08:00",
+          "source": "top5_outcome+kline_ohlc",
+          "source_counts": {
+            "top5": 0,
+            "kline": 0
+          },
+          "expected": 5,
+          "pending_count": 5,
           "rows": [],
           "summary": {
             "n": 0,
@@ -23463,9 +23479,7 @@
             "hit_rate": null,
             "avg_return_la": null,
             "excluded_yiziban": 0
-          },
-          "expected": 5,
-          "pending_count": 5
+          }
         }
       },
       "rule_version": "ref-2026-12-23-gene8b",
@@ -23613,7 +23627,7 @@
     }
   },
   "wf_replay": {
-    "sig": "5294fb6a0bd26f",
+    "sig": "5940bb7e98cd86",
     "rule_version": "ref-2026-12-23-gene8b",
     "note": "历史走前研究模拟：每期只用 target_date≤当期基准日 的主五股已到期样本学习基因、8选5；非当时实盘预登记名单，不写入实盘台账，不与前瞻成绩混算。",
     "from": "2026-12-11",
