@@ -1693,6 +1693,26 @@ def gateway(path):
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
 
+    # 2e-九）全平台个股 AI 模拟交易状态标签（三动作四状态 · 当日硬校验 · 旁路不进选池）
+    if path == "api/ext/ai-sim-tags":
+        import engine.ai_sim_tag as ai_sim_tag
+        if _flag("refresh", "force"):
+            ai_sim_tag.tick(force=True)
+        body = dict(ai_sim_tag.load() or {})
+        bd = str(body.get("date") or "").replace("-", "")
+        if body.get("stale") or (bd and bd != phase["data_date"].replace("-", "")):
+            body["stale"] = True
+            body["tags"] = {}
+            body["focus_today"] = []
+            body["focus_tomorrow"] = []
+            body["avoid_tomorrow"] = []
+            body["_veto"] = {"stale": True, "status": "stale", "date": body.get("date"),
+                             "expected": phase["data_date"],
+                             "reason": "模拟交易标签非当日，禁止旧状态当当日结论"}
+        body["ok"] = True
+        body["_data_tag"] = data_tag(path, "local_derived", phase, False)
+        return json_response(body)
+
     # 2f) zzshare SDK 运行时状态（缺失自动安装；?retry=1 立即后台重试一次；失败不影响平台）
     if path == "api/ext/zzshare-env":
         try:

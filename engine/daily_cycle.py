@@ -426,6 +426,12 @@ def start_scheduler(cloud_get_fn=None, interval: float = 20.0) -> None:
                     pattern_daily.tick(now=now)
                 except Exception:
                     pass
+                # 全平台个股 AI 模拟交易状态标签：交易日盘中每 120s 幂等刷新（旁路，不改核心概率）
+                try:
+                    import engine.ai_sim_tag as ai_sim_tag
+                    ai_sim_tag.tick(now=now)
+                except Exception:
+                    pass
             except Exception:
                 pass
             time.sleep(interval)

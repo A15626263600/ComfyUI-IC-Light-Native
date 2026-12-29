@@ -920,6 +920,43 @@ body.learn-open #dataContractBar{visibility:hidden}
   #t5ScopeHint{display:none}
   #top5{padding-bottom:64px}
 }
+/* ===== 全平台个股 AI 模拟交易状态标签（三动作四状态） ===== */
+.sim-slot{display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px}
+.sim-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.2px;white-space:nowrap;line-height:1.4;border:1px solid transparent;cursor:help;font-style:normal}
+.sim-tag.today_buy{background:rgba(255,98,88,.20);border-color:#ff6258;color:#ff8b82;box-shadow:0 0 0 1px rgba(255,98,88,.12)}
+.sim-tag.tomorrow_buy{background:rgba(255,168,66,.20);border-color:#ffa842;color:#ffc27a;box-shadow:0 0 0 1px rgba(255,168,66,.14)}
+.sim-tag.tomorrow_sell{background:rgba(46,224,138,.18);border-color:#2ee08a;color:#68e8ab;box-shadow:0 0 0 1px rgba(46,224,138,.12)}
+.sim-tag.hold{background:rgba(148,163,184,.10);border-color:rgba(148,163,184,.34);color:#9fb0c4;font-weight:600}
+.sim-tag .sim-warn{font-style:normal;font-weight:900;color:#ffd166;margin-left:1px}
+.sim-tag.sm{font-size:10px;padding:1px 5px}
+.sim-hi{outline:1px solid rgba(255,168,66,.7);outline-offset:2px;border-radius:8px}
+.sim-dim{opacity:.32}
+#simDock{position:fixed;right:14px;bottom:14px;z-index:9200;font-family:inherit}
+#simDockBtn{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,168,66,.55);background:rgba(22,28,40,.94);color:#ffd9a8;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+#simDockBtn:hover{border-color:#ffa842;color:#fff}
+#simDockBtn .sim-dot{width:7px;height:7px;border-radius:50%;background:#ffa842;box-shadow:0 0 8px #ffa842}
+#simDockPanel{display:none;width:min(360px,calc(100vw - 28px));max-height:62vh;overflow:auto;margin-bottom:8px;padding:12px 13px;border-radius:12px;border:1px solid var(--border,#334155);background:rgba(15,20,30,.97);color:var(--ink,#e5e7eb);box-shadow:0 12px 36px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+#simDockPanel.open{display:block}
+#simDockPanel .sim-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#simDockPanel .sim-h b{font-size:13px;color:#ffd9a8}
+#simDockPanel .sim-h span{font-size:10px;color:#94a3b8}
+#simDockPanel .sim-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+#simDockPanel .sim-stat{padding:6px 4px;border-radius:8px;text-align:center;cursor:pointer;border:1px solid transparent;background:rgba(148,163,184,.08)}
+#simDockPanel .sim-stat b{display:block;font-size:15px;line-height:1.2}
+#simDockPanel .sim-stat span{font-size:10px;color:#cbd5e1}
+#simDockPanel .sim-stat.today_buy{border-color:rgba(255,98,88,.45);color:#ff8b82}
+#simDockPanel .sim-stat.tomorrow_buy{border-color:rgba(255,168,66,.5);color:#ffc27a}
+#simDockPanel .sim-stat.tomorrow_sell{border-color:rgba(46,224,138,.45);color:#68e8ab}
+#simDockPanel .sim-stat.hold{border-color:rgba(148,163,184,.3);color:#9fb0c4}
+#simDockPanel .sim-stat.active{box-shadow:0 0 0 1px currentColor}
+#simDockPanel .sim-grp{margin-top:8px}
+#simDockPanel .sim-gt{font-size:11px;font-weight:800;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+#simDockPanel .sim-list{display:flex;flex-wrap:wrap;gap:5px}
+#simDockPanel .sim-code{padding:3px 7px;border-radius:6px;border:1px solid rgba(148,163,184,.28);background:rgba(148,163,184,.08);color:#e2e8f0;font-size:11px;cursor:pointer;line-height:1.3}
+#simDockPanel .sim-code:hover{border-color:#ffa842;color:#fff}
+#simDockPanel .sim-code em{font-style:normal;color:#94a3b8;margin-left:4px;font-size:10px}
+#simDockPanel .sim-foot{margin-top:9px;font-size:10px;line-height:1.5;color:#94a3b8;border-top:1px solid rgba(148,163,184,.18);padding-top:7px}
+@media(max-width:720px){#simDock{right:8px;bottom:8px}#simDockBtn{font-size:11px;padding:7px 10px}}
 </style>
 </head>
 <body>
@@ -1899,7 +1936,7 @@ window.fetch=function(input,init){
     if(pathPart.indexOf('/api/run')===0||pathPart.indexOf('/api/status')===0
       ||pathPart.indexOf('/api/export')===0||pathPart.indexOf('/api/import')===0
       ||pathPart.indexOf('/api/ext/refresh-status')===0||pathPart.indexOf('/api/ext/auto-refresh')===0
-      ||pathPart.indexOf('/api/ext/freshness')===0||pathPart.indexOf('/api/ext/cross-check')===0||pathPart.indexOf('/api/ext/intel-brief')===0||pathPart.indexOf('/api/ext/ztpool')===0||pathPart.indexOf('/api/ext/date-gate')===0||pathPart.indexOf('/api/ext/aiboost')===0||pathPart.indexOf('/api/ext/self-heal')===0||pathPart.indexOf('/api/ext/macro')===0||pathPart.indexOf('/api/ext/data-veto')===0||pathPart.indexOf('/api/ext/market-pulse')===0||pathPart.indexOf('/api/ext/ref-group')===0||pathPart.indexOf('/api/ext/hit-gene')===0||pathPart.indexOf('/api/ext/ai-forecast')===0||pathPart.indexOf('/api/ext/event-risk')===0||pathPart.indexOf('/api/ext/all-picks')===0||pathPart.indexOf('/api/ext/auto-guard')===0||pathPart.indexOf('/api/ext/alpha-shadow')===0||pathPart.indexOf('/api/ext/daily-verification')===0||pathPart.indexOf('/api/ext/daily-cycle')===0||pathPart.indexOf('/api/enhance/comp')===0)
+      ||pathPart.indexOf('/api/ext/freshness')===0||pathPart.indexOf('/api/ext/cross-check')===0||pathPart.indexOf('/api/ext/intel-brief')===0||pathPart.indexOf('/api/ext/ztpool')===0||pathPart.indexOf('/api/ext/date-gate')===0||pathPart.indexOf('/api/ext/aiboost')===0||pathPart.indexOf('/api/ext/self-heal')===0||pathPart.indexOf('/api/ext/macro')===0||pathPart.indexOf('/api/ext/data-veto')===0||pathPart.indexOf('/api/ext/market-pulse')===0||pathPart.indexOf('/api/ext/ref-group')===0||pathPart.indexOf('/api/ext/hit-gene')===0||pathPart.indexOf('/api/ext/ai-forecast')===0||pathPart.indexOf('/api/ext/event-risk')===0||pathPart.indexOf('/api/ext/all-picks')===0||pathPart.indexOf('/api/ext/auto-guard')===0||pathPart.indexOf('/api/ext/alpha-shadow')===0||pathPart.indexOf('/api/ext/ai-sim-tags')===0||pathPart.indexOf('/api/ext/daily-verification')===0||pathPart.indexOf('/api/ext/daily-cycle')===0||pathPart.indexOf('/api/enhance/comp')===0)
       return __nativeFetch(input,init).catch(()=>__jsonResp({data:{}}));
     if(pathPart.indexOf('/concepts')>=0)return Promise.resolve(__jsonResp({concepts:{}}));
     if(pathPart.indexOf('/minute')>=0)return Promise.resolve(__jsonResp({data:[]}));
@@ -2822,6 +2859,7 @@ window.__qtLive=(function(){
       +'<span class="qt-lbl" title="腾讯行情，盘中 3 秒刷新；休市自动冻结为收盘价，不重复轮询">实时监测</span>'
       +'<span class="qt-px">--</span><span class="qt-pc">--</span><span class="qt-st flat">载入</span>'
       +'<span class="qt-meta"></span><span class="qt-tm"></span>'
+      +'<span class="sim-slot sim-sub" data-sim-sub="1" data-sim-code="'+c+'"></span>'
       +'</div>'+(cg?'<div class="qt-cg">'+cg+'</div>':'');
   }
   document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
@@ -3466,6 +3504,7 @@ function rowHTML(x,key,rank){
     '<div class="rank-cell"><span class="rank-star">★</span><span class="rank-num">'+rank+'</span></div>'+
     '<div class="stock-main">'+
       '<div class="stock-head"><span class="stock-name">'+esc(x.name)+'</span><span class="stock-code">'+esc(x.code)+'</span>'+badge+trBadge+
+      '<span class="sim-slot" data-sim-code="'+esc(x.code)+'"></span>'+
       '<span class="stock-quote"><span class="price '+(pct>=0?'up':'down')+'" data-field="price">'+(price??'--')+'</span><span class="pct '+(pct>=0?'up':'down')+'" data-field="pct">'+sign(pct)+'%</span></span></div>'+
       '<div class="prob-line"><span class="prob-main" title="当前为旧口径条件概率；新三事件预测留痕已启动，样本达标前不冒充已校准胜率">旧口径上涨概率 <b data-field="up">'+c.upProb.toFixed(1)+'</b>%</span>'+
         '<span class="conf-badge c-'+(c.confLabel==='高'?'h':c.confLabel==='中'?'m':'l')+'" data-field="conf">'+c.confLabel+'置信 '+c.conf.toFixed(0)+'%</span>'+
@@ -4507,7 +4546,7 @@ function t5RowHTML(){
     }
     return '<div class="t5-row">'
       +'<div class="t5-rk">'+(i+1)+'</div>'
-      +'<div class="t5-nm">'+p.name+'<span class="t5-cd">'+p.code+'</span>'+bdTag(p)+pmHtml+'</div>'
+      +'<div class="t5-nm">'+p.name+'<span class="t5-cd">'+p.code+'</span>'+bdTag(p)+pmHtml+'<span class="sim-slot" data-sim-code="'+esc(p.code)+'"></span></div>'
       +t5ProbCell(p)
       +'<div class="t5-sc"><i><em style="width:'+w.toFixed(0)+'%"></em></i><span>评分 '+sc.toFixed(3)+'</span></div>'
       +'<div class="t5-tg">'+tg+ffHtml+vfHtml+'</div>'
@@ -4675,7 +4714,7 @@ function t5RefCardHTML(p,i,ctx){
   const glab=isV3?(warm?'预热期参考判定（训练 n='+(gmN||0)+'）':'本期基因条件逐项判定（悬浮看训练命中统计，训练 n='+(gmN||0)+'）'):'';
   return '<div class="t5-refc">'
     +'<div class="rf-top"><span class="rf-rk">'+(i+1)+'</span>'
-    +'<div class="rf-id"><div class="rf-nm"><b>'+esc(p.name)+'</b><span class="cd">'+esc(p.code)+'</span>'+bdTag(p)+'</div>'
+    +'<div class="rf-id"><div class="rf-nm"><b>'+esc(p.name)+'</b><span class="cd">'+esc(p.code)+'</span>'+bdTag(p)+'<span class="sim-slot" data-sim-code="'+esc(p.code)+'"></span></div>'
     +'<div class="rf-mt"><span class="mt" title="'+esc(badgeTip)+'">'+badgeTxt+'</span>'
     +'<span class="rf-sm'+expCls+'" title="'+(p.pool_origin==='model_expand'?'主五股原选不足8只，由同四因子收盘综合分从全市场扩展补足':'来自主组 picks / picks_main 原选名单')+'">'+esc(origin)+'</span></div></div>'
     +t5ProbCell(p)+'</div>'
@@ -5360,6 +5399,7 @@ function renderLowDig(){
     return '<article class="ld-card" data-ld-code="'+esc(x.code)+'" onclick="if(!event.target.closest(\'a\'))openDetail(\''+esc(x.code)+'\')">'
       +'<div class="ld-head"><span class="ld-rk">'+(i+1)+'</span>'
       +'<span class="ld-nm">'+esc(x.name||'—')+'<span class="ld-cd">'+esc(x.code||'')+'</span></span>'
+      +'<span class="sim-slot" data-sim-code="'+esc(x.code||'')+'"></span>'
       +bdTag({board:bd})
       +'<span class="ld-score"><b>'+o.score.toFixed(0)+'</b><span>低位潜伏分</span></span></div>'
       +'<span class="ld-verdict'+(o.verdict==='观察跟踪'?' watch':'')+'">✦ '+esc(o.verdict)+'</span>'
@@ -5460,6 +5500,7 @@ function paintEventRisks(d){
     return '<div class="ev-rcard '+esc(x.level)+'" onclick="if(!event.target.closest(\'a\'))openDetail(\''+esc(x.code)+'\')">'
       +'<div class="ev-rhead"><span class="ev-rname">'+esc(x.name)+'</span><span class="ev-rcode">'+esc(x.code)+'</span>'
       +'<span class="ev-tag '+esc(x.level)+'">'+esc(x.level_label||'常规')+'</span>'
+      +'<span class="sim-slot" data-sim-code="'+esc(x.code)+'"></span>'
       +((x.tags||[]).map(t=>'<span class="ev-tag neutral">'+esc(t)+'</span>').join(''))+qHtml+'</div>'
       +'<div class="m" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">'+src+'</div>'
       +consHtml
@@ -5560,7 +5601,7 @@ function paintAllPicks(){
     const stance=x.ai_stance?'<span class="ap-tag">AI '+esc(x.ai_stance==='bullish'?'偏强':x.ai_stance==='bearish'?'偏弱':'中性')+'</span>':'';
     const tips=(x.risk_tips||[]).slice(0,2).map(t=>'<div>'+esc(t)+'</div>').join('');
     return '<div class="ap-card" onclick="openDetail(\''+esc(x.code)+'\')">'
-      +'<div class="ap-head"><span class="ap-name">'+esc(x.name)+'</span><span class="ap-code">'+esc(x.code)+'</span>'+cons+risk+qHtml+'</div>'
+      +'<div class="ap-head"><span class="ap-name">'+esc(x.name)+'</span><span class="ap-code">'+esc(x.code)+'</span>'+cons+risk+qHtml+'<span class="sim-slot" data-sim-code="'+esc(x.code)+'"></span></div>'
       +'<div class="ap-meta">'+tags+'</div>'
       +'<div class="ap-concepts"><span class="ap-lbl">相关概念</span>'+concepts+stance+'</div>'
       +(tips?'<div class="ap-tips">'+tips+'</div>':'')+'</div>';
@@ -5759,7 +5800,7 @@ function p945CardHTML(p,i){
   const concepts=__conceptHTML(code6(p.code));
   return '<article class="t5-refc p945-refc'+(low?' low':'')+'" data-pcode="'+esc(p.code||'')+'" style="cursor:pointer" onclick="if(!event.target.closest(\'a\'))openDetail(\''+esc(p.code||'')+'\')">'
     +'<div class="rf-top"><span class="rf-rk">'+(i+1)+'</span>'
-    +'<div class="rf-id"><div class="rf-nm"><b>'+esc(p.name||'—')+'</b><span class="cd">'+esc(p.code||'—')+'</span>'+bdTag({board:bd})+'</div>'
+    +'<div class="rf-id"><div class="rf-nm"><b>'+esc(p.name||'—')+'</b><span class="cd">'+esc(p.code||'—')+'</span>'+bdTag({board:bd})+'<span class="sim-slot" data-sim-code="'+esc(p.code||'')+'"></span></div>'
     +'<div class="rf-mt"><span class="mt">'+esc(p.bucket_name||p.bucket||'—')+'</span><span class="rf-sm">每池 1 只</span></div></div>'
     +'<div class="t5-pb"><b>'+(hasProb?prob.toFixed(1)+'%':'—')+'</b><span>'+(hasProb?'条件上涨概率':'zzshare 候选')+'</span></div></div>'
     +'<div class="t5-tg rf-tg">'+tags+'</div>'
@@ -5822,7 +5863,7 @@ setInterval(()=>{if(!document.hidden&&state.platform==='picks')p945FetchLatest()
 function themeCardHTML(t,rank){
   const h=t.h,cls=h.tier==='主线'?' t-main':'';
   const tags=t.mem.slice().sort((a,b)=>b.calc.upProb-a.calc.upProb).slice(0,7).map(x=>
-    '<button class="mchip" data-open="'+esc(x.code)+'">'+esc(x.name)+'<b class="'+(livePct(x)>=0?'up':'down')+'" data-lv="mem">'+sign(livePct(x))+'%</b></button>').join('')||'<span class="rail-empty">暂无成分股</span>';
+    '<button class="mchip" data-open="'+esc(x.code)+'">'+esc(x.name)+'<b class="'+(livePct(x)>=0?'up':'down')+'" data-lv="mem">'+sign(livePct(x))+'%</b></button><span class="sim-slot" data-sim-code="'+esc(x.code)+'"></span>').join('')||'<span class="rail-empty">暂无成分股</span>';
   return '<article class="tcard'+cls+'" data-th="'+t.i+'" style="--pc:'+(h.tier==='主线'?'var(--c-war)':'var(--c-theme)')+'">'+
     '<div class="tc-head"><span class="tc-name">'+esc(h.n)+'</span><span class="tc-stage st-'+t.stage+'" data-lv="stage">'+t.stage+'</span>'+
       '<span class="tc-tier">'+esc(h.tier)+'</span><span class="tc-score"><span data-lv="score">'+t.score.toFixed(1)+'</span><small>主线强度</small></span></div>'+
@@ -5923,7 +5964,7 @@ function renderFund(){
   const tb=$('#fundTop');
   if(tb){
     const top=S.stocks.slice(0,14),bot=S.stocks.slice(-8).reverse();
-    const row=(x,i)=>'<tr data-code="'+esc(x.code)+'"><td>'+(i+1)+'</td><td><button class="mchip" data-open="'+esc(x.code)+'">'+esc(x.name)+'</button></td><td>'+esc(x.code6)+'</td>'+
+    const row=(x,i)=>'<tr data-code="'+esc(x.code)+'"><td>'+(i+1)+'</td><td><button class="mchip" data-open="'+esc(x.code)+'">'+esc(x.name)+'</button><span class="sim-slot" data-sim-code="'+esc(x.code)+'"></span></td><td>'+esc(x.code6)+'</td>'+
       '<td class="num '+(num(x.mainNetYi)>=0?'up':'down')+'">'+(x.mainNetYi!=null?sign(x.mainNetYi)+' 亿':'--')+'</td>'+
       '<td class="num">'+(x.calc.sw!=null?(x.calc.sw/1e4).toFixed(2)+' 亿':'--')+'</td>'+
       '<td class="num">'+((state.quotes[x.code]?.amountWan||0)/1e4).toFixed(2)+' 亿</td>'+
@@ -6123,6 +6164,7 @@ function rankRowHTML(o,i){
   return '<tr data-code="'+esc(x.code)+'">'+
     '<td class="rk-no">'+(i+1)+'</td>'+
     '<td><span class="rk-nm">'+esc(x.name)+'</span><span class="rk-cd">'+esc(x.code6)+'</span>'+
+      '<span class="sim-slot" data-sim-code="'+esc(x.code)+'"></span>'+
       (i<6&&window.__qtLive?'<div class="qc-extra">'+window.__qtLive.html(x.code)+'</div>':'')+'</td>'+
     '<td>'+(x.days?'<span class="board-badge">'+x.days+' 连板</span>':'<span class="board-badge trend">趋势候选</span>')+'</td>'+
     '<td><span class="rk-score" data-f="score">'+D.reco.toFixed(1)+'</span><span class="rk-sbar"><i data-f="scorebar" style="width:'+D.reco+'%"></i></span></td>'+
@@ -6472,6 +6514,7 @@ function trendAICardHTML(o,i){
     '<div class="trc-top">'+
       '<div class="trc-rank" data-tf="rank">★ '+String(i+1).padStart(2,'0')+'</div>'+
       '<div class="trc-id"><span class="trc-name">'+esc(x.name)+'</span><span class="trc-code">'+esc(x.code6)+'</span>'+
+        '<span class="sim-slot" data-sim-code="'+esc(x.code)+'"></span>'+
         '<span class="rk-tag '+o.tag.k+'">'+o.tag.t+'</span><span class="trc-cp">'+cp+'</span></div>'+
       '<div class="trc-num"><b class="up" data-tf="prob">'+o.trendProb.toFixed(1)+'%</b><small>趋势精选上涨概率</small></div>'+
       '<div class="trc-num"><b data-tf="score">'+o.trendScore.toFixed(1)+'</b><small>综合推荐评分</small></div>'+
@@ -6516,6 +6559,7 @@ function renderTrendQuant(){
     return '<tr data-tcode="'+esc(x.code)+'">'+
       '<td class="rk-no" data-tf="rank">★'+(i+1)+'</td>'+
       '<td><span class="rk-nm">'+esc(x.name)+'</span><span class="rk-cd">'+esc(x.code6)+'</span>'+
+        '<span class="sim-slot" data-sim-code="'+esc(x.code)+'"></span>'+
         (i<6&&window.__qtLive?'<div class="qc-extra">'+window.__qtLive.html(x.code)+'</div>':'')+'</td>'+
       '<td class="up" data-tf="prob">'+o.trendProb.toFixed(1)+'%</td>'+
       '<td><span class="rk-score" data-tf="score">'+o.trendScore.toFixed(1)+'</span></td>'+
@@ -8419,6 +8463,113 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
   window.__openCheck=check;
   setTimeout(function(){check(true)},2000);
   setInterval(function(){if(!document.hidden)check(false)},60000);
+})();
+</script>
+<script>
+/* 全平台个股 AI 模拟交易状态标签（三动作四状态）：
+   今日买入 / 明日买入 / 明日卖出 / 继续持有 —— 全 A 逐只覆盖，悬停看依据，右下角可筛重点。 */
+(function(){
+  var TAGS={},INFO={date:'',phase:'',stale:true,summary:{}},LOADED=false,BUSY=false,FILTER=null,PAINT_T=null,OBS_T=null;
+  var STATES=[['today_buy','今日买入'],['tomorrow_buy','明日买入'],['tomorrow_sell','明日卖出'],['hold','继续持有']];
+  function c6(c){return String(c||'').replace(/\D/g,'').slice(-6);}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function sc(){return (typeof APP_SC!=='undefined'&&APP_SC)?'?sharecode='+encodeURIComponent(APP_SC):'';}
+  function badge(t){
+    if(!t)return '';
+    return '<span class="sim-tag '+esc(t.s)+'" title="'+esc(t.why||'')+'">'
+      +(t.warn?'<i class="sim-warn" title="'+esc(t.warn)+'">!</i>':'')+esc(t.l||'')+'</span>';
+  }
+  var HOST_SEL='tr,.stock-row,.a-card,.a-cgrow,.a-cg,.ev-rcard,.ap-card,.t5-refc,.t5-nm,.ld-card,.trcard,.af-card';
+  function paint(){
+    var slots=document.querySelectorAll('.sim-slot[data-sim-code]');
+    for(var i=0;i<slots.length;i++){
+      var el=slots[i],c=c6(el.getAttribute('data-sim-code')),t=TAGS[c];
+      var key=t?(t.s+'|'+(t.why||'')+'|'+(t.warn||'')):'';
+      if(el.getAttribute('data-sim-now')===key)continue;
+      // 实时组件副槽：若同一表格行已有主槽标签，则不重复展示
+      if(t&&el.hasAttribute('data-sim-sub')){
+        var tr=el.closest('tr');
+        if(tr&&tr.querySelector('.sim-tag')){el.setAttribute('data-sim-now',key);el.innerHTML='';continue;}
+      }
+      el.setAttribute('data-sim-now',key);
+      el.innerHTML=badge(t);
+    }
+    applyFilter();
+  }
+  function applyFilter(){
+    if(!FILTER){document.querySelectorAll('.sim-hi,.sim-dim').forEach(function(e){e.classList.remove('sim-hi','sim-dim');});return;}
+    var slots=document.querySelectorAll('.sim-slot[data-sim-code]');
+    for(var i=0;i<slots.length;i++){
+      var el=slots[i],t=TAGS[c6(el.getAttribute('data-sim-code'))];
+      if(!t||!el.innerHTML)continue;
+      var host=el.closest(HOST_SEL)||el.parentElement;
+      if(!host)continue;
+      var hit=t.s===FILTER;
+      host.classList.toggle('sim-hi',hit);
+      host.classList.toggle('sim-dim',!hit);
+    }
+  }
+  function load(){
+    if(BUSY)return;BUSY=true;
+    fetch('/api/ext/ai-sim-tags'+sc(),{cache:'no-store'})
+      .then(function(r){return r.json()}).then(function(d){
+        if(!d||!d.ok||d.stale){TAGS={};INFO={date:'',phase:'',stale:true,summary:{}};}
+        else{TAGS=d.tags||{};INFO=d;}
+        LOADED=true;paint();renderDock();
+      }).catch(function(){}).finally(function(){BUSY=false;});
+  }
+  function renderDock(){
+    var btn=document.getElementById('simDockBtn');if(!btn)return;
+    var s=INFO.summary||{},td=s.today_buy||0,tm=s.tomorrow_buy||0;
+    btn.innerHTML='<i class="sim-dot"></i>AI 模拟 · 今 '+td+' / 明 '+tm;
+    var stats=document.getElementById('simDockStats');if(!stats)return;
+    stats.innerHTML=STATES.map(function(st){
+      return '<div class="sim-stat '+st[0]+(FILTER===st[0]?' active':'')+'" data-sim-filter="'+st[0]+'" title="点击在当前页面高亮该状态个股">'
+        +'<b>'+(s[st[0]]||0)+'</b><span>'+st[1]+'</span></div>';
+    }).join('');
+    var list=document.getElementById('simDockList');if(!list)return;
+    var groups=[['today_buy','今日重点观察 · 今日买入'],['tomorrow_buy','明日重点观察 · 明日买入'],['tomorrow_sell','明日规避 / 离场 · 明日卖出']];
+    list.innerHTML=groups.map(function(g){
+      var arr=(INFO['focus_'+({'today_buy':'today','tomorrow_buy':'tomorrow','tomorrow_sell':'avoid_tomorrow'}[g[0]])]||[]);
+      if(!arr.length)return '';
+      return '<div class="sim-grp"><div class="sim-gt"><span class="sim-tag '+g[0]+'">'+g[1]+'</span><span style="color:#94a3b8;font-weight:500">'+arr.length+' 只</span></div>'
+        +'<div class="sim-list">'+arr.map(function(c){
+          var t=TAGS[c]||{},warn=t.warn?' <i style="color:#ffd166;font-style:normal">!</i>':'';
+          return '<span class="sim-code" data-sim-open="'+esc(c)+'" title="'+esc(t.why||'')+'">'+esc(c)+warn+'</span>';
+        }).join('')+'</div></div>';
+    }).join('')||'<div class="sim-foot">当日数据未就绪，稍后自动刷新</div>';
+    var foot=document.getElementById('simDockFoot');
+    if(foot)foot.textContent='口径：'+(INFO.phase||'当日')+' · '+(INFO.date||'—')+' · 全 A '+(INFO.count||0)
+      +' 只逐只标注；依据真实日K四因子与当日落盘信号，仅作观察优先级，不自动交易、不构成投资建议。';
+  }
+  function initUI(){
+    if(document.getElementById('simDock'))return;
+    var dock=document.createElement('div');dock.id='simDock';
+    dock.innerHTML='<div id="simDockPanel"><div class="sim-h"><b>AI 模拟交易状态</b><span>三动作 · 四状态</span></div>'
+      +'<div class="sim-stats" id="simDockStats"></div><div id="simDockList"></div>'
+      +'<div class="sim-foot" id="simDockFoot"></div></div>'
+      +'<button id="simDockBtn" type="button" title="查看今日/明日重点观察与全平台模拟交易状态"><i class="sim-dot"></i>AI 模拟 · 载入中</button>';
+    document.body.appendChild(dock);
+    var btn=document.getElementById('simDockBtn'),panel=document.getElementById('simDockPanel');
+    btn.addEventListener('click',function(){panel.classList.toggle('open');});
+    dock.addEventListener('click',function(e){
+      var f=e.target.closest('[data-sim-filter]');
+      if(f){var k=f.getAttribute('data-sim-filter');FILTER=(FILTER===k)?null:k;applyFilter();renderDock();return;}
+      var o=e.target.closest('[data-sim-open]');
+      if(o){var c=o.getAttribute('data-sim-open');panel.classList.remove('open');if(typeof openDetail==='function')openDetail(c);}
+    });
+  }
+  window.__aiSim={load:load,paint:paint,info:function(){return INFO;},tag:function(c){return TAGS[c6(c)]||null;}};
+  initUI();
+  setTimeout(function(){load();paint();},400);
+  setInterval(function(){if(!document.hidden)load();},60000);
+  try{
+    var mo=new MutationObserver(function(){
+      if(OBS_T)return;
+      OBS_T=setTimeout(function(){OBS_T=null;paint();},150);
+    });
+    mo.observe(document.body,{childList:true,subtree:true});
+  }catch(e){}
 })();
 </script>
 </body>
