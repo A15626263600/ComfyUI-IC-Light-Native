@@ -1,6 +1,6 @@
 {
   "title": "13:15 多梯队 AI 选股",
-  "updated_at": "2026-12-29T06:14:32.013Z",
+  "updated_at": "2026-12-29T06:15:22.161Z",
   "session_code": "1315",
   "cutoff": "13:15",
   "model_version": "1.0.0",
@@ -8,8 +8,8 @@
   "dates": [
     "2026-12-29"
   ],
-  "session": "页面自动生成（北京 14:14:32）",
-  "quote_time": "20261229141430",
+  "session": "页面自动生成（北京 14:15:22）",
+  "quote_time": "20261229141521",
   "picks": [
     {
       "code": "sz002553",
@@ -21,59 +21,59 @@
       "candidate_count": 104,
       "clean_count": 104,
       "is_yiziban": false,
-      "quote_time": "20261229141418",
+      "quote_time": "20261229141518",
       "reason": "趋势股 · 32.0% 条件上涨概率 · 连涨形态与资金结构驱动 · 封板状态、量比"
     },
     {
       "code": "sh605011",
       "name": "杭州热电",
-      "price_at_pick": 15.88,
-      "prob": 67.79,
+      "price_at_pick": 15.87,
+      "prob": 67.83,
       "bucket": "first",
       "bucket_name": "首板",
       "candidate_count": 36,
       "clean_count": 36,
       "is_yiziban": false,
-      "quote_time": "20261229141430",
+      "quote_time": "20261229141518",
       "reason": "首板 · 67.8% 条件上涨概率 · 模型置信度 18% · "
     },
     {
       "code": "sh600868",
       "name": "梅雁吉祥",
       "price_at_pick": 2.86,
-      "prob": 48.61,
+      "prob": 48.65,
       "bucket": "b2",
       "bucket_name": "二板",
       "candidate_count": 5,
       "clean_count": 5,
       "is_yiziban": false,
-      "quote_time": "20261229141430",
-      "reason": "二板 · 48.6% 条件上涨概率 · 模型置信度 12% · "
+      "quote_time": "20261229141518",
+      "reason": "二板 · 48.7% 条件上涨概率 · 模型置信度 12% · "
     },
     {
       "code": "sz002212",
       "name": "天融信",
       "price_at_pick": 10.25,
-      "prob": 61.62,
+      "prob": 61.66,
       "bucket": "b3",
       "bucket_name": "三板",
       "candidate_count": 1,
       "clean_count": 1,
       "is_yiziban": false,
-      "quote_time": "20261229141427",
-      "reason": "三板 · 61.6% 条件上涨概率 · 模型置信度 16% · 封单强度"
+      "quote_time": "20261229141518",
+      "reason": "三板 · 61.7% 条件上涨概率 · 模型置信度 16% · 封单强度"
     },
     {
       "code": "sh600268",
       "name": "国电南自",
-      "price_at_pick": 9.57,
+      "price_at_pick": 9.54,
       "prob": 31.2,
       "bucket": "sector",
       "bucket_name": "板块龙头",
       "candidate_count": 12,
       "clean_count": 12,
       "is_yiziban": false,
-      "quote_time": "20261229141430",
+      "quote_time": "20261229141518",
       "reason": "[object Object] 板块龙头 · 主线共振 0 · 31.2% 条件上涨概率"
     }
   ],
