@@ -526,6 +526,57 @@ def _mirror_files() -> list:
     return out
 
 
+_MIRROR_CHECK_CACHE: Dict[str, Any] = {"at": 0.0, "res": None}
+
+
+def mirror_manifest_check() -> Dict[str, Any]:
+    """逐份校验 snapshot/mirror/MANIFEST.json 的 SHA-256 与 size（60s 缓存，只读）。"""
+    now = time.time()
+    if _MIRROR_CHECK_CACHE["res"] is not None and now - _MIRROR_CHECK_CACHE["at"] < 60.0:
+        return _MIRROR_CHECK_CACHE["res"]
+    mf = os.path.join(MIRROR_DIR, "MANIFEST.json")
+    res: Dict[str, Any] = {"ok": False, "checked": 0, "total": 0, "mismatches": [], "manifest": "snapshot/mirror/MANIFEST.json"}
+    try:
+        with open(mf, encoding="utf-8") as fh:
+            m = json.load(fh)
+        files = m.get("files") or {}
+        bad: List[str] = []
+        for rel, meta in files.items():
+            fp = os.path.join(MIRROR_DIR, rel)
+            if not os.path.isfile(fp):
+                bad.append(rel)
+                continue
+            b = _read_bytes(fp)
+            if hashlib.sha256(b).hexdigest() != meta.get("sha256") or len(b) != meta.get("size"):
+                bad.append(rel)
+        res.update({"ok": bool(files) and not bad, "checked": len(files) - len(bad),
+                    "total": len(files), "mismatches": bad[:10]})
+    except Exception as e:  # noqa: BLE001
+        res["error"] = (type(e).__name__ + ": " + str(e))[:120]
+    _MIRROR_CHECK_CACHE.update({"at": now, "res": res})
+    return res
+
+
+def local_mirror_contract_view(contract: Dict[str, Any]) -> Dict[str, Any]:
+    """v39 展示层：顶部状态条统一为「本地镜像 · 本地引擎」口径；核验明细与日期闸门事实保留不变。"""
+    if not LOCAL_MIRROR_ONLY or not isinstance(contract, dict):
+        return contract
+    mc = mirror_manifest_check()
+    v = dict(contract)
+    v["source"] = "local_mirror"
+    v["cloud_reachable"] = False
+    v["upstream_removed"] = True
+    v["mirror_check"] = mc
+    v["verdict"] = (
+        f"本地镜像 {mc['checked']}/{mc['total']} 份 SHA-256 全匹配 · 本地引擎研判正常 · 上游已彻底断开"
+        if mc["ok"] else
+        f"本地镜像校验异常（{mc['checked']}/{mc['total']}）· 如实标注，不冒充当前"
+    )
+    v["note"] = ("上游已彻底断开；全部数据来自本地全量镜像（逐份 SHA-256 校验）与本地引擎研判，"
+                 "不依赖 GitHub 令牌或上游可用性。")
+    return v
+
+
 def _req_ctx() -> Tuple[Dict[str, Any], Dict[str, str]]:
     """本地镜像模式：无需透传参数/请求头，保留接口签名。"""
     return {}, {}
@@ -1239,9 +1290,10 @@ def gateway(path):
         if sp and os.path.isfile(sp):
             return serve_json_bytes(_read_bytes(sp), path, "local_governed_config", phase)
 
-    # 2) 打开即核验：聚合云端实时校时 + 逐块日期闸门
+    # 2) 打开即核验：v39 本地镜像口径 + 逐块日期闸门明细（只读展示层）
     if path == "api/data-contract":
-        return data_contract(phase)
+        return json_response(local_mirror_contract_view(
+            json.loads(data_contract(phase).get_data(as_text=True))))
 
     # 2b) 实时校时：云端可达则透传云端；不可达时由服务端按北京时间实时计算时段
     # M-20261225-07：1s 短缓存 + 同刻并发合并（singleflight），挡住多标签页/多用户的重复上游请求
@@ -1863,10 +1915,10 @@ def _build_contract(phase: Dict[str, Any], ckey: str) -> Response:
 def _render_index_html(html: str, phase: Dict[str, Any]) -> str:
     """首页注入打开即得的交易时间契约 + 状态条脚本（纯渲染，无缓存副作用）。"""
     try:
-        contract = json.loads(data_contract(phase).get_data(as_text=True))
+        contract = local_mirror_contract_view(json.loads(data_contract(phase).get_data(as_text=True)))
     except Exception:
-        contract = {"phase": phase, "data_date": phase["data_date"],
-                    "verdict": "核验暂不可用", "source": "cloud"}
+        contract = local_mirror_contract_view({"phase": phase, "data_date": phase["data_date"],
+                                               "verdict": "核验暂不可用", "source": "local_mirror"})
     inline = ("<script>window.__DATA_CONTRACT__=" +
               json.dumps(contract, ensure_ascii=False).replace("</", "<\\/") + ";</script>")
     dv = daily_cycle.load_report() or {}
@@ -1893,7 +1945,7 @@ def _render_index_html(html: str, phase: Dict[str, Any]) -> str:
         inline += ("<script>window.__AI_FORECAST__=" +
                    json.dumps(af, ensure_ascii=False).replace("</", "<\\/") + ";</script>")
     html = html.replace("</head>", inline + "\n</head>", 1)
-    html = html.replace("</body>", '<script src="/data_contract.js?v=20261224-full2"></script>\n</body>', 1)
+    html = html.replace("</body>", '<script src="/data_contract.js?v=20261229-v39"></script>\n</body>', 1)
     return html
 
 

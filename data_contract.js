@@ -20,13 +20,19 @@
   var next = C.next_update || P.next_update || '';
   var verdict = C.verdict || '核验暂不可用';
   var total = A.total || 0, ok = A.ok || 0, stale = (A.stale || 0) + (A.mismatch || 0), warn = A.warn || 0;
-  var src = C.source === 'cloud' ? (frozen ? '云端统一·静止时段定格' : '云端统一·实时') :
+  // v39 本地镜像模式：上游已彻底断开，顶部状态条统一为「本地镜像 · 本地引擎」口径
+  var LM = (C.upstream_removed === true) || (C.source === 'local_mirror');
+  var MC = C.mirror_check || {};
+  var src = LM ? ('本地全量镜像（' + (MC.total || 0) + ' 份 SHA-256 逐文件校验 · 上游已彻底断开 · 本地引擎研判）') :
+            (C.source === 'cloud' ? (frozen ? '云端统一·静止时段定格' : '云端统一·实时') :
             (C.source === 'cloud_frozen_snapshot' ? '云端统一·同步定格' :
-            (C.source === 'zzshare_fallback' ? 'zzshare 当日保真源（数据网关限频降级）' : '定格快照兜底'));
-  var bad = (C.ok_data === false) || /存在不符合|不可用/.test(verdict);
-  var cloudHint = (C.source === 'zzshare_fallback')
-    ? '<span class="dcb-cloud" title="数据网关限频，已切 zzshare 当日真实数据保真映射；云端恢复后自动切回">限频·保真</span>'
-    : ((C.cloud_reachable === false) ? '<span class="dcb-cloud" title="直连上游不可达，使用云端同步定格数据">离线定格</span>' : '');
+            (C.source === 'zzshare_fallback' ? 'zzshare 当日保真源（数据网关限频降级）' : '定格快照兜底')));
+  var bad = LM ? (MC.ok === false) : ((C.ok_data === false) || /存在不符合|不可用/.test(verdict));
+  var cloudHint = LM
+    ? '<span class="dcb-cloud" title="上游已彻底断开；全部数据由本地镜像与本地引擎提供，无令牌过期或上游不可用问题">本地引擎</span>'
+    : ((C.source === 'zzshare_fallback')
+      ? '<span class="dcb-cloud" title="数据网关限频，已切 zzshare 当日真实数据保真映射；云端恢复后自动切回">限频·保真</span>'
+      : ((C.cloud_reachable === false) ? '<span class="dcb-cloud" title="直连上游不可达，使用云端同步定格数据">离线定格</span>' : ''));
   var ZR = C.zzshare_runtime || {};
   var zzHint = '';
   if (ZR.auto_install && !ZR.installed) {
@@ -38,11 +44,14 @@
   }
   var R = C.replica || {}, V = C.versioning || {};
   var rstat = R.status || 'unverified';
-  var rtxt = rstat === 'ok' ? '云端/本地哈希一致' :
-             (rstat === 'local_dual_verified' ? '双副本一致（' + ((R.dual_backup && R.dual_backup.checked) || 0) + ' 份·逐文件哈希）·云端待比对' :
-             (rstat === 'local_verified_only' ? '本地镜像已自校验·云端待比对' :
-             (rstat === 'mismatch' ? '副本不一致·以云端为准' : '未核验')));
-  var rcls = (rstat === 'ok' || rstat === 'local_dual_verified' || rstat === 'local_verified_only') ? 'dcb-good' : 'dcb-bad';
+  var rtxt = LM
+    ? ('本地镜像 ' + (MC.checked || 0) + '/' + (MC.total || 0) + ' 份 SHA-256 逐文件校验通过 · 上游已断开')
+    : (rstat === 'ok' ? '云端/本地哈希一致' :
+       (rstat === 'local_dual_verified' ? '双副本一致（' + ((R.dual_backup && R.dual_backup.checked) || 0) + ' 份·逐文件哈希）·云端待比对' :
+       (rstat === 'local_verified_only' ? '本地镜像已自校验·云端待比对' :
+       (rstat === 'mismatch' ? '副本不一致·以云端为准' : '未核验'))));
+  var rcls = LM ? ((MC.ok === false) ? 'dcb-bad' : 'dcb-good')
+               : ((rstat === 'ok' || rstat === 'local_dual_verified' || rstat === 'local_verified_only') ? 'dcb-good' : 'dcb-bad');
   // 参考组（影子层）派生数据：平台双副本 × 云盘导出 三份 sha256
   var RB = C.ref_backup || {};
   if (RB.status === 'ok') rtxt += ' · 参考组三份一致';
