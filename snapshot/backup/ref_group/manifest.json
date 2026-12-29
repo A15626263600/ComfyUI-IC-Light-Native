@@ -1,0 +1,15 @@
+{
+  "schema": "ref_group_backup/v1",
+  "file": "ref_group_log.json",
+  "sha256": "797ce923230dd19d96aae0b669fa3947cb7edee28699c8eb610792f4a0b86e6c",
+  "size": 819960,
+  "updated_at": "2026-12-29T11:42:43+08:00",
+  "backed_up_at": "2026-12-29T11:42:43+08:00",
+  "entries": 12,
+  "rule_version": "ref-2026-12-23-gene8b",
+  "copies": [
+    "snapshot/data/ref_group_log.json",
+    "snapshot/backup/ref_group/ref_group_log.json"
+  ],
+  "note": "平台双副本逐字节一致；sha256 为 ref_group_log.json 全文摘要，与 manifest 同步更新。"
+}

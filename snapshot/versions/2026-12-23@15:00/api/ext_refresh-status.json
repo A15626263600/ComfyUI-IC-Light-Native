@@ -1,0 +1,1 @@
+{"ok": true, "server_time": "2026-12-23T21:11:16+08:00", "phase": {"id": "close", "label": "收盘定格", "frozen": true, "live": false}, "target_trading_day": "2026-12-23", "eod_date": "2026-12-23", "data_current": true, "need_freeze": false, "can_freeze": true, "reason": "已定格到 2026-12-23，无需更新"}

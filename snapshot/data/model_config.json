@@ -1,0 +1,441 @@
+{
+  "version": "2.0.0",
+  "updated_at": "2026-12-18T22:53:21+08:00",
+  "status": "collecting",
+  "min_trading_days": 20,
+  "min_observations": 100,
+  "weights": {
+    "persist": 0.3,
+    "shape": 0.34,
+    "fund": 0.26,
+    "theme": 0.3,
+    "crowd": 0.22,
+    "overheat": 0.28,
+    "conf_shrink": 0.4
+  },
+  "guard": {
+    "max_change_pct": 0.2,
+    "max_brier_worsen": 0.0,
+    "min_hit_rate_delta": -0.02
+  },
+  "metrics": {
+    "trading_days": 1,
+    "observations": 5,
+    "hit_rate": 0.8,
+    "avg_return": 2.24,
+    "brier": 0.201
+  },
+  "optimization": {
+    "status": "collecting",
+    "trading_days": 5,
+    "observations": 25,
+    "need_days": 20,
+    "need_obs": 100,
+    "note": "样本未达门槛，仅积累不调权；达 20 交易日 / 100 样本后自动校准。",
+    "last_run": "2026-12-18T22:53:21+08:00",
+    "last_eval": {
+      "at": "2026-12-18T22:53:21+08:00",
+      "samples": 50,
+      "recalc_samples": 50,
+      "old_brier": 0.2565,
+      "best_brier": 0.2565,
+      "old_hit_rate": 0.5,
+      "reason": "样本未达门槛（5/20 日、25/100 条），只积累不调权"
+    }
+  },
+  "local_progress": {
+    "new_periods": 5,
+    "new_observations": 25,
+    "updated_at": "2026-12-18T22:52:58+08:00"
+  },
+  "objective": {
+    "name": "next_open_to_close_up",
+    "label": "低吸口径",
+    "entry": "next_open",
+    "exit": "next_close",
+    "hit": "次日开盘买入 → 次日收盘 收益>0（剔除次日一字板）",
+    "old": "close_to_next_close（旧评估口径，仅留档对照）",
+    "probability": "prob_calibrated = 历史分桶真实上涨率（保序+样本量收缩）；prob/score 仍为相对评分",
+    "fixed_at": "2026-12-15T20:18:45+08:00",
+    "note": "2026-12-15 修复①口径统一 + ②概率标定；不改动既有 factors/metrics/guard/optimization"
+  },
+  "probability_calibration": {
+    "enabled": true,
+    "table": "data/probability_calibration.json",
+    "target": "next_open_to_close_up",
+    "scope": "active_pool_self_eval_only",
+    "method": "rolling_pava_isotonic_with_shrinkage",
+    "prior_strength": 100.0,
+    "calibration_date": "2026-12-12",
+    "sample": {
+      "days": 19,
+      "observations": 95
+    },
+    "metrics": {
+      "brier_raw": 0.250813,
+      "brier_calibrated": 0.245891,
+      "reliability_raw": 0.007145,
+      "reliability_calibrated": 1e-05,
+      "resolution": 0.004117,
+      "uncertainty": 0.247756,
+      "overconfidence_pp": 6.614
+    },
+    "fallback": "表缺失或样本不足时继续用既有 prob_calibrated（44.6万低吸面板分桶），不得退回 score/100",
+    "usage": "仅把活跃池相对评分 prob 映射为真实隔日上涨率；不参与排序、不改四因子权重与选股；不得与 44.6 万全市场低吸面板既有 prob_calibrated（约 0.5016/0.5024）混用；样本 95 观测，须随每日影子累积滚动重拟合。",
+    "updated_at": "2026-12-23T19:39:05+08:00",
+    "x_field": "prob",
+    "refit_module": "engine/rolling_calibration.py",
+    "refit_command": "python3 engine/rolling_calibration.py --fit --shadow snapshot/data/top5_log.json --out snapshot/data/probability_calibration.json --x-field prob",
+    "rolling": {
+      "enabled": true,
+      "window_days": 60,
+      "min_days": 20,
+      "min_obs": 100,
+      "min_buckets": 3,
+      "x_field_match_required": true,
+      "hold_previous_on_gate_fail": true,
+      "last_fit_at": "2026-12-23T19:39:05+08:00",
+      "last_status": "hold_previous",
+      "last_sample": {
+        "days": 3,
+        "observations": 15,
+        "date_range": [
+          "2026-12-16",
+          "2026-12-18"
+        ]
+      }
+    }
+  },
+  "elasticity_hint": {
+    "enabled": true,
+    "band_low": 0.0218,
+    "band_high": 0.0276,
+    "unit": "日收益标准差(小数)；model.factors.vola 为百分数，比较时除以100",
+    "basis": "589交易日/44.6万条低吸面板；top_vola 低档 Top5 +0.193%/超额-0.087%，高档 +0.357%/+0.187%；训练档差+0.518%、测试档差+0.164%方向一致",
+    "usage": "仅作仓位/风险提示，不参与打分、不改动因子权重与方向",
+    "note": "平台快照期 vola 口径不同(6~8)，comparable=False 时提示仅供参考",
+    "fixed_at": "2026-12-15T21:38:03+08:00"
+  },
+  "score_interpretation": {
+    "prob_score": "相对弹性评分（0.40~0.62 相对尺），仅用于排序；高分不等于更高胜率",
+    "prob_calibrated": "真实隔日上涨率标定值（445,247 条低吸面板，分桶近似持平≈50.2%）；Top5 实际上涨率约54.9%，超额来自右尾收益",
+    "target": "next_open_to_close_up（次日开盘买→次日收盘）",
+    "walk_forward": "2026-12-17 新四因子（mom5/mom20/vr/amp）训练段Top5超额+1.14%(t=6.67)、测试段+1.18%(t=6.12)，旧六因子训练段-0.09%、测试段+0.42%；新权重已上线",
+    "fixed_at": "2026-12-17T11:19:44+08:00"
+  },
+  "self_judgment": {
+    "enabled": true,
+    "mode": "composite_anchored",
+    "reports": {
+      "factor_check": "data/factor_check_report.json",
+      "selfjudge": "data/selfjudge_report.json",
+      "data_integrity": "data/data_integrity.json",
+      "meta_features": "data/meta_features.json",
+      "ledger": "data/selfjudge_ledger.json"
+    },
+    "shrink_k": 100,
+    "calibration": "上涨率区分度斜率由训练段(293日扩张窗口)拟合、评估段(236日)验证后启用；收益斜率验证不改善故保持1.0",
+    "basis": "589日/44.6万条：12个单项在训练段定阈值+测试段验证下全部不落地；按训练段方向组合后测试段显著(档差+0.611pp,t=1.655,IC 0.089)、分档单调；无条件基准Top5 +0.3091%/上涨率47.39%",
+    "reliability": "自评IC≈0.089→解释力上限0.79%；逐票Brier无改善、ECE≈0.040，故只做分档提示与可靠度上限，不给精确单期胜率",
+    "usage": "不参与打分、不改选股模型权重/方向、不改picks结构；仅作为仓位/风险提示与数据质量自评",
+    "note": "元特征逐日归档后可用于滚动分位，自评随数据积累持续可校准",
+    "fixed_at": "2026-12-15T21:55:00+08:00"
+  },
+  "schedule": {
+    "pick_after_close": "20:10",
+    "premarket_review": "08:45",
+    "weekdays_only": true,
+    "pick_task": "收盘后8点后跑模型生成「今日入选·明日预测」双口径五股（含验证到期预测、校准、页面/台账/守门刷新）",
+    "review_task": "次日开盘前自动按隔夜美股三大指数、经济数据/政策新闻、7x24快讯重新对比目标日名单；有情况变化导致预测股票情况变化时仅挂行内小标识（⚑ 关注 / ⚠ 异动 / ⚑ 外围），不换股、不改选股模型权重与概率",
+    "data_precision": "20:10 入选后与 08:45 复核后均执行五股精准守门（data/t5_integrity.json）：基准日链/目标日/双口径/回填/内嵌兜底/页面切分一致性",
+    "sources": "腾讯美股指数 qt.gtimg.cn；东财 7x24 快讯 np-listapi（隔夜窗口分页）；接口不可用时标 unavailable，不编造",
+    "outputs": [
+      "data/premarket_review.json",
+      "data/premarket/YYYYMMDD.json",
+      "data/premarket_ledger.json"
+    ],
+    "fixed_at": "2026-12-15T22:25:00+08:00"
+  },
+  "factors": {
+    "mom5": 0.25,
+    "mom20": 0.25,
+    "vr": 0.25,
+    "amp": 0.25
+  },
+  "pick_model": {
+    "name": "全A四因子选股模型（v3）",
+    "factors": {
+      "mom5": "5日涨幅",
+      "mom20": "20日涨幅",
+      "vr": "量比(当日量/20日均量)",
+      "amp": "当日振幅"
+    },
+    "weights": {
+      "mom5": 0.25,
+      "mom20": 0.25,
+      "vr": 0.25,
+      "amp": 0.25
+    },
+    "weighting": "候选截面百分位等权（与旧版同一套 prob_from_scores 映射）",
+    "objective": "次日开盘买入 → 次日收盘（低吸口径，剔除次日一字板）",
+    "validated_at": "2026-12-17T11:19:44+08:00",
+    "source": "cache/kline_cache_long.json：796 只 × 621 交易日（2024-05-21 ~ 2026-12-14），432208 条有效样本",
+    "split_date": "2025-12-04",
+    "new_model": {
+      "train": {
+        "excess": 1.144,
+        "t": 6.67,
+        "ret": 1.389,
+        "hit": 0.5178,
+        "days": 360
+      },
+      "test": {
+        "excess": 1.178,
+        "t": 6.12,
+        "ret": 1.362,
+        "hit": 0.5492,
+        "days": 248
+      }
+    },
+    "old_model": {
+      "train": {
+        "excess": -0.093,
+        "t": -0.98,
+        "ret": 0.152,
+        "hit": 0.4628,
+        "days": 360
+      },
+      "test": {
+        "excess": 0.422,
+        "t": 2.85,
+        "ret": 0.607,
+        "hit": 0.5161,
+        "days": 248
+      }
+    },
+    "pool_test": {
+      "ret": 0.183,
+      "hit": 0.4925
+    },
+    "test_monthly": {
+      "months": 13,
+      "positive": 13,
+      "mean_excess": 1.18
+    },
+    "report": "data/pick_model_report.json",
+    "rebuild": "python3 engine/build_pick_model.py",
+    "note": "2026-12-17 升级：旧六因子的20日位置/低波动方向在长样本不稳定且小市值无法验证；新四因子在训练/测试、逐年、逐月均稳定为正，Top5 超额约为旧模型 3–4 倍。",
+    "fullmarket_validation": {
+      "panel": "同花顺 marketdb 全市场前复权，沪深A剔北交所，6352002 条 / 5221 只 / 2407 日（2017-01-17~2026-12-16）",
+      "split_date": "2022-12-26",
+      "train": {
+        "excess": 0.866,
+        "t": 10.49,
+        "ret": 1.011,
+        "hit": 0.5044,
+        "days": 1445
+      },
+      "test": {
+        "excess": 1.231,
+        "t": 10.0,
+        "ret": 1.352,
+        "hit": 0.4946,
+        "days": 962
+      },
+      "positive_years": "10/10",
+      "board_test": {
+        "沪主板": {
+          "excess": 0.934,
+          "t": 9.81
+        },
+        "深主板": {
+          "excess": 0.736,
+          "t": 7.89
+        },
+        "创业板": {
+          "excess": 1.084,
+          "t": 8.94
+        },
+        "科创板": {
+          "excess": 0.297,
+          "t": 3.04
+        }
+      },
+      "scale_test": {
+        "小型": {
+          "excess": 1.145,
+          "t": 9.78
+        },
+        "中型": {
+          "excess": 0.894,
+          "t": 8.58
+        },
+        "大型": {
+          "excess": 0.713,
+          "t": 7.3
+        }
+      },
+      "rejected_changes": [
+        "科创板降权/剔除：测试段配对差 -0.038pp(t=-0.78)，不采纳",
+        "85组权重重扫：训练最优测试段仅 +0.079pp(t=1.50)，未过 Bonferroni(3.42)，不采纳",
+        "规模/流动性因子(近60日成交额中位数)：5因子等权/0.1权重测试段配对差 -0.371/-0.287pp，不采纳",
+        "低价因子(未复权收盘价)：测试段配对差 -0.572/-0.377pp，不采纳"
+      ],
+      "reports": [
+        "data/ths_fullmarket_report.json",
+        "data/ths_layer_report.json",
+        "data/ths_star_optimize_report.json",
+        "data/ths_optimize_report.json"
+      ],
+      "conclusion": "权重、因子、版本不变（仍为四因子等权 0.25×4、v2.0.0）；全市场 10 年复核通过，作为新的主验证基准",
+      "updated_at": "2026-12-18T14:34:32+08:00"
+    }
+  },
+  "auto_optimize": {
+    "last_run_at": "2026-12-18T22:53:47+08:00",
+    "last_switch_at": null,
+    "last_switch": null,
+    "split_date": "2025-11-11",
+    "best_candidate": {
+      "name": "mom5_20_mom20_30_vr_25_amp_25",
+      "weights": {
+        "mom5": 0.2,
+        "mom20": 0.3,
+        "vr": 0.25,
+        "amp": 0.25
+      },
+      "train": {
+        "excess": 1.023,
+        "t": 6.27,
+        "ret": 1.245,
+        "hit": 0.5103,
+        "days": 390
+      },
+      "test": {
+        "excess": 1.269,
+        "t": 6.84,
+        "ret": 1.441,
+        "hit": 0.5425,
+        "days": 268
+      }
+    },
+    "current_test": {
+      "excess": 1.19,
+      "t": 6.38,
+      "ret": 1.361,
+      "hit": 0.544,
+      "days": 268
+    },
+    "report": "data/auto_optimize.json"
+  },
+  "_veto": {
+    "stale": false,
+    "status": "archive",
+    "date": "2026-12-18",
+    "expected": null,
+    "key": "model_config"
+  },
+  "objective_contract": {
+    "primary": "next_open_to_close_up",
+    "definition": "次日开盘买入→次日收盘卖出，收益>0判命中；剔次日一字板；基准=当日全池有效样本均值",
+    "fields": {
+      "hit": "up_la",
+      "ret": "ret_la",
+      "probability": "prob_calibrated"
+    },
+    "forbidden": [
+      "score_as_probability",
+      "intraday_high_hit",
+      "close_to_next_close_as_primary"
+    ],
+    "old_objective_archive_only": "close_to_next_close",
+    "hit_rate_role": "仅作护栏与过程指标，不作短期主验收（Δhit=2pp 需约 5625 独立观测≈1125 交易日）",
+    "primary_acceptance": "扣20bp净超额配对t≥3 + Newey-West t + 前后半同向 + 安慰剂 + 结构改善",
+    "lookahead_rules": [
+      "T日盘后选股仅用≤T日15:00数据",
+      "分位阈值只用滚动历史窗口，禁用全样本分位",
+      "T+1 09:25竞价信息仅用于买入前剔除，严禁回写T日名单",
+      "财务/成分股/风险警示按PIT时点归属"
+    ],
+    "fixed_at": "2026-12-23T19:34:29+08:00"
+  },
+  "exclusion_guard": {
+    "enabled": true,
+    "mode": "flag_only",
+    "effect": "仅做风险提示与候选观察标记；不自动剔除、不补位、不改四因子权重与排序",
+    "basis": "60m amplitude IC -0.063~-0.076(t -4.52~-5.58)；R1 27/27项Top5%命中≤基准；R2排除信号OOS t=2.952/NWt=3.000但扣20bp后收益转负，故不直接执行剔除",
+    "rules": [
+      {
+        "id": "E1",
+        "name": "不可交易/风险警示",
+        "expr": "ST/*ST/停牌/退市整理/次日一字板",
+        "action": "exclude_before_scoring"
+      },
+      {
+        "id": "E2",
+        "name": "高换手",
+        "expr": "turnover_pct > 25",
+        "action": "flag"
+      },
+      {
+        "id": "E3",
+        "name": "乖离过大",
+        "expr": "abs((close-MA20)/MA20) > 15%",
+        "action": "flag"
+      },
+      {
+        "id": "E4",
+        "name": "高振幅/高波动",
+        "expr": "amplitude 或 vola 处于滚动历史高分位",
+        "action": "flag",
+        "note": "与既有 amp 正向权重冲突；口径统一前只允许排除式标记，禁止正向加分"
+      },
+      {
+        "id": "E5",
+        "name": "形态加速段",
+        "expr": "pattern_scan.verdict == acceleration_exclude",
+        "action": "flag",
+        "note": "图中4~8号大阳，落在R1/R2剔除区，不得作为高概率买点"
+      }
+    ],
+    "updated_at": "2026-12-23T19:34:29+08:00"
+  },
+  "pattern_state_tag": {
+    "enabled": true,
+    "mode": "observe_only",
+    "target": "沿均线上涨 + 多头并列（启动初段）",
+    "module": "engine/pattern_scan.py",
+    "input": "每只候选31根前复权日K（open/high/low/close/volume，按日期升序）",
+    "verdicts": [
+      "start_parallel_bull",
+      "acceleration_exclude",
+      "not_match",
+      "insufficient_bars"
+    ],
+    "self_test": "python3 engine/pattern_scan.py --self-test（10组）",
+    "effect": "只作趋势状态条件化与排除式过滤，不作正向加分、不替代四因子、不补位",
+    "note": "当前候选池仅17个汇总字段，须先完成D8补数方可计算",
+    "updated_at": "2026-12-23T19:34:29+08:00"
+  },
+  "governance": {
+    "switched": false,
+    "model_version_unchanged": "2.0.0",
+    "factors_unchanged": "mom5/mom20/vr/amp = 0.25×4",
+    "data_contract": "补数规则与数据契约-开发交付版.md v1.1（D1~D8）",
+    "admission_ref": "ADM-20261223-01 (not_admissible)",
+    "ledger_ref": "平台维护记录与优化台账 M-20261223-17 / M-20261223-18 / M-20261223-19",
+    "engine_modules": [
+      "engine/pattern_scan.py",
+      "engine/prediction_governance.py",
+      "engine/delta_hit_process.py",
+      "engine/rolling_calibration.py"
+    ],
+    "blocking_gaps": [
+      "D1 影子链路日期写死",
+      "D2 vr/amp口径分裂",
+      "D3 bot5_hit/bot5_ret缺失",
+      "D4 候选侧配对序列缺失"
+    ],
+    "updated_at": "2026-12-23T19:34:29+08:00"
+  }
+}

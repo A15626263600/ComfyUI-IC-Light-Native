@@ -1,0 +1,10 @@
+{
+  "name": "连板量化作战台 PRO",
+  "short_name": "连板作战台",
+  "start_url": "/?sharecode=3S5JK2N3H5",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17"
+}

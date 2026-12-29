@@ -1,0 +1,92 @@
+{
+  "schema": "ai_forecast_advanced/v1",
+  "ok": true,
+  "date": "2026-12-24",
+  "target_date": "2026-12-25",
+  "generated_at": "2026-12-29T11:31:46+08:00",
+  "model": "kimi-k3",
+  "tier": "advanced",
+  "key_role": "env:LLM_INFO_KEY",
+  "base_model": "DeepSeek-V4.1-Flash 小力孩AI",
+  "base_generated_at": "2026-12-29T11:29:39+08:00",
+  "base_input_sig": "c1b5362377e9ee93b55d",
+  "shadow": true,
+  "note": "高级复核为影子层二次意见（备用密钥 · 高级模型 · 仅手动触发）：不参与主组/主模型/命中规律，不构成投资建议。",
+  "market_check": {
+    "agree": true,
+    "note": "发酵期52涨停、6板高度与偏暖判断一致，分化提示合理"
+  },
+  "items": [
+    {
+      "code": "000700",
+      "name": "模塑科技",
+      "main_stance": "bullish",
+      "main_stance_label": "偏强",
+      "main_confidence": 0.6,
+      "verdict": "confirm",
+      "verdict_label": "维持",
+      "confidence": 0.62,
+      "key_point": "prob_pct65.74居首且main_fund_wan28159.3最高，主线热度100",
+      "risk": "换手11.9%偏高，首板封板稳定性待验证",
+      "missing": false
+    },
+    {
+      "code": "603122",
+      "name": "合富中国",
+      "main_stance": "neutral",
+      "main_stance_label": "中性",
+      "main_confidence": 0.45,
+      "verdict": "confirm",
+      "verdict_label": "维持",
+      "confidence": 0.5,
+      "key_point": "prob_pct47.53且模型置信度仅28%，医药非热度主线",
+      "risk": "换手16.5%偏高，二板晋级不确定",
+      "missing": false
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "main_stance": "neutral",
+      "main_stance_label": "中性",
+      "main_confidence": 0.42,
+      "verdict": "downgrade",
+      "verdict_label": "下调",
+      "confidence": 0.55,
+      "key_point": "prob_pct45.13低于50，board_height3下晋级压力大",
+      "risk": "三板高度叠加换手11.5%，封单强度仅参考",
+      "missing": false
+    }
+  ],
+  "quality": {
+    "valid_count": 3,
+    "coverage": 1.0,
+    "missing_count": 0,
+    "missing_codes": [],
+    "unknown_codes": [],
+    "duplicate_count": 0
+  },
+  "cost": {
+    "billed_credits": 10.75648,
+    "prompt_tokens": 1523,
+    "completion_tokens": 793,
+    "total_tokens": 2316,
+    "reasoning_tokens": 601,
+    "cached_tokens": 0,
+    "sec": 20.54,
+    "attempts": 2,
+    "budget_credits": 5.0,
+    "adv_budget_credits": 4.0,
+    "adv_spent_today": 10.75648,
+    "spent_today": 10.75648
+  },
+  "cache": {
+    "hit": false,
+    "input_sig": "3ce688f43b2b2cc0ecb6"
+  },
+  "input_sig": "3ce688f43b2b2cc0ecb6",
+  "prompt_stats": {
+    "n_candidates": 3,
+    "prompt_chars": 1129
+  },
+  "source": "local_llm_advanced_shadow"
+}

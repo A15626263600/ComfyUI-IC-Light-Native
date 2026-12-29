@@ -1,0 +1,122 @@
+{
+  "title": "13:15 多梯队 AI 选股",
+  "updated_at": "2026-12-25T05:26:38.757Z",
+  "session_code": "1315",
+  "cutoff": "13:15",
+  "model_version": "1.0.0",
+  "latest_date": "2026-12-25",
+  "dates": [
+    "2026-12-25"
+  ],
+  "session": "页面自动生成（北京 13:26:38）",
+  "quote_time": "20261225132636",
+  "picks": [
+    {
+      "code": "sz000980",
+      "name": "众泰汽车",
+      "price_at_pick": 1.31,
+      "prob": 32.46,
+      "bucket": "trend",
+      "bucket_name": "趋势股",
+      "candidate_count": 98,
+      "clean_count": 98,
+      "is_yiziban": false,
+      "quote_time": "20261225132633",
+      "reason": "趋势股 · 32.5% 条件上涨概率 · 连涨形态与资金结构驱动 · 量比、封板状态"
+    },
+    {
+      "code": "sh601777",
+      "name": "千里科技",
+      "price_at_pick": 6.37,
+      "prob": 64.63,
+      "bucket": "first",
+      "bucket_name": "首板",
+      "candidate_count": 51,
+      "clean_count": 50,
+      "is_yiziban": false,
+      "quote_time": "20261225132634",
+      "reason": "首板 · 64.6% 条件上涨概率 · 模型置信度 16% · "
+    },
+    {
+      "code": "sz002017",
+      "name": "东信和平",
+      "price_at_pick": 21.62,
+      "prob": 52.27,
+      "bucket": "b2",
+      "bucket_name": "二板",
+      "candidate_count": 7,
+      "clean_count": 6,
+      "is_yiziban": false,
+      "quote_time": "20261225132636",
+      "reason": "二板 · 52.3% 条件上涨概率 · 模型置信度 12% · "
+    },
+    {
+      "code": "sz003033",
+      "name": "征和工业",
+      "price_at_pick": 84.68,
+      "prob": 64.49,
+      "bucket": "sector",
+      "bucket_name": "板块龙头",
+      "candidate_count": 2,
+      "clean_count": 2,
+      "is_yiziban": false,
+      "quote_time": "20261225132636",
+      "reason": "[object Object] 板块龙头 · 主线共振 0 · 64.5% 条件上涨概率"
+    }
+  ],
+  "excluded_yiziban": [
+    {
+      "bucket": "first",
+      "bucket_name": "首板",
+      "yiziban": [
+        {
+          "code": "sz002212",
+          "name": "天融信"
+        }
+      ]
+    },
+    {
+      "bucket": "b2",
+      "bucket_name": "二板",
+      "yiziban": [
+        {
+          "code": "sz002104",
+          "name": "恒宝股份"
+        }
+      ]
+    },
+    {
+      "bucket": "b3",
+      "bucket_name": "三板",
+      "yiziban": [
+        {
+          "code": "sz002101",
+          "name": "广东鸿图"
+        }
+      ]
+    }
+  ],
+  "buckets_empty": [
+    {
+      "bucket": "b3",
+      "name": "三板",
+      "reason": "候选全部为一字板"
+    },
+    {
+      "bucket": "b4",
+      "name": "四板",
+      "reason": "当日该梯队无候选"
+    }
+  ],
+  "validation": null,
+  "pending": false,
+  "selection_rule": "每个梯队按条件上涨概率降序取1只，先剔除开盘至生成时均为一字板的候选；快照不可改写。",
+  "_veto": {
+    "stale": false,
+    "status": "ok",
+    "date": "2026-12-25",
+    "expected": "2026-12-25",
+    "key": "pick1315",
+    "checked": true
+  }
+}

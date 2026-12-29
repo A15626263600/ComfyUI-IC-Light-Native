@@ -1,0 +1,226 @@
+{
+  "schema": "versioned_freeze_manifest/v1",
+  "version": "2026-12-23@15:00",
+  "data_date": "2026-12-23",
+  "core_date": "2026-12-23",
+  "freeze_at": "2026-12-23T15:00:00+08:00",
+  "captured_at": "2026-12-23T20:08:11+08:00",
+  "phase_label": "收盘定格",
+  "source": "cloud_frozen_snapshot",
+  "authority": "cloud_space_storage",
+  "replica_role": "read_only_mirror",
+  "retention_trading_days": 3,
+  "file_count": 49,
+  "manifest_sha256": "799936f658d8ea801ba1e0cc1058c689098863cbf28a1300ad2c2dba0c208ff4",
+  "date_gate": {
+    "expected_date": "2026-12-23",
+    "summary": {
+      "total": 11,
+      "ok": 11,
+      "stale": 0,
+      "missing": 0,
+      "mismatch": 0
+    },
+    "problems": [],
+    "model_allowed": true
+  },
+  "rule": "版本键=交易日@关键时点；秒级 captured_at 仅作采集时刻元数据；旧镜像只用于校验与归档回补，不冒充当前。",
+  "files": {
+    "data/top5_fundflow.json": {
+      "sha256": "f573f4c84874261846e1e17d0217d6560e6b76375a0658ba5cfca8f5b17271d8",
+      "size": 4598
+    },
+    "data/pick1315_validation.json": {
+      "sha256": "a83458b5850dab26a06421a2d943ed3dad9c229a085f36005a20595c7e6c1d01",
+      "size": 756
+    },
+    "data/probability_calibration.json": {
+      "sha256": "82ea7f2cca092eafa570127030f2c5fc6c6b0dd18a15515b0a9c460f81150746",
+      "size": 3138
+    },
+    "data/api_aibrief.json": {
+      "sha256": "75bb10fd75fef473330e943e6d92db613f5641877e73cd034e6aa903de816b46",
+      "size": 9422
+    },
+    "data/web_hot.json": {
+      "sha256": "42f6a363e9733e67afa21fd85ca4963664152619a8ad5dfe9c70187226079984",
+      "size": 4682
+    },
+    "data/auto_optimize.json": {
+      "sha256": "e60edc2784af166c064b030a5888d9af96be123a7efb455c67767285df884ad1",
+      "size": 6167
+    },
+    "data/cross_check.json": {
+      "sha256": "d1e4d25184c2e54ae3f526c3c15a14b2bf3fc8b47044442e23d64b1121ad3e30",
+      "size": 6254
+    },
+    "data/premarket_review.json": {
+      "sha256": "b7b56cbf4ce48594c02190bc49ed3c100797a9eecf0d0d8eb4aa300dcc65bd0e",
+      "size": 9209
+    },
+    "data/top5_backtest.json": {
+      "sha256": "5a48e5b54e193188b94656d4b647b8cd99d416bb7e569353884bbb3db39d7310",
+      "size": 27284
+    },
+    "data/prediction_recalced.json": {
+      "sha256": "e7efdb8a5c5f3674a897ee1355ca97679fbdd34b0c5fe3dd408f0e184cc3eba1",
+      "size": 828
+    },
+    "data/validation_history.json": {
+      "sha256": "167d9157a40aab76e5222903bc22681459da34788392781797415a396230c7d6",
+      "size": 2393
+    },
+    "data/self_heal.json": {
+      "sha256": "84833dfd648c7788e367ebc123aa8b5480376c863c82a38e722bc4fed1ac5fec",
+      "size": 16848
+    },
+    "data/pick945_validation.json": {
+      "sha256": "17de9f1351350acfc3a3042e70735b7f2fdf36acccbd9de67eb3bb6561e9b206",
+      "size": 754
+    },
+    "data/data_veto.json": {
+      "sha256": "aecbc558547c9a852b80b391d534275663c50a057ebf25751e585f60233e3cfb",
+      "size": 21531
+    },
+    "data/pick1315.json": {
+      "sha256": "5ea388ebf29f658ef3e0d22b2a2265b169c9407ae0e74645ecf65e88f5867e45",
+      "size": 1630
+    },
+    "data/index.json": {
+      "sha256": "f258fe08b6a1ebfc9cf502b65cb3da74fdb828c0a0979c935d683bc776bc2112",
+      "size": 1636
+    },
+    "data/model_config.json": {
+      "sha256": "38234134c302f65927de8a66f77a438bc880d87d993d2725302e3e8cedba0431",
+      "size": 16066
+    },
+    "data/api_theme.json": {
+      "sha256": "ac733323e36730083c5eb20d16f9ea2da35944dbd625d5a5c5ca8841b01f7ae2",
+      "size": 19263
+    },
+    "data/top5_log.json": {
+      "sha256": "2b2fb9de936855acf028b2ca3674865aa2dc8f980443a5b17ca1a54dd7fdc590",
+      "size": 145550
+    },
+    "data/top5_roll.json": {
+      "sha256": "c62bb822ab804ed0400548622f90ff4e6ea1db28bd9414e5d2e9dc66cbe964b2",
+      "size": 6485
+    },
+    "data/eod_latest.json": {
+      "sha256": "9e556627676b461bf6c246039423238ba464207417201863f9c9dcbae36da553",
+      "size": 8921
+    },
+    "data/prev_ladder.json": {
+      "sha256": "8c7a6d54f4a1d009828c39d6b97b0fecec9c55b0349593367cf3543cd7af3d6c",
+      "size": 2019
+    },
+    "data/api_continue.json": {
+      "sha256": "d2bdacd8ea7dfbdfedf09e3630d188421d9b2ac4d89bea0f70cda3ecdaee5f44",
+      "size": 1117
+    },
+    "data/pick945.json": {
+      "sha256": "be30153e14f6a45b2abea5232a527594a2406012e4d972b295690916e817dfdc",
+      "size": 2767
+    },
+    "data/api/internal/ev.json": {
+      "sha256": "d6f1853fc766150d318984fda639ba38dd7354adf1eafa99f01357eeab278a23",
+      "size": 1254
+    },
+    "data/api/internal/promote_model.json": {
+      "sha256": "6686f73e2a93f4362db58e58ea825621bb9e748f9fdadf522cbbd3d1a202bc15",
+      "size": 2554
+    },
+    "data/api/internal/break_stats.json": {
+      "sha256": "20644001eb8ac64b7ae6a0496e55ea77f470b8f501221298091751d97908e113",
+      "size": 1609
+    },
+    "data/api/ext/session.json": {
+      "sha256": "944af6f68ef7e4b37e373f68e6e0d0243e89d285d09b16ea49e861517ca1c07d",
+      "size": 491
+    },
+    "api/ext_data-veto.json": {
+      "sha256": "aecbc558547c9a852b80b391d534275663c50a057ebf25751e585f60233e3cfb",
+      "size": 21531
+    },
+    "api/enhance_backtest.json": {
+      "sha256": "a2dbb2a13adf10c8943e644db1f7e5297b51fb50ce543dc1b1d6681781bdcc2e",
+      "size": 4447
+    },
+    "api/ext_ztpool.json": {
+      "sha256": "ca81c641a463184d6035caad9176013b69ab6d900971db701f6080299e02e507",
+      "size": 9698
+    },
+    "api/enhance_factors.json": {
+      "sha256": "5ed3659fe5b4e455f2e004f1abc4fd034616ecf7ae9d057975034046094c70cb",
+      "size": 241372
+    },
+    "api/ext_concepts.json": {
+      "sha256": "dc4c4b45f4d9003c046f62e1b218d0c3f4284c4e27ddf673ded080305afe43b1",
+      "size": 67
+    },
+    "api/ext_session.json": {
+      "sha256": "fa6030c2ec0d23c3089f36953ba886fa4dd149b23da514b6680a9fa6cb940863",
+      "size": 483
+    },
+    "api/ext_intel-brief.json": {
+      "sha256": "b2f3a17b4d0146b69f7888fac52067ba3894441b4789c063b7dcb74bf907950d",
+      "size": 2583
+    },
+    "api/ext_cross-check.json": {
+      "sha256": "fa3e54fe995848a63548b16af2701087834464e99c49af0f13eccb47522d9156",
+      "size": 6041
+    },
+    "api/status.json": {
+      "sha256": "8737a0211fc069595d3849642732e7b7bdf4baa225f7cee95698c91c933243a5",
+      "size": 25308
+    },
+    "api/ext_freshness.json": {
+      "sha256": "d6a369d3c7d4d10289a580b30a35f8797c3efc80d78f94d8f2bebdab3b220750",
+      "size": 3387
+    },
+    "api/ext_date-gate.json": {
+      "sha256": "25c340770f07302390ad15fee4573d41c6eb3e11cce6227f67cabc5035484654",
+      "size": 2573
+    },
+    "api/enhance_health.json": {
+      "sha256": "9132c6fd64466ec0f39fd4de0dfd3d9077f8312394ba4ffeb59396e0c44de30e",
+      "size": 316
+    },
+    "api/internal_ev.json": {
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "size": 335
+    },
+    "api/ext_self-heal.json": {
+      "sha256": "8fbb34d1897af537e94c2ef888c7064785d9eccbcfdeead90be72542798b0a2b",
+      "size": 16768
+    },
+    "api/ext_refresh-status.json": {
+      "sha256": "d8493216251770173bd051e8e2e0b7162fcb343a26302fc876c72140d17be638",
+      "size": 316
+    },
+    "api/ext_aiboost.json": {
+      "sha256": "5fc7a076600bb64a6d021cb952cd70916d040f869902c6603aedb285cacbfb18",
+      "size": 8064
+    },
+    "api/internal_break_stats.json": {
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "size": 335
+    },
+    "api/ext_macro.json": {
+      "sha256": "5e8bec4da0bec68d1b7ba2a91a2d362efd1e0c3bbb86939ae3131cae403628c6",
+      "size": 286
+    },
+    "api/ext_auto-refresh.json": {
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "size": 335
+    },
+    "api/enhance_comp.json": {
+      "sha256": "ee7ef51f76bea6b507b353e6a21a8e11f542163affb305deee2d6d02dece2ae2",
+      "size": 4755
+    },
+    "api/picks_store.json": {
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "size": 335
+    }
+  }
+}

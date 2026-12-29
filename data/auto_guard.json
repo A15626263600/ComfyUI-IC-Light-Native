@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "revision": "30b67ee88234",
+  "prev_revision": "30b67ee88234",
+  "updated": false,
+  "checked_at": "2026-12-29T11:43:06+08:00",
+  "keys": {
+    "count": 1,
+    "roles": [
+      "env:LLM_INFO_KEY"
+    ]
+  },
+  "forecast": {
+    "status": "filled",
+    "auto": true,
+    "date": "2026-12-29",
+    "target_date": "2026-12-30",
+    "generated_at": "2026-12-29T10:41:28+08:00",
+    "input_sig": "fc71bc0d9aa05f924259",
+    "items": 5,
+    "key_role": "env:LLM_INFO_KEY",
+    "backfilled": true,
+    "changed": false
+  },
+  "event_risk": {
+    "mode": "llm",
+    "generated_at": "2026-12-29T11:20:24+08:00",
+    "events": 22,
+    "risks": 28,
+    "auto": true,
+    "backfilled": false,
+    "status": "ok",
+    "changed": false
+  },
+  "content": {
+    "total_unique": 24,
+    "concepts_missing": 0,
+    "watch": {
+      "data/alpha_signals.json": "df521153014b:5382",
+      "data/ai_forecast.json": "5976b680789e:4288",
+      "data/event_risk.json": "daae1971269f:45952",
+      "snapshot/data/top5_log.json": "9b180e981dce:170749",
+      "snapshot/data/ref_group_log.json": "797ce923230d:819960",
+      "snapshot/data/hit_gene_model.json": "14f99d52d67c:210957",
+      "snapshot/autogen/pick945.json": "3a6fa28d4e10:2731",
+      "snapshot/autogen/pick1315.json": "7e6dc8213498:3018",
+      "snapshot/data/pick945.json": "65515f03c389:3082",
+      "snapshot/data/pick1315.json": "482153769789:3083"
+    },
+    "changed_files": [
+      "data/alpha_signals.json",
+      "data/ai_forecast.json",
+      "data/event_risk.json",
+      "snapshot/data/top5_log.json",
+      "snapshot/data/ref_group_log.json",
+      "snapshot/data/hit_gene_model.json",
+      "snapshot/autogen/pick945.json",
+      "snapshot/autogen/pick1315.json",
+      "snapshot/data/pick945.json",
+      "snapshot/data/pick1315.json"
+    ]
+  },
+  "changes": [
+    "data/alpha_signals.json",
+    "data/ai_forecast.json",
+    "data/event_risk.json",
+    "snapshot/data/top5_log.json",
+    "snapshot/data/ref_group_log.json",
+    "snapshot/data/hit_gene_model.json",
+    "snapshot/autogen/pick945.json",
+    "snapshot/autogen/pick1315.json",
+    "snapshot/data/pick945.json",
+    "snapshot/data/pick1315.json"
+  ],
+  "auto": {
+    "enabled": true,
+    "interval_sec": 15,
+    "hot_key": true,
+    "no_api_key_retry_sec": 300
+  }
+}

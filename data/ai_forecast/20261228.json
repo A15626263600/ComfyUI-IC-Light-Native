@@ -1,0 +1,381 @@
+{
+  "schema": "ai_forecast/v1",
+  "ok": true,
+  "date": "2026-12-28",
+  "target_date": "2026-12-29",
+  "generated_at": "2026-12-29T01:49:31+08:00",
+  "model": "DeepSeek-V4.1-Flash 小力孩AI",
+  "model_planned": "DeepSeek-V4.1-Flash 小力孩AI",
+  "key_role": "env:LLM_INFO_KEY",
+  "fallback": null,
+  "shadow": true,
+  "mode": "shadow",
+  "note": "AI 研判为影子层：不参与主组/主模型/命中规律，不构成任何证券投资建议；仅基于输入结构化数据的短线强弱研判。",
+  "market": {
+    "date": "2026-12-28",
+    "cycle": null,
+    "web_hot": null
+  },
+  "candidates": [
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "groups": [
+        "05 全A五股",
+        "05 五股主板"
+      ],
+      "prob_pct": 61.8
+    },
+    {
+      "code": "300340",
+      "name": "科恒股份",
+      "groups": [
+        "05 全A五股"
+      ],
+      "prob_pct": 61.41
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "groups": [
+        "05 全A五股",
+        "05 五股主板"
+      ],
+      "prob_pct": 59.92
+    },
+    {
+      "code": "603906",
+      "name": "龙蟠科技",
+      "groups": [
+        "05 全A五股",
+        "05 五股主板"
+      ],
+      "prob_pct": 58.85
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "groups": [
+        "05 全A五股",
+        "05 五股主板"
+      ],
+      "prob_pct": 61.21
+    },
+    {
+      "code": "002439",
+      "name": "启明星辰",
+      "groups": [
+        "05 五股主板"
+      ],
+      "prob_pct": 60.18
+    },
+    {
+      "code": "003006",
+      "name": "百亚股份",
+      "groups": [
+        "05 09:45 AI选股",
+        "05 13:15 AI选股"
+      ],
+      "bucket": "趋势股",
+      "prob_pct": 40.49
+    },
+    {
+      "code": "603026",
+      "name": "石大胜华",
+      "groups": [
+        "05 09:45 AI选股",
+        "05 13:15 AI选股"
+      ],
+      "bucket": "首板",
+      "prob_pct": 64.92
+    },
+    {
+      "code": "600120",
+      "name": "浙江东方",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "二板",
+      "prob_pct": 51.51
+    },
+    {
+      "code": "600293",
+      "name": "三峡新材",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "三板",
+      "prob_pct": 41.83
+    },
+    {
+      "code": "000695",
+      "name": "滨海能源",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "板块龙头",
+      "prob_pct": 60.27
+    },
+    {
+      "code": "002645",
+      "name": "华宏科技",
+      "groups": [
+        "05 13:15 AI选股"
+      ],
+      "bucket": "二板",
+      "prob_pct": 51.87
+    },
+    {
+      "code": "600105",
+      "name": "永鼎股份",
+      "groups": [
+        "05 13:15 AI选股"
+      ],
+      "bucket": "板块龙头",
+      "prob_pct": 64.4
+    },
+    {
+      "code": "002491",
+      "name": "通鼎互联",
+      "groups": [
+        "05 13:15 AI选股"
+      ],
+      "bucket": "fill",
+      "prob_pct": 63.83
+    }
+  ],
+  "market_view": {
+    "sentiment": "中性",
+    "confidence": 0.5,
+    "summary": "市场周期与热度数据缺失，仅依据候选概率与分组结构研判，整体偏谨慎。"
+  },
+  "items": [
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.62,
+      "reasons": [
+        "prob_pct 61.8，居候选前列",
+        "同属全A五股与五股主板双分组"
+      ],
+      "risks": [
+        "缺乏市场热度与周期数据支撑"
+      ]
+    },
+    {
+      "code": "300340",
+      "name": "科恒股份",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.6,
+      "reasons": [
+        "prob_pct 61.41，概率偏高",
+        "仅列全A五股分组，结构单一"
+      ],
+      "risks": [
+        "单一分组，信号稳定性有限"
+      ]
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.55,
+      "reasons": [
+        "prob_pct 59.92，处于中上水平",
+        "双分组入选，结构尚可"
+      ],
+      "risks": [
+        "概率未显著领先，强弱不明"
+      ]
+    },
+    {
+      "code": "603906",
+      "name": "龙蟠科技",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.53,
+      "reasons": [
+        "prob_pct 58.85，候选内偏低",
+        "双分组入选提供一定支撑"
+      ],
+      "risks": [
+        "概率排名靠后，动能偏弱"
+      ]
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.61,
+      "reasons": [
+        "prob_pct 61.21，概率居前",
+        "双分组入选，结构较稳"
+      ],
+      "risks": [
+        "缺少题材与热度验证"
+      ]
+    },
+    {
+      "code": "002439",
+      "name": "启明星辰",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.6,
+      "reasons": [
+        "prob_pct 60.18，概率偏高",
+        "列五股主板分组"
+      ],
+      "risks": [
+        "仅单分组，信号集中度低"
+      ]
+    },
+    {
+      "code": "003006",
+      "name": "百亚股份",
+      "stance": "bearish",
+      "stance_label": "偏弱",
+      "confidence": 0.55,
+      "reasons": [
+        "prob_pct 40.49，候选内最低",
+        "趋势股桶，概率明显偏弱"
+      ],
+      "risks": [
+        "低概率下方向不确定性高"
+      ]
+    },
+    {
+      "code": "603026",
+      "name": "石大胜华",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.65,
+      "reasons": [
+        "prob_pct 64.92，候选内最高",
+        "首板桶，双时段AI选股入选"
+      ],
+      "risks": [
+        "首板结构波动大"
+      ]
+    },
+    {
+      "code": "600120",
+      "name": "浙江东方",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.5,
+      "reasons": [
+        "prob_pct 51.51，处于中位",
+        "二板桶，单时段入选"
+      ],
+      "risks": [
+        "概率无优势，强弱待确认"
+      ]
+    },
+    {
+      "code": "600293",
+      "name": "三峡新材",
+      "stance": "bearish",
+      "stance_label": "偏弱",
+      "confidence": 0.55,
+      "reasons": [
+        "prob_pct 41.83，概率偏低",
+        "三板桶，连续结构风险累积"
+      ],
+      "risks": [
+        "高位连板回撤风险"
+      ]
+    },
+    {
+      "code": "000695",
+      "name": "滨海能源",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.6,
+      "reasons": [
+        "prob_pct 60.27，概率偏高",
+        "板块龙头桶，结构占优"
+      ],
+      "risks": [
+        "龙头属性依赖板块延续"
+      ]
+    },
+    {
+      "code": "002645",
+      "name": "华宏科技",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.5,
+      "reasons": [
+        "prob_pct 51.87，处于中位",
+        "二板桶，单时段入选"
+      ],
+      "risks": [
+        "概率居中，方向不明"
+      ]
+    },
+    {
+      "code": "600105",
+      "name": "永鼎股份",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.64,
+      "reasons": [
+        "prob_pct 64.4，候选内居前",
+        "板块龙头桶，结构占优"
+      ],
+      "risks": [
+        "龙头信号依赖板块热度"
+      ]
+    },
+    {
+      "code": "002491",
+      "name": "通鼎互联",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.63,
+      "reasons": [
+        "prob_pct 63.83，概率居前",
+        "fill桶，单时段入选"
+      ],
+      "risks": [
+        "fill结构稳定性待观察"
+      ]
+    }
+  ],
+  "quality": {
+    "valid_count": 14,
+    "coverage": 1.0,
+    "missing_count": 0,
+    "missing_codes": [],
+    "unknown_codes": [],
+    "duplicate_count": 0
+  },
+  "cost": {
+    "billed_credits": 0.0,
+    "prompt_tokens": 886,
+    "completion_tokens": 788,
+    "total_tokens": 1674,
+    "reasoning_tokens": 0,
+    "cached_tokens": 768,
+    "sec": 4.6,
+    "attempts": 1,
+    "budget_credits": 5.0,
+    "spent_today": 0.0
+  },
+  "cache": {
+    "hit": false,
+    "input_sig": "2d566aa5b9f51ec1284f"
+  },
+  "input_sig": "2d566aa5b9f51ec1284f",
+  "prompt_stats": {
+    "chars": 1489,
+    "n_candidates": 14,
+    "n_fields": 154
+  },
+  "source": "local_llm_shadow"
+}

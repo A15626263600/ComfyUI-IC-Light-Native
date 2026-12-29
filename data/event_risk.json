@@ -1,0 +1,1698 @@
+{
+  "schema": "event_risk/v1",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T11:20:24+08:00",
+  "mode": "llm",
+  "fallback_reason": "",
+  "key_role": "env:LLM_INFO_KEY",
+  "market_view": {
+    "sentiment": "偏暖",
+    "level": "medium",
+    "summary": "政策端AI与财政积极信号偏暖，但猪周期、集采与治理监管构成结构性压力，整体中性偏暖。"
+  },
+  "events": [
+    {
+      "title": "上海：实施前沿模型“攀峰”计划 攻关十万亿参数级基础模型",
+      "summary": "【上海：实施前沿模型“攀峰”计划 攻关十万亿参数级基础模型】上海市人民政府办公厅印发《上海市关于深入推进“模塑申城”加快智能经济发展的实施方案》。其中提到，加速模型能力迭代提升。围绕模型长程任务推理、低精度训练、超大规模混合专家架构等关键技术，组织开展核心技术攻关工程。实施前沿模型“攀峰”计划，攻关十万亿参数级基础模型。",
+      "time": "2026-12-29 10:01:09",
+      "source": "eastmoney_news",
+      "media": "财联社",
+      "url": "https://finance.eastmoney.com/news/1360,202612293966601938.html",
+      "rank": null,
+      "theme": "一般资讯",
+      "impact": "bullish",
+      "impact_label": "偏利好",
+      "level": "medium",
+      "level_label": "中关注",
+      "sectors": [
+        "人工智能",
+        "算力",
+        "大模型"
+      ],
+      "matched_kw": [],
+      "llm_summary": "上海推前沿模型攀峰计划，利好AI算力与模型产业链。",
+      "by": "llm"
+    },
+    {
+      "title": "《山东省省级政府投资基金管理办法》出台",
+      "summary": "【《山东省省级政府投资基金管理办法》出台】据山东发布消息，山东近期出台《山东省省级政府投资基金管理办法》。《省级管理办法》共六章44条内容，对省级政府投资基金的责任分工、设立投资、运行管理、退出、监督评价、风险防控等作出明确规定。",
+      "time": "2026-12-29 11:15:00",
+      "source": "eastmoney_news",
+      "media": "人民财讯",
+      "url": "https://finance.eastmoney.com/news/1350,202612293966640538.html",
+      "rank": null,
+      "theme": "一般资讯",
+      "impact": "neutral",
+      "impact_label": "中性/待观察",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [
+        "政府投资基金",
+        "创投"
+      ],
+      "matched_kw": [],
+      "llm_summary": "山东规范省级政府投资基金，强调风控，影响偏中性。",
+      "by": "llm"
+    },
+    {
+      "title": "人均GDP将破10万元 为什么大家还是觉得难？真不是你不中 是大环境变了",
+      "summary": "【人均GDP将破10万元 为什么大家还是觉得难？真不是你不中 是大环境变了】今年，我国经济增长预计4.6%左右，人均GDP将突破10万元。数据是热的。但不少人翻看自己的工资条，体感是凉的。数据在涨，体感在降。为什么？这不是“你不中”，而是大环境变了，新旧动能转换的时间差，正落在每一个普通人身上。",
+      "time": "2026-12-29 11:01:20",
+      "source": "eastmoney_news",
+      "media": "大象新闻",
+      "url": "https://finance.eastmoney.com/news/11158,202612293966634333.html",
+      "rank": null,
+      "theme": "一般资讯",
+      "impact": "neutral",
+      "impact_label": "中性/待观察",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [],
+      "matched_kw": [],
+      "by": "rules"
+    },
+    {
+      "title": "“猪周期”换剧本了，猪企“打法”跟着变｜预见2027新动能",
+      "summary": "财联社12月29日讯（记者刘建）2026年的生猪养殖业，经历了近十年最冷的一个“寒冬”：猪价在年内两度刷新近十年最低点，18家样本猪企前三季度合计亏损超过250亿元，旧猪周期剧本正在被逐页撕掉。伴随着猪价低迷，产能调控年内持续加码并逐步见效，业内对2027年猪价亦开始出现期待。但更普遍的判断是：猪价即使回暖，行业或也将正式步入微利时代。",
+      "time": "2026-12-29 10:53:00",
+      "source": "eastmoney_news",
+      "media": "财联社",
+      "url": "https://finance.eastmoney.com/news/11215,202612293966640443.html",
+      "rank": null,
+      "theme": "一般资讯",
+      "impact": "bearish",
+      "impact_label": "偏利空",
+      "level": "medium",
+      "level_label": "中关注",
+      "sectors": [
+        "生猪养殖"
+      ],
+      "matched_kw": [],
+      "llm_summary": "猪价创近十年低点，猪企前三季亏损超250亿，板块承压。",
+      "by": "llm"
+    },
+    {
+      "title": "汽车品牌成长力观察：海外收入占比较高的车企，营收增长更快",
+      "summary": "新京报讯（记者郑伟彬）12月29日，新京报品牌研究院发布《中国企业品牌成长力报告（2026）》（以下简称《报告》）的主要结论及相关榜单。在“2026中国汽车企业品牌成长力TOP10”榜单中，比亚迪、吉利汽车、奇瑞汽车位列前三，长城汽车、长安汽车、宇通客车、上汽集团、春风动力、零跑汽车和赛力斯进入前十。《报告》发现，海外收入占比较高的汽车样本企业，营收增长整体较快。",
+      "time": "2026-12-29 10:49:00",
+      "source": "eastmoney_news",
+      "media": "新京报",
+      "url": "https://finance.eastmoney.com/news/11219,202612293966637612.html",
+      "rank": null,
+      "theme": "一般资讯",
+      "impact": "bullish",
+      "impact_label": "偏利好",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [
+        "汽车整车",
+        "汽车零部件"
+      ],
+      "matched_kw": [],
+      "llm_summary": "海外收入占比高车企营收增长更快，利好出口链车企。",
+      "by": "llm"
+    },
+    {
+      "title": "科技互联网品牌成长力观察：AI专利优势明显，盈利增长面临考验",
+      "summary": "新京报讯（记者郑伟彬）12月29日，新京报品牌研究院发布《中国企业品牌成长力报告（2026）》（以下简称《报告》）的主要结论。在《报告》的“2026中国科技互联网企业品牌成长力TOP10”榜单中，小米集团、腾讯控股、海康威视位列前三，中兴通讯、阿里巴巴、网易、京东方、联想控股、中国移动、快手和科大讯飞进入前十。",
+      "time": "2026-12-29 10:44:00",
+      "source": "eastmoney_news",
+      "media": "新京报",
+      "url": "https://finance.eastmoney.com/news/11134,202612293966629832.html",
+      "rank": null,
+      "theme": "一般资讯",
+      "impact": "neutral",
+      "impact_label": "中性/待观察",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [],
+      "matched_kw": [],
+      "by": "rules"
+    },
+    {
+      "title": "哪吒汽车累计被执行超1.6亿",
+      "summary": "【哪吒汽车累计被执行超1.6亿】天眼查法律诉讼信息显示，近日，哪吒汽车关联公司合众新能源汽车股份有限公司等新增一则被执行人信息，执行标的1.1亿余元人民币，执行法院为南宁市青秀区人民法院。",
+      "time": "2026-12-29 10:39:38",
+      "source": "eastmoney_news",
+      "media": "财闻",
+      "url": "https://finance.eastmoney.com/news/1354,202612293966624633.html",
+      "rank": null,
+      "theme": "一般资讯",
+      "impact": "bearish",
+      "impact_label": "偏利空",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [
+        "新能源汽车"
+      ],
+      "matched_kw": [],
+      "llm_summary": "哪吒汽车累计被执行超1.6亿，相关供应链情绪承压。",
+      "by": "llm"
+    },
+    {
+      "title": "上海发文：攻关10万亿参数模型！高端算力受限，但“国芯+国模”正披荆斩棘",
+      "summary": "在高端AI算力、美国模型远程访问受限等一系列不利因素加剧背景下，中国AI在自立自强道路上披荆斩棘。今天（29日），《上海市关于深入推进“模塑申城”加快智能经济发展的实施方案》（以下简称“方案”）正式发布。该方案突出三个“更”字——更强化对前沿技术的攻坚；更突出对智能原生业态的培育；更强调在真实场景下跑出真本事。",
+      "time": "2026-12-29 10:33:39",
+      "source": "eastmoney_news",
+      "media": "上观新闻",
+      "url": "https://finance.eastmoney.com/news/11134,202612293966628292.html",
+      "rank": null,
+      "theme": "AI算力/治理",
+      "impact": "bullish",
+      "impact_label": "偏利好",
+      "level": "medium",
+      "level_label": "中关注",
+      "sectors": [
+        "国产算力",
+        "AI芯片",
+        "大模型"
+      ],
+      "matched_kw": [
+        "AI算力"
+      ],
+      "llm_summary": "算力受限下强调国芯国模自立，利好国产算力链。",
+      "by": "llm"
+    },
+    {
+      "title": "从“规则条文”到“治理实践” 山东辖区上市公司治理专项行动走深走实",
+      "summary": "新“国九条”以来，上市公司治理最明显的变化是从“软约束”转向“强监管”。从《上市公司治理准则》修订到《上市公司董事会秘书监管规则》出台，信息披露和公司治理双轮驱动的监管框架加速形成。2026年4月，中国证监会聚焦重点公司、重点人员、重点事项，启动新一轮上市公司治理专项行动（以下简称“专项行动”）。",
+      "time": "2026-12-29 10:31:00",
+      "source": "eastmoney_news",
+      "media": "证券时报网",
+      "url": "https://finance.eastmoney.com/news/11219,202612293966627653.html",
+      "rank": null,
+      "theme": "资本市场政策",
+      "impact": "bearish",
+      "impact_label": "偏利空",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [
+        "上市公司治理"
+      ],
+      "matched_kw": [
+        "证监会"
+      ],
+      "llm_summary": "治理专项行动强化监管，重点公司合规风险上升。",
+      "by": "llm"
+    },
+    {
+      "title": "家居品牌成长力观察：大单品升级、卖场转型带来新变化",
+      "summary": "新京报讯（记者郑伟彬）12月29日，新京报品牌研究院发布“2026中国家居企业品牌成长力榜”，永艺股份、欧派家居、松霖科技、东鹏控股、水星家纺、红星美凯龙等12家企业入选。该榜单出自《中国企业品牌成长力报告（2026）》（以下简称《报告》）。《报告》认为，大家居行业仍处于调整阶段，外销型企业营收增速高于内销型企业，国内家居消费需求的重心正逐步由新房装修转向存量住房改造。",
+      "time": "2026-12-29 10:31:00",
+      "source": "eastmoney_news",
+      "media": "新京报",
+      "url": "https://finance.eastmoney.com/news/11215,202612293966626486.html",
+      "rank": null,
+      "theme": "一般资讯",
+      "impact": "neutral",
+      "impact_label": "中性/待观察",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [],
+      "matched_kw": [],
+      "by": "rules"
+    },
+    {
+      "title": "赵露思爆款盲盒耳机被指品控差：断线、开裂、配件脱落 该款耳机单价79.9元 已卖出14万份",
+      "summary": "【赵露思爆款盲盒耳机被指品控差：断线、开裂、配件脱落 该款耳机单价79.9元 已卖出14万份】近日，多名消费者向蓝鲸记者反映，演员赵露思创办的生活方式品牌ROSYDOEDIAN推出的“就缠在一起”系列有线耳机盲盒存在不同程度的质量问题。",
+      "time": "2026-12-29 10:29:09",
+      "source": "eastmoney_news",
+      "media": "蓝鲸新闻",
+      "url": "https://finance.eastmoney.com/news/1350,202612293966617875.html",
+      "rank": null,
+      "theme": "一般资讯",
+      "impact": "neutral",
+      "impact_label": "中性/待观察",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [],
+      "matched_kw": [],
+      "by": "rules"
+    },
+    {
+      "title": "单抗类药物联盟集采开标 可用于治疗癌症、感染性疾病等",
+      "summary": "今天（29日）上午，全国药品联盟集中带量采购（单克隆抗体）报价信息公开大会在安徽合肥举办。目前，企业已完成现场材料递交。此次集采涉及阿达木单抗、贝伐珠单抗、地舒单抗、利妥昔单抗、曲妥珠单抗、托珠单抗、英夫利西单抗7个通用名，划分为15个品规。业内估算，相关药品市场规模超300亿元。近30家企业通过资格审核，将同台报价，覆盖知名跨国药企以及国内药企。",
+      "time": "2026-12-29 10:21:37",
+      "source": "eastmoney_news",
+      "media": "央视新闻客户端",
+      "url": "https://finance.eastmoney.com/news/1355,202612293966624442.html",
+      "rank": null,
+      "theme": "一般资讯",
+      "impact": "bearish",
+      "impact_label": "偏利空",
+      "level": "medium",
+      "level_label": "中关注",
+      "sectors": [
+        "生物医药",
+        "单抗药物"
+      ],
+      "matched_kw": [],
+      "llm_summary": "单抗联盟集采开标，涉及超300亿市场，药价承压。",
+      "by": "llm"
+    },
+    {
+      "title": "网络安全被列为 27 年头号投资主题",
+      "summary": "A股网络安全板块被海外AI安全主题点燃后，哪些逻辑…",
+      "time": "2026-12-28T13:37:00+08:00",
+      "source": "ths_hot_screenshot",
+      "media": "",
+      "url": "",
+      "rank": 1,
+      "theme": "网络安全/AI安全",
+      "impact": "bullish",
+      "impact_label": "偏利好",
+      "level": "medium",
+      "level_label": "中关注",
+      "sectors": [
+        "网络安全"
+      ],
+      "matched_kw": [
+        "网络安全",
+        "AI安全",
+        "头号投资主题"
+      ],
+      "llm_summary": "网络安全列为2027头号投资主题，板块关注度提升。",
+      "by": "llm"
+    },
+    {
+      "title": "央行与证监会举行资本市场相关会谈",
+      "summary": "你认为类平准基金功能优化，能托住A股大盘吗？",
+      "time": "2026-12-28T13:37:00+08:00",
+      "source": "ths_hot_screenshot",
+      "media": "",
+      "url": "",
+      "rank": 2,
+      "theme": "资本市场政策",
+      "impact": "bullish",
+      "impact_label": "偏利好",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [
+        "券商",
+        "大盘蓝筹"
+      ],
+      "matched_kw": [
+        "央行",
+        "证监会",
+        "类平准基金",
+        "资本市场",
+        "平准"
+      ],
+      "llm_summary": "央行证监会会谈，类平准基金功能优化预期偏暖。",
+      "by": "llm"
+    },
+    {
+      "title": "财政部：明年要扩大支出规模",
+      "summary": "财政部：实施更加积极有效的财政政策",
+      "time": "2026-12-28T13:37:00+08:00",
+      "source": "ths_hot_screenshot",
+      "media": "",
+      "url": "",
+      "rank": 3,
+      "theme": "财政扩张",
+      "impact": "bullish",
+      "impact_label": "偏利好",
+      "level": "medium",
+      "level_label": "中关注",
+      "sectors": [
+        "基建",
+        "财政受益板块"
+      ],
+      "matched_kw": [
+        "财政部",
+        "扩大支出",
+        "积极有效",
+        "财政政策"
+      ],
+      "llm_summary": "财政部明年扩大支出规模，积极财政利好基建内需。",
+      "by": "llm"
+    },
+    {
+      "title": "工行、农行成功定增，2600亿到账",
+      "summary": "工行农行2600亿定增到账，国有大行板块行情真启动…",
+      "time": "2026-12-28T13:37:00+08:00",
+      "source": "ths_hot_screenshot",
+      "media": "",
+      "url": "",
+      "rank": 4,
+      "theme": "银行资本补充",
+      "impact": "bullish",
+      "impact_label": "偏利好",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [
+        "银行"
+      ],
+      "matched_kw": [
+        "定增",
+        "工行",
+        "农行",
+        "国有大行",
+        "2600亿"
+      ],
+      "llm_summary": "工行农行2600亿定增到账，大行资本补充落地。",
+      "by": "llm"
+    },
+    {
+      "title": "深交所：全力维护市场平稳运行",
+      "summary": "坚定发展信心，凝聚共识、汇聚合力，全力维护市场平稳运行！",
+      "time": "2026-12-28T13:37:00+08:00",
+      "source": "ths_hot_screenshot",
+      "media": "",
+      "url": "",
+      "rank": 5,
+      "theme": "资本市场政策",
+      "impact": "bullish",
+      "impact_label": "偏利好",
+      "level": "low",
+      "level_label": "常规",
+      "sectors": [
+        "证券",
+        "保险",
+        "非银金融",
+        "银行",
+        "沪深300"
+      ],
+      "matched_kw": [
+        "深交所",
+        "维护市场平稳"
+      ],
+      "by": "rules"
+    },
+    {
+      "title": "住建工作会议部署推进现房销售！",
+      "summary": "2027年推进现房销售，对A股地产板块行情是逻辑支…",
+      "time": "2026-12-28T13:37:00+08:00",
+      "source": "ths_hot_screenshot",
+      "media": "",
+      "url": "",
+      "rank": 6,
+      "theme": "地产政策",
+      "impact": "bullish",
+      "impact_label": "偏利好",
+      "level": "medium",
+      "level_label": "中关注",
+      "sectors": [
+        "房地产",
+        "地产",
+        "建材",
+        "家居",
+        "家电",
+        "装修"
+      ],
+      "matched_kw": [
+        "住建",
+        "现房销售",
+        "地产"
+      ],
+      "by": "rules"
+    },
+    {
+      "title": "中信证券：信用风险预期波动中趋稳",
+      "summary": "上证指数 -0.57%",
+      "time": "2026-12-28T13:37:00+08:00",
+      "source": "ths_hot_screenshot",
+      "media": "",
+      "url": "",
+      "rank": 7,
+      "theme": "信用风险/大盘波动",
+      "impact": "neutral",
+      "impact_label": "中性/待观察",
+      "level": "medium",
+      "level_label": "中关注",
+      "sectors": [
+        "证券",
+        "非银金融",
+        "信用"
+      ],
+      "matched_kw": [
+        "信用风险",
+        "中信证券",
+        "上证指数",
+        "趋稳",
+        "波动中"
+      ],
+      "by": "rules"
+    },
+    {
+      "title": "特朗普对芯片出口管制法案持怀疑态度",
+      "summary": "“科技界一直在焦急地等待特朗普的决定”",
+      "time": "2026-12-28T13:37:00+08:00",
+      "source": "ths_hot_screenshot",
+      "media": "",
+      "url": "",
+      "rank": 8,
+      "theme": "外部出口管制",
+      "impact": "bearish",
+      "impact_label": "偏利空",
+      "level": "high",
+      "level_label": "高关注",
+      "sectors": [
+        "半导体",
+        "芯片",
+        "集成电路",
+        "光刻",
+        "算力",
+        "科技",
+        "出口"
+      ],
+      "matched_kw": [
+        "出口管制",
+        "特朗普对芯片"
+      ],
+      "by": "rules"
+    },
+    {
+      "title": "黄仁勋：与董事会合作制定继任者计划",
+      "summary": "你认为现在A股AI算力链怎么看？",
+      "time": "2026-12-28T13:37:00+08:00",
+      "source": "ths_hot_screenshot",
+      "media": "",
+      "url": "",
+      "rank": 9,
+      "theme": "AI算力/治理",
+      "impact": "neutral",
+      "impact_label": "中性/待观察",
+      "level": "medium",
+      "level_label": "中关注",
+      "sectors": [
+        "算力",
+        "AI",
+        "光模块",
+        "服务器",
+        "PCB",
+        "液冷",
+        "半导体"
+      ],
+      "matched_kw": [
+        "黄仁勋",
+        "继任者",
+        "AI算力",
+        "算力链"
+      ],
+      "by": "rules"
+    },
+    {
+      "title": "OpenAI推出 GPT-Ada 大模型",
+      "summary": "GPT-Ada 可赋能芯片、软件与机器人控制！",
+      "time": "2026-12-28T13:37:00+08:00",
+      "source": "ths_hot_screenshot",
+      "media": "",
+      "url": "",
+      "rank": 10,
+      "theme": "AI大模型/应用",
+      "impact": "bullish",
+      "impact_label": "偏利好",
+      "level": "medium",
+      "level_label": "中关注",
+      "sectors": [
+        "AI",
+        "人工智能",
+        "软件",
+        "机器人",
+        "算力",
+        "传媒",
+        "游戏"
+      ],
+      "matched_kw": [
+        "OpenAI",
+        "GPT",
+        "大模型",
+        "Ada",
+        "机器人控制"
+      ],
+      "by": "rules"
+    }
+  ],
+  "risks": [
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "sources": [
+        "每日五股Top5",
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "每日五股Top5",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "动力电池回收",
+        "物业管理概念",
+        "储能",
+        "创投概念",
+        "互联金融",
+        "粤港澳"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "题材炒作",
+        "概念分散"
+      ],
+      "tips": [
+        "多概念叠加缺乏业绩支撑，注意题材退潮波动。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [
+        "工行、农行成功定增，2600亿到账"
+      ],
+      "by": "llm"
+    },
+    {
+      "code": "000700",
+      "name": "模塑科技",
+      "sources": [
+        "13:15 AI选股",
+        "06 连板持仓"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "13:15 AI选股",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "华为汽车",
+        "民营医院",
+        "特斯拉概念",
+        "小米汽车概念",
+        "人形机器人",
+        "新能源车"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "汽车链",
+        "连板持仓"
+      ],
+      "tips": [
+        "绑定华为小米汽车概念，销量与订单波动传导风险。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [
+        "特朗普对芯片出口管制法案持怀疑态度"
+      ],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "000795",
+      "name": "英洛华",
+      "sources": [
+        "每日五股Top5"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "每日五股Top5",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "减速器",
+        "稀土永磁",
+        "人形机器人",
+        "风电",
+        "新型工业化",
+        "新能源车"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "机器人概念",
+        "稀土永磁"
+      ],
+      "tips": [
+        "人形机器人主题情绪波动大，估值弹性风险需留意。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "000985",
+      "name": "大庆华科",
+      "sources": [
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "06 观察池",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "炼化及贸",
+        "医药"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "炼化",
+        "小市值"
+      ],
+      "tips": [
+        "炼化景气与油价波动相关，小市值流动性风险。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "002005",
+      "name": "德豪润达",
+      "sources": [
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "06 观察池",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "新能源车",
+        "粤港澳",
+        "MiniLED",
+        "小家电",
+        "算力"
+      ],
+      "ai_stance": "",
+      "level": "high",
+      "level_label": "高风险",
+      "tags": [
+        "ST风险",
+        "基本面弱"
+      ],
+      "tips": [
+        "历史财务与合规问题较多，注意退市及信披风险。"
+      ],
+      "hit_bull": [
+        "住建工作会议部署推进现房销售！",
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [
+        "特朗普对芯片出口管制法案持怀疑态度"
+      ],
+      "hit_watch": [
+        "上海发文：攻关10万亿参数模型！高端算力受限，但“国芯+国模”正披荆斩棘",
+        "黄仁勋：与董事会合作制定继任者计划"
+      ],
+      "by": "llm"
+    },
+    {
+      "code": "002017",
+      "name": "东信和平",
+      "sources": [
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "06 观察池",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "一带一路",
+        "中俄贸易",
+        "工业互联",
+        "低空经济",
+        "无人机",
+        "粤港澳"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "题材驱动",
+        "低空经济"
+      ],
+      "tips": [
+        "低空经济等概念偏主题，落地节奏不确定。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "sources": [
+        "参考组五股",
+        "09:45 AI选股",
+        "13:15 AI选股",
+        "06 连板持仓"
+      ],
+      "dates": [
+        "2026-12-28",
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "参考组五股",
+          "date": "2026-12-28"
+        },
+        {
+          "source": "09:45 AI选股",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "一体压铸",
+        "华为汽车",
+        "飞行汽车",
+        "特斯拉概念",
+        "新能源车",
+        "机器人概念"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "汽车零部件",
+        "连板持仓"
+      ],
+      "tips": [
+        "一体压铸绑定车企，订单集中与价格竞争风险。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "sources": [
+        "参考组五股",
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-28",
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "参考组五股",
+          "date": "2026-12-28"
+        },
+        {
+          "source": "06 观察池",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "一带一路",
+        "互联金融",
+        "人工智能",
+        "阿里概念",
+        "区块链",
+        "车联网"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "金融科技",
+        "概念炒作"
+      ],
+      "tips": [
+        "互联金融题材波动大，业绩兑现不确定。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [
+        "工行、农行成功定增，2600亿到账"
+      ],
+      "by": "llm"
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "sources": [
+        "06 观察池",
+        "AI预测候选"
+      ],
+      "dates": [
+        "2026-12-24",
+        "2026-12-29"
+      ],
+      "source_dates": [
+        {
+          "source": "06 观察池",
+          "date": "2026-12-24"
+        },
+        {
+          "source": "AI预测候选",
+          "date": "2026-12-29"
+        }
+      ],
+      "concepts": [
+        "一带一路",
+        "新型工业化",
+        "雄安新区",
+        "机器人概念",
+        "工业互联",
+        "低空经济"
+      ],
+      "ai_stance": "bearish",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "网络安全",
+        "AI看空"
+      ],
+      "tips": [
+        "网络安全主题升温但盈利承压，注意业绩不及预期。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "002235",
+      "name": "安妮股份",
+      "sources": [
+        "参考组五股"
+      ],
+      "dates": [
+        "2026-12-28"
+      ],
+      "source_dates": [
+        {
+          "source": "参考组五股",
+          "date": "2026-12-28"
+        }
+      ],
+      "concepts": [
+        "海峡西岸",
+        "体育概念",
+        "物业管理概念",
+        "博彩概念",
+        "NFT概念",
+        "区块链"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "题材炒作",
+        "博彩概念"
+      ],
+      "tips": [
+        "博彩等概念政策敏感，题材退潮回撤风险。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "002439",
+      "name": "启明星辰",
+      "sources": [
+        "AI预测候选"
+      ],
+      "dates": [
+        "2026-12-29"
+      ],
+      "source_dates": [
+        {
+          "source": "AI预测候选",
+          "date": "2026-12-29"
+        }
+      ],
+      "concepts": [
+        "机器人概念",
+        "工业互联",
+        "军民融合",
+        "低空经济",
+        "无人机",
+        "DeepSeek概念"
+      ],
+      "ai_stance": "bullish",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "网络安全",
+        "AI看多"
+      ],
+      "tips": [
+        "安全主题催化强但估值偏高，注意情绪回落。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "002472",
+      "name": "双环传动",
+      "sources": [
+        "09:45 AI选股"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "09:45 AI选股",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "减速器",
+        "特斯拉概念",
+        "高铁",
+        "绿色电力",
+        "高端装备",
+        "新能源车"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "减速器",
+        "机器人"
+      ],
+      "tips": [
+        "机器人减速器主题热度高，订单兑现存不确定性。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "002583",
+      "name": "海能达",
+      "sources": [
+        "AI预测候选"
+      ],
+      "dates": [
+        "2026-12-29"
+      ],
+      "source_dates": [
+        {
+          "source": "AI预测候选",
+          "date": "2026-12-29"
+        }
+      ],
+      "concepts": [
+        "一带一路",
+        "华为汽车",
+        "特斯拉概念",
+        "中俄贸易",
+        "新能源车",
+        "口罩防护"
+      ],
+      "ai_stance": "bullish",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "通信设备",
+        "海外业务"
+      ],
+      "tips": [
+        "海外与中俄贸易业务受地缘及汇率波动影响。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "002708",
+      "name": "光洋股份",
+      "sources": [
+        "09:45 AI选股",
+        "13:15 AI选股",
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "09:45 AI选股",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "减速器",
+        "飞行汽车",
+        "人形机器人",
+        "高端装备",
+        "风电",
+        "新能源车"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "机器人",
+        "飞行汽车"
+      ],
+      "tips": [
+        "飞行汽车等前沿概念尚早，业绩支撑有限。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "002918",
+      "name": "蒙娜丽莎",
+      "sources": [
+        "每日五股Top5"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "每日五股Top5",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "含可转债",
+        "绿色电力",
+        "创投概念",
+        "智能家居",
+        "数据中心",
+        "家居用品"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "家居",
+        "地产链"
+      ],
+      "tips": [
+        "家居需求受地产调整拖累，含可转债存转股压力。"
+      ],
+      "hit_bull": [
+        "住建工作会议部署推进现房销售！"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "002969",
+      "name": "嘉美包装",
+      "sources": [
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "06 观察池",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "海峡西岸",
+        "包装印刷",
+        "端侧AI"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "包装印刷",
+        "端侧AI"
+      ],
+      "tips": [
+        "端侧AI概念关联度有限，主业增长偏弱。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [
+        "上海发文：攻关10万亿参数模型！高端算力受限，但“国芯+国模”正披荆斩棘",
+        "黄仁勋：与董事会合作制定继任者计划"
+      ],
+      "by": "llm"
+    },
+    {
+      "code": "003029",
+      "name": "吉大正元",
+      "sources": [
+        "AI预测候选"
+      ],
+      "dates": [
+        "2026-12-29"
+      ],
+      "source_dates": [
+        {
+          "source": "AI预测候选",
+          "date": "2026-12-29"
+        }
+      ],
+      "concepts": [
+        "中俄贸易",
+        "工业互联",
+        "低空经济",
+        "无人驾驶",
+        "国防军工",
+        "互联金融"
+      ],
+      "ai_stance": "neutral",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "信息安全",
+        "题材驱动"
+      ],
+      "tips": [
+        "信息安全订单季节性明显，业绩波动风险。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [
+        "工行、农行成功定增，2600亿到账"
+      ],
+      "by": "llm"
+    },
+    {
+      "code": "300320",
+      "name": "海达股份",
+      "sources": [
+        "每日五股Top5"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "每日五股Top5",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "华为汽车",
+        "特斯拉概念",
+        "高铁",
+        "大飞机",
+        "高端装备",
+        "新能源车"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "汽车链",
+        "大飞机"
+      ],
+      "tips": [
+        "多下游绑定，汽车与大飞机订单节奏不确定。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "300340",
+      "name": "科恒股份",
+      "sources": [
+        "参考组五股"
+      ],
+      "dates": [
+        "2026-12-28"
+      ],
+      "source_dates": [
+        {
+          "source": "参考组五股",
+          "date": "2026-12-28"
+        }
+      ],
+      "concepts": [
+        "稀土永磁",
+        "稀缺资源",
+        "燃料电池",
+        "钠电池",
+        "氢能源",
+        "高端装备"
+      ],
+      "ai_stance": "",
+      "level": "high",
+      "level_label": "高风险",
+      "tags": [
+        "业绩亏损",
+        "锂电材料"
+      ],
+      "tips": [
+        "锂电材料盈利承压，注意业绩与现金流风险。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "300456",
+      "name": "赛微电子",
+      "sources": [
+        "13:15 AI选股",
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "13:15 AI选股",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "新型工业化",
+        "创投概念",
+        "无人机",
+        "无人驾驶",
+        "国防军工",
+        "EDA概念"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "半导体",
+        "高估值"
+      ],
+      "tips": [
+        "半导体景气与产能爬坡不确定，估值波动大。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "301119",
+      "name": "正强股份",
+      "sources": [
+        "09:45 AI选股"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "09:45 AI选股",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "新能源车",
+        "机器人概念",
+        "汽车零部"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "汽车零部件",
+        "小市值"
+      ],
+      "tips": [
+        "小市值零部件股流动性弱，客户集中风险。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "301268",
+      "name": "铭利达",
+      "sources": [
+        "每日五股Top5"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "每日五股Top5",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "一体压铸",
+        "含可转债",
+        "特斯拉概念",
+        "人形机器人",
+        "新能源车",
+        "储能"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "一体压铸",
+        "可转债"
+      ],
+      "tips": [
+        "压铸行业竞争加剧，含可转债存转股摊薄压力。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "603122",
+      "name": "合富中国",
+      "sources": [
+        "09:45 AI选股",
+        "13:15 AI选股",
+        "06 连板持仓"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "09:45 AI选股",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "海峡西岸",
+        "AI医疗概念",
+        "智能医疗",
+        "人工智能",
+        "猴痘概念",
+        "医疗器械"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "连板持仓",
+        "医疗流通"
+      ],
+      "tips": [
+        "连板情绪波动大，医疗流通毛利薄业绩弹性有限。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [
+        "上海发文：攻关10万亿参数模型！高端算力受限，但“国芯+国模”正披荆斩棘",
+        "黄仁勋：与董事会合作制定继任者计划"
+      ],
+      "by": "llm"
+    },
+    {
+      "code": "603169",
+      "name": "兰石重装",
+      "sources": [
+        "AI预测候选"
+      ],
+      "dates": [
+        "2026-12-29"
+      ],
+      "source_dates": [
+        {
+          "source": "AI预测候选",
+          "date": "2026-12-29"
+        }
+      ],
+      "concepts": [
+        "一体压铸",
+        "一带一路",
+        "超临界发电",
+        "中俄贸易",
+        "核污染防治",
+        "氢能源"
+      ],
+      "ai_stance": "neutral",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "能源装备",
+        "中俄贸易"
+      ],
+      "tips": [
+        "订单与中俄贸易政策相关，项目结算节奏不确定。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "603221",
+      "name": "爱丽家居",
+      "sources": [
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "06 观察池",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "家居用品"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "家居出口",
+        "小市值"
+      ],
+      "tips": [
+        "家居出口受海外需求与关税影响，流动性偏弱。"
+      ],
+      "hit_bull": [
+        "住建工作会议部署推进现房销售！"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "603755",
+      "name": "日辰股份",
+      "sources": [
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "06 观察池",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "预制菜",
+        "人工智能",
+        "调味发酵"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "预制菜",
+        "消费"
+      ],
+      "tips": [
+        "预制菜竞争激烈，消费需求与食品安全风险。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "603906",
+      "name": "龙蟠科技",
+      "sources": [
+        "参考组五股"
+      ],
+      "dates": [
+        "2026-12-28"
+      ],
+      "source_dates": [
+        {
+          "source": "参考组五股",
+          "date": "2026-12-28"
+        }
+      ],
+      "concepts": [
+        "含H股",
+        "一带一路",
+        "动力电池回收",
+        "燃料电池",
+        "钠电池",
+        "氢能源"
+      ],
+      "ai_stance": "",
+      "level": "high",
+      "level_label": "高风险",
+      "tags": [
+        "锂电材料",
+        "业绩承压"
+      ],
+      "tips": [
+        "锂电正极材料价格下行，盈利与含H股波动风险。"
+      ],
+      "hit_bull": [],
+      "hit_bear": [
+        "特朗普对芯片出口管制法案持怀疑态度"
+      ],
+      "hit_watch": [],
+      "by": "llm"
+    },
+    {
+      "code": "603926",
+      "name": "铁流股份",
+      "sources": [
+        "06 观察池"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "source_dates": [
+        {
+          "source": "06 观察池",
+          "date": "2026-12-24"
+        }
+      ],
+      "concepts": [
+        "燃料电池",
+        "新能源车",
+        "机器人概念",
+        "车联网",
+        "汽车零部"
+      ],
+      "ai_stance": "",
+      "level": "medium",
+      "level_label": "需留意",
+      "tags": [
+        "汽车零部件",
+        "燃料电池"
+      ],
+      "tips": [
+        "燃料电池概念落地慢，主业受汽车需求波动。"
+      ],
+      "hit_bull": [
+        "OpenAI推出 GPT-Ada 大模型"
+      ],
+      "hit_bear": [],
+      "hit_watch": [],
+      "by": "llm"
+    }
+  ],
+  "sources": [
+    {
+      "source": "每日五股Top5",
+      "date": "2026-12-24",
+      "n": 5,
+      "path": "snapshot/data/top5_log.json"
+    },
+    {
+      "source": "参考组五股",
+      "date": "2026-12-28",
+      "n": 5,
+      "path": "snapshot/data/ref_group_log.json"
+    },
+    {
+      "source": "09:45 AI选股",
+      "date": "2026-12-24",
+      "n": 5,
+      "path": "snapshot/data/pick945.json"
+    },
+    {
+      "source": "13:15 AI选股",
+      "date": "2026-12-24",
+      "n": 5,
+      "path": "snapshot/data/pick1315.json"
+    },
+    {
+      "source": "06 连板持仓/观察",
+      "date": "2026-12-24",
+      "n": 15,
+      "path": "data/alpha_signals.json"
+    },
+    {
+      "source": "AI预测候选",
+      "date": "2026-12-29",
+      "n": 5,
+      "path": "data/ai_forecast.json"
+    }
+  ],
+  "total_unique": 28,
+  "news_status": "ok:12",
+  "user_events": 10,
+  "news_events": 12,
+  "events_sig": 1798463694.031484,
+  "note": "事件判读与风险提示为研究影子层，事件源如实标注；不改动选股名单/评分/模型，不构成投资建议。"
+}

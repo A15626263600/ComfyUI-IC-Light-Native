@@ -1,0 +1,384 @@
+{
+  "schema": "ai_forecast/v1",
+  "ok": true,
+  "date": "2026-12-24",
+  "target_date": "2026-12-25",
+  "generated_at": "2026-12-25T00:02:06+08:00",
+  "model": "deepseek-v4.1-flash",
+  "shadow": true,
+  "mode": "shadow",
+  "note": "AI 研判为影子层：不参与主组/主模型/命中规律，不构成任何证券投资建议；仅基于输入结构化数据的短线强弱研判。",
+  "market": {
+    "date": "2026-12-24",
+    "cycle": {
+      "phase": "发酵",
+      "limitup_count": 52,
+      "max_board": 6,
+      "ge2_count": 12,
+      "note": "zzshare 当日涨停池透明规则统计（涨停家数/最高连板/连板家数）"
+    },
+    "web_hot": null
+  },
+  "candidates": [
+    {
+      "code": "000795",
+      "name": "英洛华",
+      "groups": [
+        "05 全A五股",
+        "05 五股主板"
+      ],
+      "prob_pct": 61.12
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "groups": [
+        "05 全A五股",
+        "05 五股主板"
+      ],
+      "prob_pct": 61.34
+    },
+    {
+      "code": "300320",
+      "name": "海达股份",
+      "groups": [
+        "05 全A五股"
+      ],
+      "prob_pct": 61.11
+    },
+    {
+      "code": "301268",
+      "name": "铭利达",
+      "groups": [
+        "05 全A五股"
+      ],
+      "prob_pct": 59.85
+    },
+    {
+      "code": "002918",
+      "name": "蒙娜丽莎",
+      "groups": [
+        "05 全A五股",
+        "05 五股主板"
+      ],
+      "prob_pct": 59.94
+    },
+    {
+      "code": "003043",
+      "name": "华亚智能",
+      "groups": [
+        "05 五股主板"
+      ],
+      "prob_pct": 59.92
+    },
+    {
+      "code": "002368",
+      "name": "太极股份",
+      "groups": [
+        "05 五股主板"
+      ],
+      "prob_pct": 59.01
+    },
+    {
+      "code": "002472",
+      "name": "双环传动",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "趋势股",
+      "prob_pct": 43.43
+    },
+    {
+      "code": "002708",
+      "name": "光洋股份",
+      "groups": [
+        "05 09:45 AI选股",
+        "05 13:15 AI选股"
+      ],
+      "bucket": "首板",
+      "prob_pct": 67.56
+    },
+    {
+      "code": "603122",
+      "name": "合富中国",
+      "groups": [
+        "05 09:45 AI选股",
+        "05 13:15 AI选股",
+        "06 连板持仓"
+      ],
+      "theme": "医药",
+      "bucket": "二板",
+      "prob_pct": 47.71,
+      "board_height": 2,
+      "turnover_pct": 16.47,
+      "main_fund_wan": 10183.1
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "groups": [
+        "05 09:45 AI选股",
+        "05 13:15 AI选股",
+        "06 连板持仓"
+      ],
+      "theme": "机器人概念",
+      "bucket": "三板",
+      "prob_pct": 45.07,
+      "board_height": 3,
+      "turnover_pct": 11.54,
+      "main_fund_wan": 26427.1
+    },
+    {
+      "code": "301119",
+      "name": "正强股份",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "板块龙头",
+      "prob_pct": 63.97
+    },
+    {
+      "code": "300456",
+      "name": "赛微电子",
+      "groups": [
+        "05 13:15 AI选股"
+      ],
+      "bucket": "趋势股",
+      "prob_pct": 42.86
+    },
+    {
+      "code": "000700",
+      "name": "模塑科技",
+      "groups": [
+        "05 13:15 AI选股",
+        "06 连板持仓"
+      ],
+      "theme": "机器人概念",
+      "bucket": "首板",
+      "prob_pct": 65.74,
+      "board_height": 1,
+      "turnover_pct": 11.91,
+      "main_fund_wan": 28159.3
+    }
+  ],
+  "market_view": {
+    "sentiment": "偏暖",
+    "confidence": 0.6,
+    "summary": "涨停52家、最高6板、连板12家，处发酵阶段，短线情绪偏暖但需防分歧。"
+  },
+  "items": [
+    {
+      "code": "000795",
+      "name": "英洛华",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.5,
+      "reasons": [
+        "prob_pct 61.12，属全A五股主板候选"
+      ],
+      "risks": [
+        "缺乏连板与资金字段支撑"
+      ]
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.5,
+      "reasons": [
+        "prob_pct 61.34，居五股主板候选"
+      ],
+      "risks": [
+        "无封板与主力净额数据"
+      ]
+    },
+    {
+      "code": "300320",
+      "name": "海达股份",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.5,
+      "reasons": [
+        "prob_pct 61.11，属全A五股候选"
+      ],
+      "risks": [
+        "创业板无连板结构信息"
+      ]
+    },
+    {
+      "code": "301268",
+      "name": "铭利达",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.48,
+      "reasons": [
+        "prob_pct 59.85，全A五股候选"
+      ],
+      "risks": [
+        "概率偏低且无资金字段"
+      ]
+    },
+    {
+      "code": "002918",
+      "name": "蒙娜丽莎",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.5,
+      "reasons": [
+        "prob_pct 59.94，五股主板候选"
+      ],
+      "risks": [
+        "无封板状态数据"
+      ]
+    },
+    {
+      "code": "003043",
+      "name": "华亚智能",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.5,
+      "reasons": [
+        "prob_pct 59.92，属五股主板候选"
+      ],
+      "risks": [
+        "缺乏连板高度信息"
+      ]
+    },
+    {
+      "code": "002368",
+      "name": "太极股份",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.48,
+      "reasons": [
+        "prob_pct 59.01，五股主板候选"
+      ],
+      "risks": [
+        "概率在候选中偏低"
+      ]
+    },
+    {
+      "code": "002472",
+      "name": "双环传动",
+      "stance": "bearish",
+      "stance_label": "偏弱",
+      "confidence": 0.55,
+      "reasons": [
+        "prob_pct 43.43，趋势股桶"
+      ],
+      "risks": [
+        "条件上涨概率低于50%"
+      ]
+    },
+    {
+      "code": "002708",
+      "name": "光洋股份",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.65,
+      "reasons": [
+        "prob_pct 67.56，首板桶，双时段入选"
+      ],
+      "risks": [
+        "首板次日易受情绪分歧影响"
+      ]
+    },
+    {
+      "code": "603122",
+      "name": "合富中国",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.5,
+      "reasons": [
+        "二板，prob_pct 47.71，主力净额10183.1万"
+      ],
+      "risks": [
+        "模型置信度28%，换手16.47%偏高"
+      ]
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.5,
+      "reasons": [
+        "三板，prob_pct 45.07，主力净额26427.1万"
+      ],
+      "risks": [
+        "模型置信度28%，三板高度分歧风险"
+      ]
+    },
+    {
+      "code": "301119",
+      "name": "正强股份",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.62,
+      "reasons": [
+        "prob_pct 63.97，板块龙头桶"
+      ],
+      "risks": [
+        "龙头地位需次日验证"
+      ]
+    },
+    {
+      "code": "300456",
+      "name": "赛微电子",
+      "stance": "bearish",
+      "stance_label": "偏弱",
+      "confidence": 0.55,
+      "reasons": [
+        "prob_pct 42.86，趋势股桶"
+      ],
+      "risks": [
+        "条件上涨概率低于50%"
+      ]
+    },
+    {
+      "code": "000700",
+      "name": "模塑科技",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.66,
+      "reasons": [
+        "首板，prob_pct 65.74，主力净额28159.3万"
+      ],
+      "risks": [
+        "模型置信度33%，首板封板待确认"
+      ]
+    }
+  ],
+  "quality": {
+    "valid_count": 14,
+    "coverage": 1.0,
+    "missing_count": 0,
+    "missing_codes": [],
+    "unknown_codes": [],
+    "duplicate_count": 0
+  },
+  "cost": {
+    "billed_credits": 0.211588,
+    "prompt_tokens": 1157,
+    "completion_tokens": 728,
+    "total_tokens": 1885,
+    "reasoning_tokens": 0,
+    "cached_tokens": 0,
+    "sec": 5.25,
+    "attempts": 1,
+    "budget_credits": 5.0,
+    "spent_today": 0.211588
+  },
+  "cache": {
+    "hit": false,
+    "input_sig": "97dba79d58d135156393"
+  },
+  "input_sig": "97dba79d58d135156393",
+  "prompt_stats": {
+    "chars": 2048,
+    "n_candidates": 14,
+    "n_fields": 154
+  },
+  "source": "local_llm_shadow"
+}

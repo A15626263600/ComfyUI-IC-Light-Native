@@ -1,0 +1,78 @@
+{
+  "schema": "event_risk_events/v1",
+  "note": "用户截图录入的事件（非自动抓取）；标题逐条来自同花顺 App 热榜截图。",
+  "source": "ths_hot_screenshot",
+  "captured_at": "2026-12-28T13:37:00+08:00",
+  "events": [
+    {
+      "title": "网络安全被列为 27 年头号投资主题",
+      "summary": "A股网络安全板块被海外AI安全主题点燃后，哪些逻辑…",
+      "source": "ths_hot_screenshot",
+      "captured_at": "2026-12-28T13:37:00+08:00",
+      "rank": 1
+    },
+    {
+      "title": "央行与证监会举行资本市场相关会谈",
+      "summary": "你认为类平准基金功能优化，能托住A股大盘吗？",
+      "source": "ths_hot_screenshot",
+      "captured_at": "2026-12-28T13:37:00+08:00",
+      "rank": 2
+    },
+    {
+      "title": "财政部：明年要扩大支出规模",
+      "summary": "财政部：实施更加积极有效的财政政策",
+      "source": "ths_hot_screenshot",
+      "captured_at": "2026-12-28T13:37:00+08:00",
+      "rank": 3
+    },
+    {
+      "title": "工行、农行成功定增，2600亿到账",
+      "summary": "工行农行2600亿定增到账，国有大行板块行情真启动…",
+      "source": "ths_hot_screenshot",
+      "captured_at": "2026-12-28T13:37:00+08:00",
+      "rank": 4
+    },
+    {
+      "title": "深交所：全力维护市场平稳运行",
+      "summary": "坚定发展信心，凝聚共识、汇聚合力，全力维护市场平稳运行！",
+      "source": "ths_hot_screenshot",
+      "captured_at": "2026-12-28T13:37:00+08:00",
+      "rank": 5
+    },
+    {
+      "title": "住建工作会议部署推进现房销售！",
+      "summary": "2027年推进现房销售，对A股地产板块行情是逻辑支…",
+      "source": "ths_hot_screenshot",
+      "captured_at": "2026-12-28T13:37:00+08:00",
+      "rank": 6
+    },
+    {
+      "title": "中信证券：信用风险预期波动中趋稳",
+      "summary": "上证指数 -0.57%",
+      "source": "ths_hot_screenshot",
+      "captured_at": "2026-12-28T13:37:00+08:00",
+      "rank": 7
+    },
+    {
+      "title": "特朗普对芯片出口管制法案持怀疑态度",
+      "summary": "“科技界一直在焦急地等待特朗普的决定”",
+      "source": "ths_hot_screenshot",
+      "captured_at": "2026-12-28T13:37:00+08:00",
+      "rank": 8
+    },
+    {
+      "title": "黄仁勋：与董事会合作制定继任者计划",
+      "summary": "你认为现在A股AI算力链怎么看？",
+      "source": "ths_hot_screenshot",
+      "captured_at": "2026-12-28T13:37:00+08:00",
+      "rank": 9
+    },
+    {
+      "title": "OpenAI推出 GPT-Ada 大模型",
+      "summary": "GPT-Ada 可赋能芯片、软件与机器人控制！",
+      "source": "ths_hot_screenshot",
+      "captured_at": "2026-12-28T13:37:00+08:00",
+      "rank": 10
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.log
+*.jsonl
+.env
+.env.*
+.llm_info_key*
+.llm_info_key.backup
+*.bak
+.DS_Store

@@ -1,0 +1,114 @@
+{
+  "version": "1.0",
+  "objective": "next_open_to_close_up",
+  "method": "pava_isotonic_with_shrinkage",
+  "prior_strength": 100.0,
+  "generated_at": "2026-12-23T19:35:11+08:00",
+  "data_date": "2026-12-12",
+  "source": "app-with-alpha/index.html 内嵌 bt.detail（当前活跃池同口径自评回测，19 期 / 95 观测）",
+  "scope": "active_pool_self_eval_only",
+  "sample": {
+    "days": 19,
+    "observations": 95
+  },
+  "base_rate": 0.547368,
+  "table": [
+    {
+      "x": 0.5977,
+      "p": 0.525757,
+      "n": 21
+    },
+    {
+      "x": 0.5984,
+      "p": 0.54644,
+      "n": 2
+    },
+    {
+      "x": 0.6268,
+      "p": 0.547926,
+      "n": 51
+    },
+    {
+      "x": 0.6468,
+      "p": 0.567563,
+      "n": 21
+    }
+  ],
+  "metrics": {
+    "brier_raw": 0.250813,
+    "brier_calibrated": 0.245891,
+    "reliability_raw": 0.007145,
+    "reliability_calibrated": 1e-05,
+    "resolution": 0.004117,
+    "uncertainty": 0.247756,
+    "overconfidence_pp": 6.614
+  },
+  "usage": "仅把活跃池相对评分 prob 映射为真实隔日上涨率；不参与排序、不改四因子权重与选股；不得与 44.6 万全市场低吸面板既有 prob_calibrated（约 0.5016/0.5024）混用；样本 95 观测，须随每日影子累积滚动重拟合。",
+  "do_not_use": [
+    "score_as_probability",
+    "intraday_high_hit",
+    "close_to_next_close"
+  ],
+  "x_field": "prob",
+  "rolling": {
+    "enabled": true,
+    "module": "engine/rolling_calibration.py",
+    "command": "python3 engine/rolling_calibration.py --fit --shadow snapshot/data/top5_log.json --out snapshot/data/probability_calibration.json --x-field prob",
+    "source": "snapshot/data/top5_log.json（真实逐日影子，仅 objective=next_open_to_close_up 且已结算）",
+    "x_field": "prob",
+    "window_days": 60,
+    "gate": {
+      "min_days": 20,
+      "min_obs": 100,
+      "min_buckets": 3,
+      "brier_tol": 1e-06
+    },
+    "last_fit_at": "2026-12-23T19:39:05+08:00",
+    "last_status": "hold_previous",
+    "last_sample": {
+      "days": 3,
+      "observations": 15,
+      "date_range": [
+        "2026-12-16",
+        "2026-12-18"
+      ]
+    },
+    "last_checks": {
+      "min_days": false,
+      "min_obs": false,
+      "min_buckets": false,
+      "monotonic": true,
+      "brier_not_worse": true
+    },
+    "last_rejected": {
+      "objective_missing": 2
+    },
+    "note": "当前仅3期/15观测达严格口径，触发小样本保护不覆盖静态表；累计≥20日/100观测且x尺度一致、单调、Brier不恶化时自动原子替换。"
+  },
+  "history": [
+    {
+      "at": "2026-12-23T19:39:05+08:00",
+      "status": "hold_previous",
+      "x_field": "prob",
+      "source": "snapshot/data/top5_log.json",
+      "days": 3,
+      "observations": 15,
+      "date_range": [
+        "2026-12-16",
+        "2026-12-18"
+      ],
+      "checks": {
+        "min_days": false,
+        "min_obs": false,
+        "min_buckets": false,
+        "monotonic": true,
+        "brier_not_worse": true
+      },
+      "rejected": {
+        "objective_missing": 2
+      },
+      "brier_raw": 0.236807,
+      "brier_calibrated": 0.236472
+    }
+  ]
+}
