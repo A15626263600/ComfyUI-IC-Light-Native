@@ -971,6 +971,32 @@ def _live_overlay(clean_path: str, phase: Dict[str, Any]) -> Optional[Dict[str, 
     return obj
 
 
+def _overlay_mtimes() -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    for rel, *_ in LIVE_OVERLAY_MAP.values():
+        fp = os.path.join(BASE_DIR, rel)
+        try:
+            st = os.stat(fp)
+            out[rel] = (st.st_mtime_ns, st.st_size)
+        except OSError:
+            out[rel] = None
+    return out
+
+
+def _overlay_watch_loop() -> None:
+    """当日可写层变动即清缓存（≤8s 生效），保证盘中/盘后/盘前新产出及时刷新。"""
+    last = _overlay_mtimes()
+    while True:
+        time.sleep(8.0)
+        try:
+            cur = _overlay_mtimes()
+            if cur != last:
+                opt.cache_clear()
+                last = cur
+        except Exception:
+            pass
+
+
 def _local_picks_snapshot(path: str, phase: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """09:45/13:15 当日自动补生成留痕：云端不可达且无当日云端缓存时，优先于上一交易日旧定格。"""
     sp = _autogen_picks_path(path)
@@ -1012,7 +1038,7 @@ def _serve_local_mirror(path: str, clean_path: str, phase: Dict[str, Any], ttl: 
             if tag.get("data_date") != phase["data_date"]:
                 live = _live_overlay(clean_path, phase)
             if live is not None:
-                _cache_put(ckey, live, ttl)
+                _cache_put(ckey, live, min(ttl, 10.0))
                 return json_response(live, 200)
             obj["_data_tag"] = tag
             obj["_data_tag"]["cache"] = "miss"
@@ -2360,10 +2386,16 @@ if __name__ == "__main__":
         with app.test_request_context("/api/data-contract"):
             _afc = json.loads(gateway("api/data-contract").get_data(as_text=True))
             assert "ai_forecast" in _afc, sorted(_afc.keys())[:12]
+        _ph = market_phase()
+        _old_ph = dict(_ph, data_date="2020-01-01")
+        assert _live_overlay("data/pick1315.json", _old_ph) is None
+        _lv = _live_overlay("data/pick1315.json", _ph)
+        assert _lv is None or (str(_lv.get("latest_date")) == _ph["data_date"]
+                               and _lv["_veto"]["stale"] is False)
         print("server self-test OK: 9 phase cases + freeze + 3 path maps + version/manifest/sha256/14-item gate + "
               "daily verification/gaps + ref-group(pattern+dual-backup) + market-pulse + "
               "zzshare-fallback(6 paths, 4 ok/2 warn, no fabricated prob) + "
-              "session-plan(10 phases/16 domains/prev_day_guard/contract keys) + data-sources + atomic-io")
+              "session-plan(10 phases/16 domains/prev_day_guard/contract keys) + data-sources + atomic-io + live-overlay")
         sys.exit(0)
     # 上游原平台已彻底移除：启动只加载本地全量镜像，零外网请求
     print("local mirror mode: upstream removed, mirror_files=%d" % len(_mirror_files()), flush=True)
@@ -2389,5 +2421,6 @@ if __name__ == "__main__":
         print("zzshare bootstrap warn:", _e, flush=True)
     daily_cycle.start_scheduler(cloud_get_fn=cloud_get_plain)
     threading.Thread(target=_prewarm_loop, name="local-mirror-prewarm", daemon=True).start()
+    threading.Thread(target=_overlay_watch_loop, name="live-overlay-watch", daemon=True).start()
     port = int(os.environ.get("PORT", "3000"))
     app.run(host="0.0.0.0", port=port, debug=False, threaded=True)
