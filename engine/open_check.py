@@ -28,15 +28,19 @@ CN_HOLIDAYS = {
     '2026-01-04', '2026-02-14', '2026-02-28', '2026-05-09', '2026-09-20', '2026-10-10',
 }
 
-# (key, 相对路径, 日期字段候选, 应产出时点 hm, 缺失/过期是否触发自动重跑)
+# (key, 实际生效路径候选（按优先级）, 日期字段候选, 应产出时点 hm, 缺失/过期是否触发自动重跑)
 ITEMS = (
-    ("premarket_review", "data/premarket_review.json", ("date", "latest_date"), 8 * 60 + 45, False),
-    ("pick945", "data/pick945.json", ("latest_date", "date"), 9 * 60 + 45, "0945"),
-    ("ai_forecast", "data/ai_forecast.json", ("date",), 9 * 60 + 50, False),
-    ("alpha_shadow", "data/alpha_shadow.json", ("date",), 9 * 60 + 35, False),
-    ("event_risk", "data/event_risk.json", ("date", "generated_at"), 9 * 60 + 35, False),
-    ("pick1315", "data/pick1315.json", ("latest_date", "date"), 13 * 60 + 15, "1315"),
-    ("daily_verification", "snapshot/data/daily_verification.json",
+    ("premarket_review", ("snapshot/live/premarket_review.json",
+                          "snapshot/mirror/data/premarket_review.json"),
+     ("date", "latest_date"), 8 * 60 + 45, False),
+    ("pick945", ("snapshot/autogen/pick945.json", "snapshot/mirror/data/pick945.json"),
+     ("latest_date", "date"), 9 * 60 + 45, "0945"),
+    ("ai_forecast", ("data/ai_forecast.json",), ("date",), 9 * 60 + 50, False),
+    ("alpha_shadow", ("data/alpha_shadow.json",), ("date",), 9 * 60 + 35, False),
+    ("event_risk", ("data/event_risk.json",), ("date", "generated_at"), 9 * 60 + 35, False),
+    ("pick1315", ("snapshot/autogen/pick1315.json", "snapshot/mirror/data/pick1315.json"),
+     ("latest_date", "date"), 13 * 60 + 15, "1315"),
+    ("daily_verification", ("snapshot/data/daily_verification.json",),
      ("verification_date", "quote_date"), 15 * 60 + 12, False),
 )
 
@@ -86,10 +90,16 @@ def check(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
     stale: List[str] = []
     auto_rerun: List[str] = []
 
-    for key, rel, dkeys, due, rerun in ITEMS:
-        fp = os.path.join(BASE_DIR, rel)
-        doc = _readj(fp)
-        d = _doc_date(doc, dkeys) if doc else ""
+    for key, paths, dkeys, due, rerun in ITEMS:
+        doc, d, rel = None, "", paths[-1]
+        for cand_rel in paths:  # 与 server 当日可写层优先级一致：当日版本优先于镜像旧日期
+            cand = _readj(os.path.join(BASE_DIR, cand_rel))
+            cd = _doc_date(cand, dkeys) if cand else ""
+            if cd == day:
+                doc, d, rel = cand, cd, cand_rel
+                break
+            if doc is None:
+                doc, d, rel = cand, cd, cand_rel
         if not trading or hm < due:
             status = "not_due"
         elif not doc or not d:
