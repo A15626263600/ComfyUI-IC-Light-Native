@@ -1,7 +1,7 @@
 {
   "schema": "daily_selection_verification/v1",
   "ok": true,
-  "checked_at": "2026-12-29T17:11:54+08:00",
+  "checked_at": "2026-12-29T17:33:22+08:00",
   "verification_date": "2026-12-29",
   "quote_date": "2026-12-29",
   "quote_count": 10,
@@ -15,7 +15,7 @@
       "expected_date": "2026-12-29",
       "last_date": "2026-12-28",
       "status": "missing_upstream",
-      "checked_minute": 1031,
+      "checked_minute": 1053,
       "note": "时点已过但当日未生成：上游定时任务缺产出，平台拒绝把上一期内容当当前，也不补造名单。"
     },
     {
@@ -24,7 +24,7 @@
       "expected_date": "2026-12-29",
       "last_date": "2026-12-28",
       "status": "missing_upstream",
-      "checked_minute": 1031,
+      "checked_minute": 1053,
       "note": "时点已过但当日未生成：上游定时任务缺产出，平台拒绝把上一期内容当当前，也不补造名单。"
     }
   ],
