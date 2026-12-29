@@ -1016,6 +1016,32 @@ def _local_picks_snapshot(path: str, phase: Dict[str, Any]) -> Optional[Dict[str
     return obj
 
 
+# 当日新数据域：内部日期不是应展示交易日一律拦截，绝不把旧数据当新数据展示
+FRESH_ONLY_PATHS = {
+    "data/pick945.json", "data/pick1315.json", "data/premarket_review.json",
+    "data/ai_forecast.json", "data/alpha_shadow.json", "data/event_risk.json",
+}
+
+
+def _stale_fresh_response(path: str, clean_path: str, phase: Dict[str, Any],
+                          tag: Dict[str, Any], ttl: float, ckey: str) -> Response:
+    """旧日期硬拦截：清空名单并明确标注 stale，触发前端自动重跑而非冒充今日。"""
+    obj = {
+        "ok": False, "error": "stale_data_blocked", "data": {},
+        "picks": [], "items": [], "holds": [], "watch": [], "records": [],
+        "_veto": {
+            "stale": True, "status": "stale", "date": tag.get("data_date"),
+            "expected": phase["data_date"],
+            "key": os.path.basename(clean_path).replace(".json", ""),
+            "reason": "旧数据禁止作为当日新数据展示，等待自动重跑生成当日快照",
+        },
+        "_data_tag": dict(tag, is_current=False, date_mismatch=True,
+                          stale_reason="prev_day_blocked"),
+    }
+    _cache_put(ckey, obj, min(ttl, 10.0))
+    return json_response(obj, 200)
+
+
 def _serve_local_mirror(path: str, clean_path: str, phase: Dict[str, Any], ttl: float,
                         ckey: str, key_snapshot: bool) -> Response:
     """纯本地镜像取数：读取 snapshot/mirror/ 全量落盘数据 + 本地新密钥研判，零上游请求。"""
@@ -1040,6 +1066,8 @@ def _serve_local_mirror(path: str, clean_path: str, phase: Dict[str, Any], ttl: 
             if live is not None:
                 _cache_put(ckey, live, min(ttl, 10.0))
                 return json_response(live, 200)
+            if tag.get("date_mismatch") and clean_path in FRESH_ONLY_PATHS:
+                return _stale_fresh_response(path, clean_path, phase, tag, ttl, ckey)
             obj["_data_tag"] = tag
             obj["_data_tag"]["cache"] = "miss"
             _cache_put(ckey, obj, ttl)
@@ -1536,6 +1564,12 @@ def gateway(path):
         body = dict(body)
         if "ok" not in body:
             body["ok"] = True
+        bd = str(body.get("date") or "")
+        if bd and bd != phase["data_date"]:
+            body["items"] = []
+            body["_veto"] = {"stale": True, "status": "stale", "date": bd,
+                             "expected": phase["data_date"],
+                             "reason": "AI 研判无当日数据，旧日期禁止作为今日新研判展示"}
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
 
@@ -1552,6 +1586,12 @@ def gateway(path):
         body = dict(body)
         if "ok" not in body:
             body["ok"] = True
+        bd = str(body.get("date") or "")
+        if bd and bd != phase["data_date"]:
+            body["items"] = []
+            body["_veto"] = {"stale": True, "status": "stale", "date": bd,
+                             "expected": phase["data_date"],
+                             "reason": "AI 研判无当日数据，旧日期禁止作为今日新研判展示"}
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
 
@@ -1599,6 +1639,13 @@ def gateway(path):
     if path == "api/ext/alpha-shadow":
         body = alpha_shadow.ensure(force=_flag("refresh", "force"))
         body = dict(body or {})
+        bd = str(body.get("date") or "").replace("-", "")
+        if bd and bd != phase["data_date"].replace("-", ""):
+            body["holds"] = []
+            body["watch"] = []
+            body["_veto"] = {"stale": True, "status": "stale", "date": body.get("date"),
+                             "expected": phase["data_date"],
+                             "reason": "06 当日影子层无当日数据，旧日期禁止作为今日展示"}
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
 
@@ -1607,6 +1654,21 @@ def gateway(path):
         body = auto_guard.tick(force=_flag("refresh", "force"))
         body = dict(body or {})
         body["ok"] = True
+        body["_data_tag"] = data_tag(path, "local_derived", phase, False)
+        return json_response(body)
+
+    # 开盘即时核查 + 自动重跑入口
+    if path == "api/ext/open-check":
+        import engine.open_check as open_check
+        body = open_check.run(force=_flag("refresh", "force"))
+        body["_data_tag"] = data_tag(path, "local_derived", phase, False)
+        return json_response(body)
+
+    if path == "api/ext/open-check/rerun" and request.method == "POST":
+        import engine.auto_rerun as auto_rerun
+        _s = str((request.get_json(silent=True) or {}).get("session") or "")
+        body = (auto_rerun.run_session(_s, force=_flag("force", "force"))
+                if _s in ("0945", "1315") else auto_rerun.tick())
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
 

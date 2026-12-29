@@ -8317,5 +8317,34 @@ html.hg-lock{overflow:hidden!important}
   setInterval(kick,60000);
 })();
 </script>
+<script>
+/* 开盘就立马核查 + 禁止旧数据当新数据：09:30 开盘强制核查，缺口自动重跑 */
+(function(){
+  var lastSig=null,busy=false;
+  function check(force){
+    if(busy)return;busy=true;
+    var sc=(typeof APP_SC!=='undefined'&&APP_SC)?'?sharecode='+encodeURIComponent(APP_SC):'';
+    fetch('/api/ext/open-check'+(force?'?refresh=1':'')+sc,{cache:'no-store'})
+      .then(function(r){return r.json()}).then(function(d){
+        if(!d||!d.ok)return;
+        var sig=(d.data_date||'')+'|'+(d.stale||[]).join(',');
+        if(lastSig&&lastSig!==sig&&(d.stale||[]).length){
+          if(typeof toast==='function')toast('开盘核查：发现 '+d.stale.length+' 项旧数据/缺口，已自动重跑补全');
+          if(typeof p945FetchLatest==='function')p945FetchLatest();
+          if(d.auto_rerun&&d.auto_rerun.length){
+            fetch('/api/ext/open-check/rerun'+sc,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',cache:'no-store'})
+              .then(function(r){return r.json()}).then(function(res){
+                if(res&&res.ok&&typeof p945FetchLatest==='function')p945FetchLatest();
+              }).catch(function(){});
+          }
+        }
+        lastSig=sig;
+      }).catch(function(){}).finally(function(){busy=false});
+  }
+  window.__openCheck=check;
+  setTimeout(function(){check(true)},2000);
+  setInterval(function(){if(!document.hidden)check(false)},60000);
+})();
+</script>
 </body>
 </html>
