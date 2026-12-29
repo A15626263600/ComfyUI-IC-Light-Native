@@ -132,4 +132,14 @@ else
   log "crontab 常驻守护与每 2 分钟自动同步已启用"
 fi
 
+# 5) 离线研究层每日落盘（仅交易日 21:30，低优先级；只读现有缓存与预测，写独立忽略目录，不影响线上服务）
+if command -v crontab >/dev/null 2>&1; then
+  CRON_RESEARCH="30 21 * * 1-5 cd ${APP_DIR} && nice -n 19 python3 -m engine.quant_research >>${APP_DIR}/logs/quant_research.log 2>&1"
+  ( crontab -l 2>/dev/null || true ) | grep -Fv 'engine.quant_research' > /tmp/workbuddy_cron_research.new || true
+  printf '%s\n' "$CRON_RESEARCH" >> /tmp/workbuddy_cron_research.new
+  crontab /tmp/workbuddy_cron_research.new
+  rm -f /tmp/workbuddy_cron_research.new
+  log "离线研究层每日落盘已启用（交易日 21:30，nice 19，写 data/quant_research/）"
+fi
+
 log "完成。访问 http://localhost:3000；同步日志 logs/cloud_sync.log；状态 data/cloud_sync_status.json"

@@ -6,7 +6,7 @@
   "fit_end": "2026-12-22",
   "objective": "next_open_to_close_up",
   "objective_label": "次日开盘买→次日收盘，剔次日一字板",
-  "updated_at": "2026-12-29T15:05:39+08:00",
+  "updated_at": "2026-12-29T15:07:25+08:00",
   "entries": [
     {
       "id": "ref-2026-12-11",
@@ -20479,7 +20479,7 @@
       "id": "ref-2026-12-28",
       "base_date": "2026-12-28",
       "target_date": "2026-12-29",
-      "status": "pending",
+      "status": "verified",
       "selection": {
         "time": "2026-12-28T20:55:26+08:00",
         "last_recalc_at": "2026-12-28T20:58:23+08:00",
@@ -23442,42 +23442,942 @@
       },
       "outcome": {
         "allA": {
-          "status": "pending",
+          "status": "ok",
           "objective": "next_open_to_close_up",
-          "verified_at": "2026-12-29T15:05:39+08:00",
+          "verified_at": "2026-12-29T15:07:25+08:00",
           "source": "top5_outcome+kline_ohlc",
           "source_counts": {
             "top5": 0,
-            "kline": 0
+            "kline": 5
           },
           "expected": 5,
-          "pending_count": 5,
-          "rows": [],
+          "pending_count": 0,
+          "rows": [
+            {
+              "code": "002101",
+              "name": "广东鸿图",
+              "base_close": 10.35,
+              "entry_open": 9.46,
+              "target_close": 9.9,
+              "ret_la": 4.6512,
+              "up_la": true,
+              "hit": true,
+              "excluded_yiziban": false,
+              "pool_origin": "main_allA",
+              "factors_snapshot": {
+                "mom5": 42.17,
+                "mom20": 42.17,
+                "vr": 6.109,
+                "amp": 17.73,
+                "vola": 4.362,
+                "pos20": 0.917,
+                "turnover": 17.61,
+                "nmc": 68.55,
+                "base_pct": -2.908,
+                "score": 0.6196,
+                "score_raw": 0.9983,
+                "factor_scores": {
+                  "mom5": 0.9999,
+                  "mom20": 0.9956,
+                  "vr": 0.9994,
+                  "amp": 0.9985
+                },
+                "concepts": [
+                  "一体压铸",
+                  "华为汽车",
+                  "飞行汽车",
+                  "特斯拉概念",
+                  "新能源车",
+                  "机器人概念"
+                ],
+                "clv": 0.402,
+                "ret3": 17.48,
+                "vol_trend": 2.945,
+                "amp5": 8.337,
+                "gap_open": 3.377
+              },
+              "rule_hits": {
+                "rule_version": "ref-2026-12-23-gene8b",
+                "gene_model_sig": "2ae58846267668",
+                "mode": "gene_learned",
+                "warmup": false,
+                "hit": 3,
+                "avail": 8,
+                "gene_score": 0.4065,
+                "final_score": 0.6142,
+                "items": [
+                  {
+                    "k": "vol_trend",
+                    "ok": true
+                  },
+                  {
+                    "k": "vola",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp5",
+                    "ok": false
+                  },
+                  {
+                    "k": "turnover",
+                    "ok": true
+                  },
+                  {
+                    "k": "clv",
+                    "ok": true
+                  },
+                  {
+                    "k": "concept:一带一路",
+                    "ok": false
+                  },
+                  {
+                    "k": "concept:人形机器人",
+                    "ok": false
+                  }
+                ]
+              },
+              "source": "kline_ohlc",
+              "quote_time": "20261229150000"
+            },
+            {
+              "code": "603906",
+              "name": "龙蟠科技",
+              "base_close": 15.94,
+              "entry_open": 15.75,
+              "target_close": 15.5,
+              "ret_la": -1.5873,
+              "up_la": false,
+              "hit": false,
+              "excluded_yiziban": false,
+              "pool_origin": "main_allA",
+              "factors_snapshot": {
+                "mom5": 16.181,
+                "mom20": 19.58,
+                "vr": 3.689,
+                "amp": 5.969,
+                "vola": 3.563,
+                "pos20": 1.0,
+                "turnover": 22.4,
+                "nmc": 104.59,
+                "base_pct": 6.908,
+                "score": 0.6104,
+                "score_raw": 0.9562,
+                "factor_scores": {
+                  "mom5": 0.9947,
+                  "mom20": 0.9734,
+                  "vr": 0.9958,
+                  "amp": 0.8609
+                },
+                "concepts": [
+                  "含H股",
+                  "一带一路",
+                  "动力电池回收",
+                  "燃料电池",
+                  "钠电池",
+                  "氢能源"
+                ],
+                "clv": 0.483,
+                "ret3": 14.924,
+                "vol_trend": 2.114,
+                "amp5": 7.177,
+                "gap_open": 4.091
+              },
+              "rule_hits": {
+                "rule_version": "ref-2026-12-23-gene8b",
+                "gene_model_sig": "2ae58846267668",
+                "mode": "gene_learned",
+                "warmup": false,
+                "hit": 6,
+                "avail": 8,
+                "gene_score": 0.8227,
+                "final_score": 0.5348,
+                "items": [
+                  {
+                    "k": "vol_trend",
+                    "ok": true
+                  },
+                  {
+                    "k": "vola",
+                    "ok": true
+                  },
+                  {
+                    "k": "amp",
+                    "ok": true
+                  },
+                  {
+                    "k": "amp5",
+                    "ok": false
+                  },
+                  {
+                    "k": "turnover",
+                    "ok": true
+                  },
+                  {
+                    "k": "clv",
+                    "ok": true
+                  },
+                  {
+                    "k": "concept:一带一路",
+                    "ok": true
+                  },
+                  {
+                    "k": "concept:人形机器人",
+                    "ok": false
+                  }
+                ]
+              },
+              "source": "kline_ohlc",
+              "quote_time": "20261229150000"
+            },
+            {
+              "code": "300340",
+              "name": "科恒股份",
+              "base_close": 8.84,
+              "entry_open": 8.4,
+              "target_close": 8.6,
+              "ret_la": 2.381,
+              "up_la": true,
+              "hit": true,
+              "excluded_yiziban": false,
+              "pool_origin": "main_allA",
+              "factors_snapshot": {
+                "mom5": 23.636,
+                "mom20": 27.931,
+                "vr": 4.933,
+                "amp": 19.123,
+                "vola": 5.109,
+                "pos20": 1.0,
+                "turnover": 21.24,
+                "nmc": 24.17,
+                "base_pct": 7.674,
+                "score": 0.619,
+                "score_raw": 0.9957,
+                "factor_scores": {
+                  "mom5": 0.9983,
+                  "mom20": 0.9868,
+                  "vr": 0.9985,
+                  "amp": 0.999
+                },
+                "concepts": [
+                  "稀土永磁",
+                  "稀缺资源",
+                  "燃料电池",
+                  "钠电池",
+                  "氢能源",
+                  "高端装备"
+                ],
+                "clv": 0.548,
+                "ret3": 27.931,
+                "vol_trend": 2.336,
+                "amp5": 9.902,
+                "gap_open": -2.558
+              },
+              "rule_hits": {
+                "rule_version": "ref-2026-12-23-gene8b",
+                "gene_model_sig": "2ae58846267668",
+                "mode": "gene_learned",
+                "warmup": false,
+                "hit": 2,
+                "avail": 8,
+                "gene_score": 0.3077,
+                "final_score": 0.5272,
+                "items": [
+                  {
+                    "k": "vol_trend",
+                    "ok": true
+                  },
+                  {
+                    "k": "vola",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp5",
+                    "ok": false
+                  },
+                  {
+                    "k": "turnover",
+                    "ok": true
+                  },
+                  {
+                    "k": "clv",
+                    "ok": false
+                  },
+                  {
+                    "k": "concept:一带一路",
+                    "ok": false
+                  },
+                  {
+                    "k": "concept:人形机器人",
+                    "ok": false
+                  }
+                ]
+              },
+              "source": "kline_ohlc",
+              "quote_time": "20261229150000"
+            },
+            {
+              "code": "002104",
+              "name": "恒宝股份",
+              "base_close": 12.45,
+              "entry_open": 12.22,
+              "target_close": 12.78,
+              "ret_la": 4.5827,
+              "up_la": true,
+              "hit": true,
+              "excluded_yiziban": false,
+              "pool_origin": "main_allA",
+              "factors_snapshot": {
+                "mom5": 13.491,
+                "mom20": 43.931,
+                "vr": 2.577,
+                "amp": 9.01,
+                "vola": 6.942,
+                "pos20": 0.804,
+                "turnover": 33.6,
+                "nmc": 75.64,
+                "base_pct": -7.297,
+                "score": 0.6162,
+                "score_raw": 0.9827,
+                "factor_scores": {
+                  "mom5": 0.992,
+                  "mom20": 0.9963,
+                  "vr": 0.9874,
+                  "amp": 0.9551
+                },
+                "concepts": [
+                  "一带一路",
+                  "互联金融",
+                  "人工智能",
+                  "阿里概念",
+                  "区块链",
+                  "车联网"
+                ],
+                "clv": 0.182,
+                "ret3": 12.162,
+                "vol_trend": 1.008,
+                "amp5": 6.42,
+                "gap_open": 0.0
+              },
+              "rule_hits": {
+                "rule_version": "ref-2026-12-23-gene8b",
+                "gene_model_sig": "2ae58846267668",
+                "mode": "gene_learned",
+                "warmup": false,
+                "hit": 4,
+                "avail": 8,
+                "gene_score": 0.436,
+                "final_score": 0.5041,
+                "items": [
+                  {
+                    "k": "vol_trend",
+                    "ok": false
+                  },
+                  {
+                    "k": "vola",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp",
+                    "ok": true
+                  },
+                  {
+                    "k": "amp5",
+                    "ok": true
+                  },
+                  {
+                    "k": "turnover",
+                    "ok": false
+                  },
+                  {
+                    "k": "clv",
+                    "ok": true
+                  },
+                  {
+                    "k": "concept:一带一路",
+                    "ok": true
+                  },
+                  {
+                    "k": "concept:人形机器人",
+                    "ok": false
+                  }
+                ]
+              },
+              "source": "kline_ohlc",
+              "quote_time": "20261229150000"
+            },
+            {
+              "code": "002235",
+              "name": "安妮股份",
+              "base_close": 7.99,
+              "entry_open": 7.64,
+              "target_close": 8.04,
+              "ret_la": 5.2356,
+              "up_la": true,
+              "hit": true,
+              "excluded_yiziban": false,
+              "pool_origin": "model_expand",
+              "factors_snapshot": {
+                "mom5": 19.076,
+                "mom20": 30.13,
+                "vr": 2.026,
+                "amp": 11.708,
+                "vola": 4.482,
+                "pos20": 1.0,
+                "turnover": 21.97,
+                "nmc": 44.23,
+                "base_pct": 10.055,
+                "score": 0.6169,
+                "score_raw": 0.9858,
+                "factor_scores": {
+                  "mom5": 0.9969,
+                  "mom20": 0.9881,
+                  "vr": 0.9734,
+                  "amp": 0.9847
+                },
+                "concepts": [
+                  "海峡西岸",
+                  "体育概念",
+                  "物业管理概念",
+                  "博彩概念",
+                  "NFT概念",
+                  "区块链"
+                ],
+                "clv": 1.0,
+                "ret3": 22.923,
+                "vol_trend": 1.551,
+                "amp5": 9.042,
+                "gap_open": 2.066
+              },
+              "rule_hits": {
+                "rule_version": "ref-2026-12-23-gene8b",
+                "gene_model_sig": "2ae58846267668",
+                "mode": "gene_learned",
+                "warmup": false,
+                "hit": 2,
+                "avail": 8,
+                "gene_score": 0.3077,
+                "final_score": 0.4473,
+                "items": [
+                  {
+                    "k": "vol_trend",
+                    "ok": true
+                  },
+                  {
+                    "k": "vola",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp5",
+                    "ok": false
+                  },
+                  {
+                    "k": "turnover",
+                    "ok": true
+                  },
+                  {
+                    "k": "clv",
+                    "ok": false
+                  },
+                  {
+                    "k": "concept:一带一路",
+                    "ok": false
+                  },
+                  {
+                    "k": "concept:人形机器人",
+                    "ok": false
+                  }
+                ]
+              },
+              "source": "kline_ohlc",
+              "quote_time": "20261229150000"
+            }
+          ],
           "summary": {
-            "n": 0,
-            "hit": 0,
-            "hit_rate": null,
-            "avg_return_la": null,
+            "n": 5,
+            "hit": 4,
+            "hit_rate": 0.8,
+            "avg_return_la": 3.0526,
             "excluded_yiziban": 0
           }
         },
         "main_board": {
-          "status": "pending",
+          "status": "ok",
           "objective": "next_open_to_close_up",
-          "verified_at": "2026-12-29T15:05:39+08:00",
+          "verified_at": "2026-12-29T15:07:25+08:00",
           "source": "top5_outcome+kline_ohlc",
           "source_counts": {
             "top5": 0,
-            "kline": 0
+            "kline": 5
           },
           "expected": 5,
-          "pending_count": 5,
-          "rows": [],
+          "pending_count": 0,
+          "rows": [
+            {
+              "code": "002101",
+              "name": "广东鸿图",
+              "base_close": 10.35,
+              "entry_open": 9.46,
+              "target_close": 9.9,
+              "ret_la": 4.6512,
+              "up_la": true,
+              "hit": true,
+              "excluded_yiziban": false,
+              "pool_origin": "main_board",
+              "factors_snapshot": {
+                "mom5": 42.17,
+                "mom20": 42.17,
+                "vr": 6.109,
+                "amp": 17.73,
+                "vola": 4.362,
+                "pos20": 0.917,
+                "turnover": 17.61,
+                "nmc": 68.55,
+                "base_pct": -2.908,
+                "score": 0.6196,
+                "score_raw": 0.9983,
+                "factor_scores": {
+                  "mom5": 0.9999,
+                  "mom20": 0.9956,
+                  "vr": 0.9994,
+                  "amp": 0.9985
+                },
+                "concepts": [
+                  "一体压铸",
+                  "华为汽车",
+                  "飞行汽车",
+                  "特斯拉概念",
+                  "新能源车",
+                  "机器人概念"
+                ],
+                "clv": 0.402,
+                "ret3": 17.48,
+                "vol_trend": 2.945,
+                "amp5": 8.337,
+                "gap_open": 3.377
+              },
+              "rule_hits": {
+                "rule_version": "ref-2026-12-23-gene8b",
+                "gene_model_sig": "2ae58846267668",
+                "mode": "gene_learned",
+                "warmup": false,
+                "hit": 3,
+                "avail": 8,
+                "gene_score": 0.4065,
+                "final_score": 0.6142,
+                "items": [
+                  {
+                    "k": "vol_trend",
+                    "ok": true
+                  },
+                  {
+                    "k": "vola",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp5",
+                    "ok": false
+                  },
+                  {
+                    "k": "turnover",
+                    "ok": true
+                  },
+                  {
+                    "k": "clv",
+                    "ok": true
+                  },
+                  {
+                    "k": "concept:一带一路",
+                    "ok": false
+                  },
+                  {
+                    "k": "concept:人形机器人",
+                    "ok": false
+                  }
+                ]
+              },
+              "source": "kline_ohlc",
+              "quote_time": "20261229150000"
+            },
+            {
+              "code": "603062",
+              "name": "麦加芯彩",
+              "base_close": 35.8,
+              "entry_open": 35.8,
+              "target_close": 35.4,
+              "ret_la": -1.1173,
+              "up_la": false,
+              "hit": false,
+              "excluded_yiziban": false,
+              "pool_origin": "model_expand",
+              "factors_snapshot": {
+                "mom5": 18.582,
+                "mom20": 20.987,
+                "vr": 2.75,
+                "amp": 9.919,
+                "vola": 2.685,
+                "pos20": 1.0,
+                "turnover": 6.84,
+                "nmc": 13.85,
+                "base_pct": 7.282,
+                "score": 0.6162,
+                "score_raw": 0.9826,
+                "factor_scores": {
+                  "mom5": 0.9967,
+                  "mom20": 0.9759,
+                  "vr": 0.989,
+                  "amp": 0.9689
+                },
+                "concepts": [
+                  "风电",
+                  "储能",
+                  "碳中和",
+                  "光伏"
+                ],
+                "clv": 0.725,
+                "ret3": 16.612,
+                "vol_trend": 2.144,
+                "amp5": 5.722,
+                "gap_open": 0.09
+              },
+              "rule_hits": {
+                "rule_version": "ref-2026-12-23-gene8b",
+                "gene_model_sig": "2ae58846267668",
+                "mode": "gene_learned",
+                "warmup": false,
+                "hit": 4,
+                "avail": 8,
+                "gene_score": 0.5984,
+                "final_score": 0.6096,
+                "items": [
+                  {
+                    "k": "vol_trend",
+                    "ok": true
+                  },
+                  {
+                    "k": "vola",
+                    "ok": true
+                  },
+                  {
+                    "k": "amp",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp5",
+                    "ok": true
+                  },
+                  {
+                    "k": "turnover",
+                    "ok": true
+                  },
+                  {
+                    "k": "clv",
+                    "ok": false
+                  },
+                  {
+                    "k": "concept:一带一路",
+                    "ok": false
+                  },
+                  {
+                    "k": "concept:人形机器人",
+                    "ok": false
+                  }
+                ]
+              },
+              "source": "kline_ohlc",
+              "quote_time": "20261229150000"
+            },
+            {
+              "code": "603906",
+              "name": "龙蟠科技",
+              "base_close": 15.94,
+              "entry_open": 15.75,
+              "target_close": 15.5,
+              "ret_la": -1.5873,
+              "up_la": false,
+              "hit": false,
+              "excluded_yiziban": false,
+              "pool_origin": "main_board",
+              "factors_snapshot": {
+                "mom5": 16.181,
+                "mom20": 19.58,
+                "vr": 3.689,
+                "amp": 5.969,
+                "vola": 3.563,
+                "pos20": 1.0,
+                "turnover": 22.4,
+                "nmc": 104.59,
+                "base_pct": 6.908,
+                "score": 0.6104,
+                "score_raw": 0.9562,
+                "factor_scores": {
+                  "mom5": 0.9947,
+                  "mom20": 0.9734,
+                  "vr": 0.9958,
+                  "amp": 0.8609
+                },
+                "concepts": [
+                  "含H股",
+                  "一带一路",
+                  "动力电池回收",
+                  "燃料电池",
+                  "钠电池",
+                  "氢能源"
+                ],
+                "clv": 0.483,
+                "ret3": 14.924,
+                "vol_trend": 2.114,
+                "amp5": 7.177,
+                "gap_open": 4.091
+              },
+              "rule_hits": {
+                "rule_version": "ref-2026-12-23-gene8b",
+                "gene_model_sig": "2ae58846267668",
+                "mode": "gene_learned",
+                "warmup": false,
+                "hit": 6,
+                "avail": 8,
+                "gene_score": 0.8227,
+                "final_score": 0.5348,
+                "items": [
+                  {
+                    "k": "vol_trend",
+                    "ok": true
+                  },
+                  {
+                    "k": "vola",
+                    "ok": true
+                  },
+                  {
+                    "k": "amp",
+                    "ok": true
+                  },
+                  {
+                    "k": "amp5",
+                    "ok": false
+                  },
+                  {
+                    "k": "turnover",
+                    "ok": true
+                  },
+                  {
+                    "k": "clv",
+                    "ok": true
+                  },
+                  {
+                    "k": "concept:一带一路",
+                    "ok": true
+                  },
+                  {
+                    "k": "concept:人形机器人",
+                    "ok": false
+                  }
+                ]
+              },
+              "source": "kline_ohlc",
+              "quote_time": "20261229150000"
+            },
+            {
+              "code": "002104",
+              "name": "恒宝股份",
+              "base_close": 12.45,
+              "entry_open": 12.22,
+              "target_close": 12.78,
+              "ret_la": 4.5827,
+              "up_la": true,
+              "hit": true,
+              "excluded_yiziban": false,
+              "pool_origin": "main_board",
+              "factors_snapshot": {
+                "mom5": 13.491,
+                "mom20": 43.931,
+                "vr": 2.577,
+                "amp": 9.01,
+                "vola": 6.942,
+                "pos20": 0.804,
+                "turnover": 33.6,
+                "nmc": 75.64,
+                "base_pct": -7.297,
+                "score": 0.6162,
+                "score_raw": 0.9827,
+                "factor_scores": {
+                  "mom5": 0.992,
+                  "mom20": 0.9963,
+                  "vr": 0.9874,
+                  "amp": 0.9551
+                },
+                "concepts": [
+                  "一带一路",
+                  "互联金融",
+                  "人工智能",
+                  "阿里概念",
+                  "区块链",
+                  "车联网"
+                ],
+                "clv": 0.182,
+                "ret3": 12.162,
+                "vol_trend": 1.008,
+                "amp5": 6.42,
+                "gap_open": 0.0
+              },
+              "rule_hits": {
+                "rule_version": "ref-2026-12-23-gene8b",
+                "gene_model_sig": "2ae58846267668",
+                "mode": "gene_learned",
+                "warmup": false,
+                "hit": 4,
+                "avail": 8,
+                "gene_score": 0.436,
+                "final_score": 0.5041,
+                "items": [
+                  {
+                    "k": "vol_trend",
+                    "ok": false
+                  },
+                  {
+                    "k": "vola",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp",
+                    "ok": true
+                  },
+                  {
+                    "k": "amp5",
+                    "ok": true
+                  },
+                  {
+                    "k": "turnover",
+                    "ok": false
+                  },
+                  {
+                    "k": "clv",
+                    "ok": true
+                  },
+                  {
+                    "k": "concept:一带一路",
+                    "ok": true
+                  },
+                  {
+                    "k": "concept:人形机器人",
+                    "ok": false
+                  }
+                ]
+              },
+              "source": "kline_ohlc",
+              "quote_time": "20261229150000"
+            },
+            {
+              "code": "002235",
+              "name": "安妮股份",
+              "base_close": 7.99,
+              "entry_open": 7.64,
+              "target_close": 8.04,
+              "ret_la": 5.2356,
+              "up_la": true,
+              "hit": true,
+              "excluded_yiziban": false,
+              "pool_origin": "model_expand",
+              "factors_snapshot": {
+                "mom5": 19.076,
+                "mom20": 30.13,
+                "vr": 2.026,
+                "amp": 11.708,
+                "vola": 4.482,
+                "pos20": 1.0,
+                "turnover": 21.97,
+                "nmc": 44.23,
+                "base_pct": 10.055,
+                "score": 0.6169,
+                "score_raw": 0.9858,
+                "factor_scores": {
+                  "mom5": 0.9969,
+                  "mom20": 0.9881,
+                  "vr": 0.9734,
+                  "amp": 0.9847
+                },
+                "concepts": [
+                  "海峡西岸",
+                  "体育概念",
+                  "物业管理概念",
+                  "博彩概念",
+                  "NFT概念",
+                  "区块链"
+                ],
+                "clv": 1.0,
+                "ret3": 22.923,
+                "vol_trend": 1.551,
+                "amp5": 9.042,
+                "gap_open": 2.066
+              },
+              "rule_hits": {
+                "rule_version": "ref-2026-12-23-gene8b",
+                "gene_model_sig": "2ae58846267668",
+                "mode": "gene_learned",
+                "warmup": false,
+                "hit": 2,
+                "avail": 8,
+                "gene_score": 0.3077,
+                "final_score": 0.4473,
+                "items": [
+                  {
+                    "k": "vol_trend",
+                    "ok": true
+                  },
+                  {
+                    "k": "vola",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp",
+                    "ok": false
+                  },
+                  {
+                    "k": "amp5",
+                    "ok": false
+                  },
+                  {
+                    "k": "turnover",
+                    "ok": true
+                  },
+                  {
+                    "k": "clv",
+                    "ok": false
+                  },
+                  {
+                    "k": "concept:一带一路",
+                    "ok": false
+                  },
+                  {
+                    "k": "concept:人形机器人",
+                    "ok": false
+                  }
+                ]
+              },
+              "source": "kline_ohlc",
+              "quote_time": "20261229150000"
+            }
+          ],
           "summary": {
-            "n": 0,
-            "hit": 0,
-            "hit_rate": null,
-            "avg_return_la": null,
+            "n": 5,
+            "hit": 3,
+            "hit_rate": 0.6,
+            "avg_return_la": 2.353,
             "excluded_yiziban": 0
           }
         }
@@ -23497,10 +24397,10 @@
         "avg_return_la": 3.3101
       },
       "fwd": {
-        "n": 15,
-        "hit": 8,
-        "hit_rate": 0.5333,
-        "avg_return_la": 0.6326
+        "n": 20,
+        "hit": 12,
+        "hit_rate": 0.6,
+        "avg_return_la": 1.2376
       },
       "base_fit": {
         "n": 35,
@@ -23523,10 +24423,10 @@
         "avg_return_la": 2.5397
       },
       "fwd": {
-        "n": 15,
-        "hit": 9,
+        "n": 20,
+        "hit": 12,
         "hit_rate": 0.6,
-        "avg_return_la": 1.4298
+        "avg_return_la": 1.6606
       },
       "base_fit": {
         "n": 35,
@@ -23602,32 +24502,32 @@
     "since_base": "2026-12-23",
     "periods": 4,
     "allA": {
-      "n": 15,
-      "hit": 8,
-      "hit_rate": 0.5333,
-      "avg_return_la": 0.6326
+      "n": 20,
+      "hit": 12,
+      "hit_rate": 0.6,
+      "avg_return_la": 1.2376
     },
     "base_allA": {
-      "n": 15,
-      "hit": 8,
-      "hit_rate": 0.5333,
-      "avg_return_la": 0.2221
+      "n": 20,
+      "hit": 12,
+      "hit_rate": 0.6,
+      "avg_return_la": 0.9771
     },
     "main_board": {
-      "n": 15,
-      "hit": 9,
+      "n": 20,
+      "hit": 12,
       "hit_rate": 0.6,
-      "avg_return_la": 1.4298
+      "avg_return_la": 1.6606
     },
     "base_main_board": {
-      "n": 15,
-      "hit": 8,
-      "hit_rate": 0.5333,
-      "avg_return_la": 0.7877
+      "n": 20,
+      "hit": 12,
+      "hit_rate": 0.6,
+      "avg_return_la": 1.8906
     }
   },
   "wf_replay": {
-    "sig": "5940bb7e98cd86",
+    "sig": "94a100479bf0d3",
     "rule_version": "ref-2026-12-23-gene8b",
     "note": "历史走前研究模拟：每期只用 target_date≤当期基准日 的主五股已到期样本学习基因、8选5；非当时实盘预登记名单，不写入实盘台账，不与前瞻成绩混算。",
     "from": "2026-12-11",
@@ -23635,28 +24535,28 @@
     "periods": 12,
     "summary": {
       "allA": {
-        "n": 55,
-        "hit": 28,
-        "hit_rate": 0.5091,
-        "avg_return_la": 0.2254
+        "n": 60,
+        "hit": 32,
+        "hit_rate": 0.5333,
+        "avg_return_la": 0.461
       },
       "base_allA": {
-        "n": 55,
-        "hit": 27,
-        "hit_rate": 0.4909,
-        "avg_return_la": -0.0251
+        "n": 60,
+        "hit": 31,
+        "hit_rate": 0.5167,
+        "avg_return_la": 0.2472
       },
       "main_board": {
-        "n": 55,
-        "hit": 24,
-        "hit_rate": 0.4364,
-        "avg_return_la": 0.0731
+        "n": 60,
+        "hit": 27,
+        "hit_rate": 0.45,
+        "avg_return_la": 0.2631
       },
       "base_main_board": {
-        "n": 54,
-        "hit": 30,
-        "hit_rate": 0.5556,
-        "avg_return_la": 0.9355
+        "n": 59,
+        "hit": 34,
+        "hit_rate": 0.5763,
+        "avg_return_la": 1.2968
       }
     },
     "details": [
@@ -24191,17 +25091,17 @@
             "恒宝股份",
             "安妮股份"
           ],
-          "n": 0,
-          "hit": 0,
-          "hit_rate": null,
-          "avg_return_la": null,
+          "n": 5,
+          "hit": 4,
+          "hit_rate": 0.8,
+          "avg_return_la": 3.0526,
           "excluded_yiziban": 0
         },
         "allA_base": {
-          "n": 0,
-          "hit": 0,
-          "hit_rate": null,
-          "avg_return_la": null
+          "n": 5,
+          "hit": 4,
+          "hit_rate": 0.8,
+          "avg_return_la": 3.2421
         },
         "main_board": {
           "names": [
@@ -24211,17 +25111,17 @@
             "恒宝股份",
             "安妮股份"
           ],
-          "n": 0,
-          "hit": 0,
-          "hit_rate": null,
-          "avg_return_la": null,
+          "n": 5,
+          "hit": 3,
+          "hit_rate": 0.6,
+          "avg_return_la": 2.353,
           "excluded_yiziban": 0
         },
         "main_base": {
-          "n": 0,
-          "hit": 0,
-          "hit_rate": null,
-          "avg_return_la": null
+          "n": 5,
+          "hit": 4,
+          "hit_rate": 0.8,
+          "avg_return_la": 5.1993
         }
       }
     ]
@@ -25015,9 +25915,9 @@
       }
     ],
     "ref_vs_base": {
-      "ref_n": 33,
-      "ref_hit_rate": 0.636,
-      "ref_avg": 2.093,
+      "ref_n": 38,
+      "ref_hit_rate": 0.658,
+      "ref_avg": 2.219,
       "base_n": 50,
       "base_hit_rate": 0.5,
       "base_avg": -0.024
