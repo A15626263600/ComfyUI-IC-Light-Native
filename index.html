@@ -1855,7 +1855,7 @@ const __nativeFetch=window.fetch.bind(window);
 /* ===== 全量数据准入拦截（前端兜底层，服务端 /data/*.json 出站闸门之外再加一道） =====
    服务端会在每块静态 JSON 上附 _veto{stale,date,expected,reason} 并清空过期名单；
    线上纯静态预览没有服务端闸门时，这里至少保证「时点选股快照」不拿上一期内容冒充今日。 */
-const __VETO_SNAPSHOT=/^data\/(pick945|pick1315|pick945_validation|pick1315_validation)\.json$/;
+const __VETO_SNAPSHOT=/^data\/(pick945|pick1315|pick945_validation|pick1315_validation|premarket_review)\.json$/;
 function __vetoResponse(r,path){
   if(!r||!r.ok)return r;
   return r.json().then(d=>{
@@ -5693,6 +5693,13 @@ async function p945Generate(session,manual){
   }catch(e){if(manual)toast('生成失败：'+String(e.message||e));console.error('picks generate',e)}
   finally{state.p945Generating=false}
 }
+/* 服务端无头自动重跑入口：直接复用页面同一套 14 因子模型与实时行情，零算法漂移 */
+window.__appAuto={
+  ready:()=>!!(state.mode==='live'&&state.universe&&state.universe.length>0&&Object.keys(state.quotes||{}).length>0),
+  status:()=>({mode:state.mode,universe:(state.universe||[]).length,quotes:Object.keys(state.quotes||{}).length,day:todayStr(),hm:bjHM()}),
+  generate:(session,manual)=>p945Generate(session,!!manual),
+  fetchLatest:()=>p945FetchLatest()
+};
 function p945MaybeAuto(){
   if(state.mode!=='live'||!state.universe.length||!Object.keys(state.quotes).length)return;
   const day=todayStr(),hm=bjHM();
