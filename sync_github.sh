@@ -6,11 +6,34 @@
 #   bash sync_github.sh push     # 本地提交并推送到 GitHub
 #   bash sync_github.sh pull     # 云端电脑拉取最新并强制预装启动
 #   bash sync_github.sh status   # 查看同步状态
+#   bash sync_github.sh watch    # 本地监听变更，自动提交并推送（需 GITHUB_TOKEN）
 set -euo pipefail
 cd "$(dirname "$0")"
 ACTION="${1:-status}"
 REPO_URL="${GITHUB_REPO:-$(git config --get remote.origin.url || true)}"
 BRANCH="${GITHUB_BRANCH:-workbuddy-v39}"
+
+do_push(){
+  (
+  flock -n 9 || { echo "[sync] 已有推送进行中，跳过本次"; return 0; }
+  PUSH_URL="$REPO_URL"
+  if [ -n "${GITHUB_TOKEN:-}" ]; then
+    case "$REPO_URL" in
+      https://*) PUSH_URL="https://x-access-token:${GITHUB_TOKEN}@${REPO_URL#https://}" ;;
+    esac
+  fi
+  git remote set-url origin "$PUSH_URL" 2>/dev/null || git remote add origin "$PUSH_URL"
+  bash bootstrap.sh --check
+  git add -A
+  if ! git diff --cached --quiet; then
+    git -c user.name=WorkBuddy -c user.email=workbuddy@local commit -q -m "sync: $(date '+%F %T %Z') 本地→GitHub"
+  fi
+  git push -u origin "HEAD:${BRANCH}"
+  # 推送后还原 remote 为不含 token 的干净地址
+  if [ "$PUSH_URL" != "$REPO_URL" ]; then git remote set-url origin "$REPO_URL"; fi
+  echo "[sync] 推送完成：${REPO_URL} (${BRANCH})"
+  ) 9>/tmp/workbuddy-github-sync.lock
+}
 
 case "$ACTION" in
   status)
@@ -32,24 +55,20 @@ for f in files:
 print('keys  : %d 个含真实密钥文件（必须为 0）' % len(hits))
 PY
     ;;
-  push)
+  push|watch)
     [ -n "$REPO_URL" ] || { echo "[sync] 缺少 GITHUB_REPO 或 remote origin" >&2; exit 2; }
-    PUSH_URL="$REPO_URL"
-    if [ -n "${GITHUB_TOKEN:-}" ]; then
-      case "$REPO_URL" in
-        https://*) PUSH_URL="https://x-access-token:${GITHUB_TOKEN}@${REPO_URL#https://}" ;;
-      esac
+    if [ "$ACTION" = "push" ]; then
+      do_push
+    else
+      echo "[sync] 本地自动同步已启动，每 15 秒检查变更（Ctrl+C 退出）"
+      while true; do
+        if [ -n "$(git status --porcelain)" ]; then
+          sleep 20   # 防抖：等待连续写入结束
+          do_push
+        fi
+        sleep 15
+      done
     fi
-    git remote set-url origin "$PUSH_URL" 2>/dev/null || git remote add origin "$PUSH_URL"
-    bash bootstrap.sh --check
-    git add -A
-    if ! git diff --cached --quiet; then
-      git -c user.name=WorkBuddy -c user.email=workbuddy@local commit -q -m "sync: $(date '+%F %T %Z') 本地→GitHub"
-    fi
-    git push -u origin "HEAD:${BRANCH}"
-    # 推送后还原 remote 为不含 token 的干净地址
-    if [ "$PUSH_URL" != "$REPO_URL" ]; then git remote set-url origin "$REPO_URL"; fi
-    echo "[sync] 推送完成：${REPO_URL} (${BRANCH})"
     ;;
   pull)
     if [ ! -d .git ]; then
@@ -62,6 +81,6 @@ PY
     bash bootstrap.sh
     ;;
   *)
-    echo "用法: bash sync_github.sh {push|pull|status}" >&2; exit 2
+    echo "用法: bash sync_github.sh {push|pull|status|watch}" >&2; exit 2
     ;;
 esac
