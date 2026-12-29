@@ -1,10 +1,10 @@
 {
   "schema": "ref_group_backup/v1",
   "file": "ref_group_log.json",
-  "sha256": "797ce923230dd19d96aae0b669fa3947cb7edee28699c8eb610792f4a0b86e6c",
+  "sha256": "2ecc66731205d93551b51cf13307682f33a07e973022fd218be32d725e6b87e7",
   "size": 819960,
-  "updated_at": "2026-12-29T11:42:43+08:00",
-  "backed_up_at": "2026-12-29T11:42:43+08:00",
+  "updated_at": "2026-12-29T11:46:29+08:00",
+  "backed_up_at": "2026-12-29T11:46:30+08:00",
   "entries": 12,
   "rule_version": "ref-2026-12-23-gene8b",
   "copies": [

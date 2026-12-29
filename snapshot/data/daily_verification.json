@@ -1,7 +1,7 @@
 {
   "schema": "daily_selection_verification/v1",
   "ok": true,
-  "checked_at": "2026-12-29T11:42:17+08:00",
+  "checked_at": "2026-12-29T11:45:55+08:00",
   "verification_date": "2026-12-28",
   "quote_date": "2026-12-29",
   "quote_count": 10,
@@ -34,7 +34,7 @@
             "open": 7.44,
             "close": 7.61,
             "prev_close": 7.28,
-            "quote_time": "20261229114203",
+            "quote_time": "20261229114503",
             "quote_date": "20261229",
             "base_close_match": false
           },
@@ -51,7 +51,7 @@
             "open": 10.8,
             "close": 10.21,
             "prev_close": 10.63,
-            "quote_time": "20261229114148",
+            "quote_time": "20261229114548",
             "quote_date": "20261229",
             "base_close_match": false
           },
@@ -68,7 +68,7 @@
             "open": 14.24,
             "close": 16.08,
             "prev_close": 14.62,
-            "quote_time": "20261229114151",
+            "quote_time": "20261229114551",
             "quote_date": "20261229",
             "base_close_match": false
           },
@@ -85,7 +85,7 @@
             "open": 16.01,
             "close": 17.96,
             "prev_close": 17.36,
-            "quote_time": "20261229114139",
+            "quote_time": "20261229114539",
             "quote_date": "20261229",
             "base_close_match": false
           },
@@ -102,7 +102,7 @@
             "open": 9.23,
             "close": 9.25,
             "prev_close": 10.04,
-            "quote_time": "20261229114142",
+            "quote_time": "20261229114542",
             "quote_date": "20261229",
             "base_close_match": false
           }
@@ -132,7 +132,7 @@
             "open": 7.44,
             "close": 7.61,
             "prev_close": 7.28,
-            "quote_time": "20261229114203",
+            "quote_time": "20261229114503",
             "quote_date": "20261229",
             "base_close_match": false
           },
@@ -149,7 +149,7 @@
             "open": 10.8,
             "close": 10.21,
             "prev_close": 10.63,
-            "quote_time": "20261229114148",
+            "quote_time": "20261229114548",
             "quote_date": "20261229",
             "base_close_match": false
           },
@@ -166,7 +166,7 @@
             "open": 14.24,
             "close": 16.08,
             "prev_close": 14.62,
-            "quote_time": "20261229114151",
+            "quote_time": "20261229114551",
             "quote_date": "20261229",
             "base_close_match": false
           },
@@ -183,7 +183,7 @@
             "open": 16.01,
             "close": 17.96,
             "prev_close": 17.36,
-            "quote_time": "20261229114139",
+            "quote_time": "20261229114539",
             "quote_date": "20261229",
             "base_close_match": false
           },
@@ -200,7 +200,7 @@
             "open": 9.23,
             "close": 9.25,
             "prev_close": 10.04,
-            "quote_time": "20261229114142",
+            "quote_time": "20261229114542",
             "quote_date": "20261229",
             "base_close_match": false
           }
@@ -233,7 +233,7 @@
           "price_at_pick": 25.96,
           "status": "ok",
           "close": 25.96,
-          "quote_time": "20261229114130",
+          "quote_time": "20261229114530",
           "ret_pick_to_close": 0.0,
           "hit": false
         },
@@ -245,7 +245,7 @@
           "price_at_pick": 19.36,
           "status": "ok",
           "close": 19.36,
-          "quote_time": "20261229114154",
+          "quote_time": "20261229114554",
           "ret_pick_to_close": 0.0,
           "hit": false
         },
@@ -257,7 +257,7 @@
           "price_at_pick": 6.91,
           "status": "ok",
           "close": 6.91,
-          "quote_time": "20261229114212",
+          "quote_time": "20261229114542",
           "ret_pick_to_close": 0.0,
           "hit": false
         },
@@ -269,7 +269,7 @@
           "price_at_pick": 10.25,
           "status": "ok",
           "close": 10.25,
-          "quote_time": "20261229114151",
+          "quote_time": "20261229114551",
           "ret_pick_to_close": 0.0,
           "hit": false
         },
@@ -281,7 +281,7 @@
           "price_at_pick": 9.94,
           "status": "ok",
           "close": 9.94,
-          "quote_time": "20261229114218",
+          "quote_time": "20261229114518",
           "ret_pick_to_close": 0.0,
           "hit": false
         }

@@ -8,3 +8,8 @@ __pycache__/
 .llm_info_key.backup
 *.bak
 .DS_Store
+# 运行时缓存与自动落盘（不入库）
+data/auto_guard.json
+data/enhance_comp_llm.json
+data/enhance_comp_llm_fail.json
+snapshot/autogen/
