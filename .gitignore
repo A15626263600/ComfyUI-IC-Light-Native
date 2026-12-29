@@ -6,6 +6,7 @@ __pycache__/
 .env.*
 .llm_info_key*
 .llm_info_key.backup
+.github_token
 *.bak
 .DS_Store
 # 运行时缓存与自动落盘（不入库）
