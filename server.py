@@ -39,6 +39,7 @@ import engine.hit_gene as hit_gene
 import engine.ai_forecast as ai_forecast
 import engine.event_risk as event_risk
 import engine.auto_guard as auto_guard
+import engine.alpha_shadow as alpha_shadow
 import engine.enhance_fallback as enhance_fallback
 import engine.market_pulse as market_pulse
 import engine.zzshare_source as zzsrc
@@ -1504,6 +1505,13 @@ def gateway(path):
         pk["generated_at"] = dt.datetime.now(TZ8).isoformat(timespec="seconds")
         pk["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(pk)
+
+    # 2e-septante) 平台 06「AI 连板选股」当日本地引擎影子层（独立文件，不改 12-24 定格档案）
+    if path == "api/ext/alpha-shadow":
+        body = alpha_shadow.ensure(force=_flag("refresh", "force"))
+        body = dict(body or {})
+        body["_data_tag"] = data_tag(path, "local_derived", phase, False)
+        return json_response(body)
 
     # 2e-septies) 自动回填 / 自动执行预测 / 自动核对内容更新状态
     if path == "api/ext/auto-guard":
