@@ -7297,7 +7297,7 @@ html.hg-lock{overflow:hidden!important}
     </div>
   </div>
   <div class="eh-alert" id="ehAlert">⚠ 数据接口或研判服务异常，请看上方红色标识定位。红色=跑不通/不实时。</div>
-  <div class="eh-sub">本板块与原平台数据<b>独立区分</b>：左栏为六平台自身数据，右栏为互补方案（云端 LLM）研判；下方保留每日五股数据分析。此层不影响原平台任何功能。</div>
+  <div class="eh-sub">本板块基于<b>本地全量镜像与本地引擎</b>：上方为六平台自身数据，下方为互补方案（本地引擎 LLM）研判及每日五股数据分析；上游原平台已彻底断开，此层不改动任何核心名单与模型。</div>
 
   <div class="eh-cols">
     <div class="eh-box">
@@ -7306,7 +7306,7 @@ html.hg-lock{overflow:hidden!important}
       <div class="eh-msg" id="ehPlatMsg"></div>
     </div>
     <div class="eh-box">
-      <div class="eh-box-t"><span class="eh-tag comp">互补方案</span> 云端 LLM 研判 · 五股 Top5<span class="eh-rt-meta" id="ehCompRt">实时状态载入中…</span></div>
+      <div class="eh-box-t"><span class="eh-tag comp">互补方案</span> 本地引擎研判 · 五股 Top5<span class="eh-rt-meta" id="ehCompRt">实时状态载入中…</span></div>
       <div id="ehCompBox"><div class="eh-loading">读取中…（首次约需 30–60 秒）</div></div>
     </div>
   </div>
@@ -7441,7 +7441,7 @@ html.hg-lock{overflow:hidden!important}
       // LLM研判灯：key失效/额度耗尽 → 红闪；生成中 → 黄；正常 → 绿
       if(j.llm_failed){
         lamp('#ehLlmHealth','#ehLlmTxt','err','研判失败 · '+esc(j.llm_error||'key失效').slice(0,22));
-        setAlert(true,'⚠ 云端 LLM 研判失败（key 失效 / 额度耗尽）：研判栏不可用，但数据接口、量化打分、回测对比均不受影响。');
+        setAlert(true,'⚠ 本地引擎研判失败（密钥失效 / 额度耗尽）：研判栏不可用，但数据接口、量化打分、回测对比均不受影响。');
       }else if(j.llm_ok){
         if(j.llm_source==='local_engine'||j.llm_source==='local_fallback'){
           lamp('#ehLlmHealth','#ehLlmTxt','ok','本地引擎 · 研判正常');
@@ -7485,7 +7485,7 @@ html.hg-lock{overflow:hidden!important}
         '<div>置信度 <b>'+esc(inf.confidence||'--')+'</b></div>'+
         '<div>涨停池 <b>'+((j.zt_pool||[]).length)+'</b> 只</div>'+
         (ffLimited
-          ? '<div title="上游当日资金流文件未产出，非 0 只">资金流Top <b>缺</b>（上游未产出）</div>'
+          ? '<div title="本地镜像当日未含资金流文件，非 0 只">资金流Top <b>缺</b>（当日镜像未含）</div>'
           : '<div>资金流Top <b>'+ffN+'</b> 只</div>')+
         '<div title="按涨停池连板数分档计数（'+esc(ladderDetail||'—')+'），非个股只数">连板梯队 <b>'+ladderN+'</b> 档</div>';
       $('#ehPlatMsg').innerHTML='情景概率：'+(scTxt||'--')+'<br>指数：'+(idx||'--');
@@ -8006,7 +8006,7 @@ html.hg-lock{overflow:hidden!important}
   var ORDER=['top5_all','top5_main','pick945','pick1315','alpha'];
   var SHORT={top5_all:'五股(全A)',top5_main:'五股(主板)',pick945:'09:45 AI选股',pick1315:'13:15 AI选股',alpha:'06 AI连板'};
   function cardsHTML(list,isRef){
-    if(!list||!list.length)return '<div class="hg-empty">暂无名单（上游未产出，不补造）</div>';
+    if(!list||!list.length)return '<div class="hg-empty">暂无名单（本地镜像未含，不补造）</div>';
     return list.map(function(c,i){
       var rk=(isRef?c.rank:(c.main_rank||c.rank||i+1))||(i+1);
       var chips='';
