@@ -394,6 +394,12 @@ def start_scheduler(cloud_get_fn=None, interval: float = 20.0) -> None:
                     ai_forecast.tick(now=now)
                 except Exception:
                     pass
+                # 06 连板选股当日本地引擎影子层：仅交易日盘中刷新，内部 60s 节流，不改核心定格
+                try:
+                    import engine.alpha_shadow as alpha_shadow
+                    alpha_shadow.tick(now=now)
+                except Exception:
+                    pass
             except Exception:
                 pass
             time.sleep(interval)

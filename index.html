@@ -1840,7 +1840,7 @@ body.learn-open #dataContractBar{visibility:hidden}
       return;
     }
     var cy=d.cycle||{}, st=d.stats||{};
-    var ver=document.getElementById('alphaVer'); if(ver)ver.textContent=(d.source?'保真源':'模型 v'+(d.model||'1.0'))+' · '+(d.date||'');
+    var ver=document.getElementById('alphaVer'); if(ver)ver.textContent=(d.source==='local_engine_shadow'?('本地引擎 · 当日影子层'):(d.source?'保真源':'模型 v'+(d.model||'1.0')))+' · '+(d.date||'');
     var cyc=document.getElementById('alphaCyc');
     if(cyc)cyc.innerHTML=
       '<div class="a-cell"><div class="k">情绪周期</div><div class="v phase">'+(cy.phase||'-')+'</div></div>'+
@@ -1850,7 +1850,9 @@ body.learn-open #dataContractBar{visibility:hidden}
       '<div class="a-cell"><div class="k">连板梯队(≥2)</div><div class="v">'+(cy.ge2!=null?cy.ge2+'只':'-')+'</div></div>';
 
     var holds=d.holds||[], hh=document.getElementById('alphaHoldHint');
-    if(hh)hh.textContent=d.source?('（'+holds.length+'只 · 当日保真候选 · 06 评分模型未产出，评分/仓位留空）'):('（'+holds.length+'只 · 高胜率收敛）');
+    if(hh)hh.textContent=d.source==='local_engine_shadow'
+      ?('（'+holds.length+'只 · 东财实时涨停池 + 透明规则候选 · 原 06 评分/仓位/概率留空）')
+      :(d.source?('（'+holds.length+'只 · 当日保真候选 · 06 评分模型未产出，评分/仓位留空）'):('（'+holds.length+'只 · 高胜率收敛）'));
     var hb=document.getElementById('alphaHolds');
     if(hb)hb.innerHTML=holds.length?holds.map(function(s){
       return '<div class="a-card hold"><div class="ch"><span class="code">'+(s.code||'')+'</span><span class="nm">'+(s.name||'')+'</span>'+
@@ -1881,13 +1883,26 @@ body.learn-open #dataContractBar{visibility:hidden}
   }
 
   window.renderAlpha=function(){
-    draw(FALL);
+    function drawFrozen(){
+      draw(FALL);
+      try{
+        fetch('data/alpha_signals.json?t='+Date.now(),{cache:'no-store'})
+          .then(function(r){return r.ok?r.json():Promise.reject()})
+          .then(function(j){if(j&&j.holds)draw(j)})
+          .catch(function(){});
+      }catch(e){}
+    }
     try{
-      fetch('data/alpha_signals.json?t='+Date.now(),{cache:'no-store'})
+      fetch('/api/ext/alpha-shadow'+(APP_SC?'?sharecode='+encodeURIComponent(APP_SC):''),{cache:'no-store'})
         .then(function(r){return r.ok?r.json():Promise.reject()})
-        .then(function(j){if(j&&j.holds)draw(j)})
-        .catch(function(){});
-    }catch(e){}
+        .then(function(j){
+          var exp=window.__alphaExpectedDay?String(window.__alphaExpectedDay()||'').replace(/-/g,''):'';
+          var sd=String(j&&j.date||'').replace(/-/g,'');
+          if(j&&j.ok&&j.holds&&(!exp||sd===exp))draw(j);
+          else drawFrozen();
+        })
+        .catch(drawFrozen);
+    }catch(e){drawFrozen()}
   };
 })();
 </script>
@@ -1968,7 +1983,7 @@ window.fetch=function(input,init){
     if(pathPart.indexOf('/api/run')===0||pathPart.indexOf('/api/status')===0
       ||pathPart.indexOf('/api/export')===0||pathPart.indexOf('/api/import')===0
       ||pathPart.indexOf('/api/ext/refresh-status')===0||pathPart.indexOf('/api/ext/auto-refresh')===0
-      ||pathPart.indexOf('/api/ext/freshness')===0||pathPart.indexOf('/api/ext/cross-check')===0||pathPart.indexOf('/api/ext/intel-brief')===0||pathPart.indexOf('/api/ext/ztpool')===0||pathPart.indexOf('/api/ext/date-gate')===0||pathPart.indexOf('/api/ext/aiboost')===0||pathPart.indexOf('/api/ext/self-heal')===0||pathPart.indexOf('/api/ext/macro')===0||pathPart.indexOf('/api/ext/data-veto')===0||pathPart.indexOf('/api/ext/market-pulse')===0||pathPart.indexOf('/api/ext/ref-group')===0||pathPart.indexOf('/api/ext/hit-gene')===0||pathPart.indexOf('/api/ext/ai-forecast')===0||pathPart.indexOf('/api/ext/event-risk')===0||pathPart.indexOf('/api/ext/all-picks')===0||pathPart.indexOf('/api/ext/auto-guard')===0||pathPart.indexOf('/api/ext/daily-verification')===0||pathPart.indexOf('/api/ext/daily-cycle')===0||pathPart.indexOf('/api/enhance/comp')===0)
+      ||pathPart.indexOf('/api/ext/freshness')===0||pathPart.indexOf('/api/ext/cross-check')===0||pathPart.indexOf('/api/ext/intel-brief')===0||pathPart.indexOf('/api/ext/ztpool')===0||pathPart.indexOf('/api/ext/date-gate')===0||pathPart.indexOf('/api/ext/aiboost')===0||pathPart.indexOf('/api/ext/self-heal')===0||pathPart.indexOf('/api/ext/macro')===0||pathPart.indexOf('/api/ext/data-veto')===0||pathPart.indexOf('/api/ext/market-pulse')===0||pathPart.indexOf('/api/ext/ref-group')===0||pathPart.indexOf('/api/ext/hit-gene')===0||pathPart.indexOf('/api/ext/ai-forecast')===0||pathPart.indexOf('/api/ext/event-risk')===0||pathPart.indexOf('/api/ext/all-picks')===0||pathPart.indexOf('/api/ext/auto-guard')===0||pathPart.indexOf('/api/ext/alpha-shadow')===0||pathPart.indexOf('/api/ext/daily-verification')===0||pathPart.indexOf('/api/ext/daily-cycle')===0||pathPart.indexOf('/api/enhance/comp')===0)
       return __nativeFetch(input,init).catch(()=>__jsonResp({data:{}}));
     if(pathPart.indexOf('/concepts')>=0)return Promise.resolve(__jsonResp({concepts:{}}));
     if(pathPart.indexOf('/minute')>=0)return Promise.resolve(__jsonResp({data:[]}));
