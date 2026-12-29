@@ -18,7 +18,7 @@ case "$ACTION" in
     echo "branch: $(git branch --show-current)"
     echo "commit: $(git log --oneline -1)"
     echo "dirty : $(git status --porcelain | wc -l) 个未提交变更"
-    echo "keys  : $(git grep -l 'xlh-' 2>/dev/null | wc -l) 个含密钥文件（必须为 0）"
+    echo "keys  : $(git grep -lE 'xlh-[a-f0-9]{40}|LLM_INFO_KEY=.{10,}' 2>/dev/null | wc -l) 个含真实密钥文件（必须为 0）"
     ;;
   push)
     [ -n "$REPO_URL" ] || { echo "[sync] 缺少 GITHUB_REPO 或 remote origin" >&2; exit 2; }
