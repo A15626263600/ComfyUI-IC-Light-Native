@@ -6,7 +6,9 @@
   - 不改动主模型、四因子、每日五股、49 份定格哈希与任何已落盘名单；
   - 输出独立文件 data/alpha_shadow.json，仅作当日研究影子层；
   - 评分 score / 建议仓位 suggested_pos / 条件上涨概率 prob 一律留空，绝不臆造；
-  - 所有候选来自东财公开涨停池当日真实数据，规则与证据逐项透明可核对。
+  - 候选来自东财公开涨停池当日真实数据；东财不可用时仅按同日降级到财联社涨停池
+    （x-quote.cls.cn，带涨停原因题材），再不可用时才回退当日镜像快照；
+    每一级均严格校验真实交易日，绝不用旧日期冒充，规则与证据逐项透明可核对。
 """
 from __future__ import annotations
 
@@ -38,6 +40,11 @@ ZT_PARAMS = {
     "sort": "fbt:asc",
 }
 HEADERS = {"User-Agent": "Mozilla/5.0", "Referer": "https://quote.eastmoney.com/"}
+# 降级备胎：财联社涨停池（与东财不同域名、不同风控面），仅最近一个交易日，含涨停原因题材
+CLS_URL = "https://x-quote.cls.cn/quote/index/up_down_analysis"
+CLS_PARAMS_BASE = {"app": "CailianpressWeb", "os": "web", "sv": "8.7.9", "way": "last_px", "rever": 1}
+CLS_TYPES = {"up": "up_pool", "broken": "up_open_pool"}
+CLS_HEADERS = {"User-Agent": "Mozilla/5.0", "Referer": "https://www.cls.cn/"}
 TZ8 = dt.timezone(dt.timedelta(hours=8))
 
 _LOCK = threading.Lock()
@@ -62,8 +69,90 @@ def _iso(now: Optional[dt.datetime] = None) -> str:
     return (now or bj_now()).astimezone(TZ8).isoformat(timespec="seconds")
 
 
+def _cls_date(rec: Dict[str, Any]) -> str:
+    return "".join(ch for ch in str(rec.get("time") or "")[:10] if ch.isdigit())
+
+
+def _cls_code(rec: Dict[str, Any]) -> str:
+    c = str(rec.get("secu_code") or "").strip().lower()
+    for pref in ("sh", "sz", "bj"):
+        if c.startswith(pref):
+            c = c[len(pref):]
+    return c
+
+
+def _fetch_cls_pool(ymd: str) -> Tuple[Optional[List[Dict[str, Any]]], str, Optional[str]]:
+    """财联社涨停池降级备胎：仅接受与 ymd 完全一致的当日数据，映射到东财兼容结构。
+
+    财联社无封单额/换手率/首封时间，这些字段保持 None（不臆造）；
+    炸板次数用「财联社炸板池」当日交集标记曾开板（zbc=1，仅标记非次数）。
+    """
+    p = dict(CLS_PARAMS_BASE, type=CLS_TYPES["up"])
+    r = requests.get(CLS_URL, params=p, headers=CLS_HEADERS, timeout=10)
+    r.raise_for_status()
+    d = r.json()
+    if not isinstance(d, dict) or d.get("code") != 200 or not isinstance(d.get("data"), list):
+        raise RuntimeError("cls_bad_response:" + str(d.get("code")))
+    raw = d["data"]
+    if not raw:
+        raise RuntimeError("cls_empty_pool")
+    dates = {_cls_date(rec) for rec in raw if isinstance(rec, dict) and _cls_date(rec)}
+    if dates != {ymd}:
+        raise RuntimeError("cls_date_mismatch:" + ",".join(sorted(dates)) or "")
+    for rec in raw:
+        if int(rec.get("num_stocks") or 0) != len(raw):
+            raise RuntimeError("cls_count_mismatch")
+    # 炸板池交集：仅用于标记「曾开板」，失败时不影响主流程
+    broken_codes: Set[str] = set()
+    try:
+        bp = dict(CLS_PARAMS_BASE, type=CLS_TYPES["broken"])
+        br = requests.get(CLS_URL, params=bp, headers=CLS_HEADERS, timeout=8)
+        br.raise_for_status()
+        bd = br.json()
+        if isinstance(bd, dict) and bd.get("code") == 200 and isinstance(bd.get("data"), list):
+            for rec in bd["data"]:
+                if isinstance(rec, dict) and _cls_date(rec) == ymd:
+                    broken_codes.add(_cls_code(rec))
+    except Exception:
+        pass
+
+    pool: List[Dict[str, Any]] = []
+    for rec in raw:
+        if not isinstance(rec, dict):
+            continue
+        c = _cls_code(rec)
+        if len(c) != 6 or not c.isdigit():
+            continue
+        reason = str(rec.get("up_reason") or "").strip()
+        theme = reason.split("|", 1)[0].strip() if reason else ""
+        boards = [str(b.get("secu_name") or "").strip() for b in (rec.get("plate") or []) if isinstance(b, dict)]
+        boards = [b for b in boards if b]
+        try:
+            px = float(rec.get("last_px"))
+            p_milli = int(round(px * 1000))
+        except (TypeError, ValueError):
+            p_milli = None
+        pool.append({
+            "c": c,
+            "n": str(rec.get("secu_name") or "").strip(),
+            "lbc": int(rec.get("limit_up_days") or 1),
+            "zbc": 1 if c in broken_codes else 0,
+            "fund": None,       # 财联社无封单额，不臆造
+            "hs": None,         # 财联社无换手率，不臆造
+            "fbt": None,        # 财联社无首封时间，不臆造
+            "hybk": theme or (boards[0] if boards else "-"),
+            "ltsz": None,
+            "p": p_milli,
+            "_cls_reason": reason[:40],
+            "_cls_zbc_flag": True,
+        })
+    if not pool:
+        raise RuntimeError("cls_empty_mapped_pool")
+    return pool, "cls_up_pool_fallback", None
+
+
 def _fetch_ztpool(ymd: str) -> Tuple[Optional[List[Dict[str, Any]]], str, Optional[str]]:
-    """东财公开涨停池实时数据；失败时仅回退当日镜像快照，绝不用旧日期冒充。"""
+    """东财公开涨停池实时数据 → 财联社当日涨停池 → 当日镜像快照；绝不用旧日期冒充。"""
     p = dict(ZT_PARAMS, date=ymd)
     try:
         r = requests.get(ZT_URL, params=p, headers=HEADERS, timeout=10)
@@ -74,9 +163,18 @@ def _fetch_ztpool(ymd: str) -> Tuple[Optional[List[Dict[str, Any]]], str, Option
         pool = data.get("pool") or []
         if qd == ymd and isinstance(pool, list) and pool:
             return pool, "eastmoney_ztpool_realtime", None
-        return None, "", "qdate_mismatch"
+        err = "qdate_mismatch"
     except Exception as e:
         err = "%s: %s" % (type(e).__name__, str(e)[:120])
+
+    # 降级 1：财联社涨停池（独立域名/风控面，严格校验当日日期）
+    try:
+        pool, src, _ = _fetch_cls_pool(ymd)
+        return pool, src, "eastmoney_unavailable:" + err
+    except Exception as e:
+        err += "; cls_fallback_failed:" + "%s: %s" % (type(e).__name__, str(e)[:120])
+
+    # 降级 2：仅回退当日东财镜像快照
     snap = _read_json(ZT_MIRROR)
     if snap:
         qd = str((snap.get("data") or {}).get("qdate") or "")
@@ -131,11 +229,17 @@ def _rank(p: Dict[str, Any], hits: Set[str], risk: Set[str]) -> Tuple[float, Dic
     c = str(p.get("c"))
     lbc = int(p.get("lbc") or 1)
     zbc = int(p.get("zbc") or 0)
-    fund_yi = float(p.get("fund") or 0) / 1e8
-    hs = float(p.get("hs") or 0)
+    is_cls = bool(p.get("_cls_zbc_flag"))
+    fund_yi = float(p.get("fund")) / 1e8 if p.get("fund") is not None else None
+    hs = float(p.get("hs")) if p.get("hs") is not None else None
     fbt = int(p.get("fbt") or 0)
     s = 0.0
-    fac: Dict[str, Any] = {"连板": lbc, "炸板": zbc, "封单亿": round(fund_yi, 2), "换手%": round(hs, 1)}
+    fac: Dict[str, Any] = {
+        "连板": lbc,
+        "炸板": zbc,
+        "封单亿": round(fund_yi, 2) if fund_yi is not None else "无源",
+        "换手%": round(hs, 1) if hs is not None else "无源",
+    }
     reasons: List[str] = []
 
     if lbc >= 3:
@@ -147,24 +251,33 @@ def _rank(p: Dict[str, Any], hits: Set[str], risk: Set[str]) -> Tuple[float, Dic
     else:
         s += 0.8
         reasons.append("首板")
-    if zbc == 0:
+    if is_cls:
+        # 财联社无炸板次数，不能把「无记录」当作「零炸板」加分
+        if zbc > 0:
+            s -= 0.6
+            reasons.append("曾开板(财联社炸板池)")
+        else:
+            reasons.append("炸板次数无源")
+    elif zbc == 0:
         s += 1.5
         reasons.append("零炸板")
     else:
         s -= min(2.0, 0.6 * zbc)
         reasons.append("炸板%d次" % zbc)
-    if fund_yi >= 1.0:
-        s += 1.2
-        reasons.append("封单%.2f亿" % fund_yi)
-    elif fund_yi >= 0.3:
-        s += 0.6
-        reasons.append("封单%.2f亿" % fund_yi)
-    if 4 <= hs <= 22:
-        s += 0.6
-        reasons.append("换手%.1f%%适中" % hs)
-    elif hs > 30:
-        s -= 0.5
-        reasons.append("换手%.1f%%偏高" % hs)
+    if fund_yi is not None:
+        if fund_yi >= 1.0:
+            s += 1.2
+            reasons.append("封单%.2f亿" % fund_yi)
+        elif fund_yi >= 0.3:
+            s += 0.6
+            reasons.append("封单%.2f亿" % fund_yi)
+    if hs is not None:
+        if 4 <= hs <= 22:
+            s += 0.6
+            reasons.append("换手%.1f%%适中" % hs)
+        elif hs > 30:
+            s -= 0.5
+            reasons.append("换手%.1f%%偏高" % hs)
     if fbt and fbt <= 100000:
         s += 0.4
         reasons.append("早盘封板")
@@ -174,6 +287,8 @@ def _rank(p: Dict[str, Any], hits: Set[str], risk: Set[str]) -> Tuple[float, Dic
     if c in risk:
         s -= 1.5
         reasons.append("08事件判读高风险")
+    if p.get("_cls_reason"):
+        fac["财联社题材"] = str(p["_cls_reason"])[:28]
     fac["规则分(仅排序)"] = round(s, 2)
     return s, fac, reasons
 
@@ -202,8 +317,8 @@ def _cycle(pool: List[Dict[str, Any]], src: str, fetched_at: Optional[str]) -> D
         "max_board": max_board,
         "ge2": ge2,
         "break_rate": br,
-        "note": "涨停家数/最高连板/连板梯队/曾开板占比来自东财当日涨停池真实统计（%s，%s）；情绪周期为透明规则分级，建议总仓位无真实来源留空" % (
-            src, str(fetched_at or _iso())[:19]),
+        "note": "涨停家数/最高连板/连板梯队/曾开板占比来自%s当日涨停池真实统计（%s，%s）；情绪周期为透明规则分级，建议总仓位无真实来源留空" % (
+            "财联社" if src.startswith("cls_") else "东财", src, str(fetched_at or _iso())[:19]),
     }
 
 
