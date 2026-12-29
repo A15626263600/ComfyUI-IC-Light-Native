@@ -81,9 +81,11 @@ def run_session(session: str, now: Optional[dt.datetime] = None, force: bool = F
         from playwright.sync_api import sync_playwright
         url = BASE_URL + "/?sharecode=" + SHARECODE
         with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True, executable_path="/usr/bin/chromium",
-                args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
+            kw = {"headless": True,
+                  "args": ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]}
+            if os.path.isfile("/usr/bin/chromium"):
+                kw["executable_path"] = "/usr/bin/chromium"
+            browser = p.chromium.launch(**kw)
             try:
                 pg = browser.new_page()
                 pg.goto(url, wait_until="load", timeout=45000)
