@@ -629,7 +629,7 @@ def _out_path(day: str, model: str) -> Path:
 def run(day: Optional[str] = None, model: Optional[str] = None, force: bool = False,
         now: Optional[_dt.datetime] = None) -> Dict[str, Any]:
     """生成（或复用）指定数据日的 AI 研判影子结果。"""
-    d = normalize_day(day) or _data_day(now)
+    d = normalize_day(day) or latest_candidate_day() or _data_day(now)
     if not d:
         return {"ok": False, "error": "bad_date"}
     model = (model or DEFAULT_MODEL).strip()
@@ -746,7 +746,10 @@ def run(day: Optional[str] = None, model: Optional[str] = None, force: bool = Fa
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     aio.atomic_write_json(str(out_path), doc, indent=2)
     if model == DEFAULT_MODEL:
-        aio.atomic_write_json(str(LATEST), doc, indent=2)
+        _prev = _readj(LATEST) or {}
+        _prev_d = normalize_day(_prev.get("date"))
+        if not _prev_d or d >= _prev_d:
+            aio.atomic_write_json(str(LATEST), doc, indent=2)
     return doc
 
 
@@ -892,7 +895,7 @@ def _validate_market_check(parsed: Optional[Dict[str, Any]]) -> Dict[str, Any]:
 def run_advanced(day: Optional[str] = None, force: bool = False,
                  now: Optional[_dt.datetime] = None) -> Dict[str, Any]:
     """高级复核（仅手动触发）：用备用密钥下的 kimi-k3 对主研判里最关键的 ≤3 只候选做二次复核。"""
-    d = normalize_day(day) or _data_day(now)
+    d = normalize_day(day) or latest_candidate_day() or _data_day(now)
     if not d:
         return {"ok": False, "error": "bad_date"}
     base = load(d) or {}
@@ -1006,7 +1009,7 @@ def run_advanced(day: Optional[str] = None, force: bool = False,
 
 
 def load_advanced(day: Optional[str] = None) -> Optional[Dict[str, Any]]:
-    d = normalize_day(day) if day is not None else _data_day()
+    d = normalize_day(day) if day is not None else (latest_candidate_day() or _data_day())
     if not d:
         return None
     return _readj(_adv_path(d))

@@ -1,9 +1,9 @@
 {
   "schema": "ai_forecast/v1",
   "ok": true,
-  "date": "2026-12-24",
-  "target_date": "2026-12-25",
-  "generated_at": "2026-12-29T11:29:39+08:00",
+  "date": "2026-12-29",
+  "target_date": "2026-12-30",
+  "generated_at": "2026-12-29T10:41:28+08:00",
   "model": "DeepSeek-V4.1-Flash 小力孩AI",
   "model_planned": "DeepSeek-V4.1-Flash 小力孩AI",
   "key_role": "env:LLM_INFO_KEY",
@@ -12,139 +12,131 @@
   "mode": "shadow",
   "note": "AI 研判为影子层：不参与主组/主模型/命中规律，不构成任何证券投资建议；仅基于输入结构化数据的短线强弱研判。",
   "market": {
-    "date": "2026-12-24",
-    "cycle": {
-      "phase": "发酵",
-      "limitup_count": 52,
-      "max_board": 6,
-      "ge2_count": 12,
-      "note": "zzshare 当日涨停池透明规则统计（涨停家数/最高连板/连板家数）"
-    },
-    "web_hot": [
-      {
-        "name": "汽车零部",
-        "heat": 100.0,
-        "tier": "主线"
-      },
-      {
-        "name": "通用设备",
-        "heat": 100.0,
-        "tier": "主线"
-      },
-      {
-        "name": "通信设备",
-        "heat": 46,
-        "tier": "主线"
-      },
-      {
-        "name": "专用设备",
-        "heat": 38,
-        "tier": "主线"
-      },
-      {
-        "name": "医疗服务",
-        "heat": 38,
-        "tier": "主线"
-      },
-      {
-        "name": "软件开发",
-        "heat": 28,
-        "tier": "分化"
-      }
-    ]
+    "date": "2026-12-29",
+    "cycle": null,
+    "web_hot": null
   },
   "candidates": [
     {
-      "code": "000700",
-      "name": "模塑科技",
+      "code": "003029",
+      "name": "吉大正元",
       "groups": [
-        "06 连板持仓"
+        "05 09:45 AI选股"
       ],
-      "theme": "机器人概念",
+      "bucket": "趋势股",
+      "prob_pct": 45.17
+    },
+    {
+      "code": "002439",
+      "name": "启明星辰",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
       "bucket": "首板",
-      "prob_pct": 65.74,
-      "board_height": 1,
-      "turnover_pct": 11.91,
-      "main_fund_wan": 28159.3
+      "prob_pct": 66.83
     },
     {
-      "code": "603122",
-      "name": "合富中国",
+      "code": "603169",
+      "name": "兰石重装",
       "groups": [
-        "06 连板持仓"
+        "05 09:45 AI选股"
       ],
-      "theme": "医药",
       "bucket": "二板",
-      "prob_pct": 47.53,
-      "board_height": 2,
-      "turnover_pct": 16.47,
-      "main_fund_wan": 10183.1
+      "prob_pct": 50.81
     },
     {
-      "code": "002101",
-      "name": "广东鸿图",
+      "code": "002212",
+      "name": "天融信",
       "groups": [
-        "06 连板持仓"
+        "05 09:45 AI选股"
       ],
-      "theme": "机器人概念",
-      "bucket": "三板",
-      "prob_pct": 45.13,
-      "board_height": 3,
-      "turnover_pct": 11.54,
-      "main_fund_wan": 26427.1
+      "bucket": "四板",
+      "prob_pct": 44.86
+    },
+    {
+      "code": "002583",
+      "name": "海能达",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "板块龙头",
+      "prob_pct": 65.73
     }
   ],
   "market_view": {
-    "sentiment": "偏暖",
-    "confidence": 0.55,
-    "summary": "发酵期涨停52家、最高6板、连板12家，汽车零部与通用设备热度居前，情绪尚可但分化已现"
+    "sentiment": "neutral",
+    "confidence": 0.4,
+    "summary": "市场周期与热度数据缺失，仅依据候选结构研判，整体偏谨慎。"
   },
   "items": [
     {
-      "code": "000700",
-      "name": "模塑科技",
+      "code": "003029",
+      "name": "吉大正元",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.35,
+      "reasons": [
+        "趋势股桶，prob_pct 45.17 偏低"
+      ],
+      "risks": [
+        "缺乏题材与周期数据支撑"
+      ]
+    },
+    {
+      "code": "002439",
+      "name": "启明星辰",
       "stance": "bullish",
       "stance_label": "偏强",
       "confidence": 0.6,
       "reasons": [
-        "首板条件上涨概率65.7%，主力净额2.82亿居候选首位",
-        "机器人概念叠加汽车零部主线热度100"
+        "首板桶，prob_pct 66.83 为候选最高"
       ],
       "risks": [
-        "换手11.9%偏高，首板封板稳定性待验证"
+        "首板次日分歧可能加大"
       ]
     },
     {
-      "code": "603122",
-      "name": "合富中国",
+      "code": "603169",
+      "name": "兰石重装",
       "stance": "neutral",
       "stance_label": "中性",
       "confidence": 0.45,
       "reasons": [
-        "二板条件概率47.5%，模型置信度仅28%",
-        "主力净额1.02亿，换手16.5%偏高"
+        "二板桶，prob_pct 50.81 居中"
       ],
       "risks": [
-        "医药非当日热度主线，连板晋级不确定"
+        "连板高度有限，接力不确定"
       ]
     },
     {
-      "code": "002101",
-      "name": "广东鸿图",
-      "stance": "neutral",
-      "stance_label": "中性",
-      "confidence": 0.42,
+      "code": "002212",
+      "name": "天融信",
+      "stance": "bearish",
+      "stance_label": "偏弱",
+      "confidence": 0.5,
       "reasons": [
-        "三板条件概率45.1%，模型置信度28%",
-        "主力净额2.64亿，封单强度为参考项"
+        "四板桶，prob_pct 44.86 偏低"
       ],
       "risks": [
-        "三板高度下晋级压力大，换手11.5%"
+        "高位连板回撤风险较大"
+      ]
+    },
+    {
+      "code": "002583",
+      "name": "海能达",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.58,
+      "reasons": [
+        "板块龙头桶，prob_pct 65.73 较高"
+      ],
+      "risks": [
+        "龙头溢价依赖板块延续"
       ]
     }
   ],
   "quality": {
-    "valid_count": 3,
+    "valid_count": 5,
     "coverage": 1.0,
     "missing_count": 0,
     "missing_codes": [],
@@ -153,25 +145,25 @@
   },
   "cost": {
     "billed_credits": 0.0,
-    "prompt_tokens": 822,
-    "completion_tokens": 262,
-    "total_tokens": 1084,
+    "prompt_tokens": 558,
+    "completion_tokens": 308,
+    "total_tokens": 866,
     "reasoning_tokens": 0,
     "cached_tokens": 0,
-    "sec": 3.31,
+    "sec": 3.11,
     "attempts": 1,
     "budget_credits": 5.0,
     "spent_today": 0.0
   },
   "cache": {
     "hit": false,
-    "input_sig": "c1b5362377e9ee93b55d"
+    "input_sig": "fc71bc0d9aa05f924259"
   },
-  "input_sig": "c1b5362377e9ee93b55d",
+  "input_sig": "fc71bc0d9aa05f924259",
   "prompt_stats": {
-    "chars": 1301,
-    "n_candidates": 3,
-    "n_fields": 33
+    "chars": 723,
+    "n_candidates": 5,
+    "n_fields": 55
   },
   "source": "local_llm_shadow"
 }
