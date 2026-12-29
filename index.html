@@ -1893,7 +1893,8 @@ body.learn-open #dataContractBar{visibility:hidden}
       }catch(e){}
     }
     try{
-      fetch('/api/ext/alpha-shadow'+(APP_SC?'?sharecode='+encodeURIComponent(APP_SC):''),{cache:'no-store'})
+      var _asc=(new URLSearchParams(location.search)).get('sharecode')||'';
+      fetch('/api/ext/alpha-shadow'+(_asc?'?sharecode='+encodeURIComponent(_asc):''),{cache:'no-store'})
         .then(function(r){return r.ok?r.json():Promise.reject()})
         .then(function(j){
           var exp=window.__alphaExpectedDay?String(window.__alphaExpectedDay()||'').replace(/-/g,''):'';
