@@ -979,7 +979,16 @@ body.learn-open #dataContractBar{visibility:hidden}
 #simDockPanel .sim-code em{font-style:normal;color:#94a3b8;margin-left:4px;font-size:10px}
 #simDockPanel .sim-code i.sim-pf{font-style:normal;font-size:8.5px;color:#9db4ff;background:rgba(124,156,255,.12);border:1px solid rgba(124,156,255,.28);border-radius:4px;padding:0 3px;margin-left:4px;vertical-align:1px;letter-spacing:.2px}
 .sim-jump-hi{outline:2px solid #f2b65c!important;outline-offset:2px;box-shadow:0 0 0 5px rgba(242,182,92,.18)!important;border-radius:8px}
-#simDockPanel .sim-foot{margin-top:9px;font-size:10px;line-height:1.5;color:#94a3b8;border-top:1px solid rgba(148,163,184,.18);padding-top:7px}
+#simDockPanel .simFootWrap{margin-top:9px;border-top:1px solid rgba(148,163,184,.18);padding-top:7px}
+#simDockPanel .sim-strat-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;background:none;border:0;color:#ffd9a8;font-size:10.5px;font-weight:700;cursor:pointer;text-align:left}
+#simDockPanel .sim-strat-btn i{font-style:normal;font-size:9.5px;color:#94a3b8;font-weight:500}
+#simDockPanel .sim-strat-body{display:none;margin-top:6px}
+#simDockPanel .sim-strat-body.open{display:block}
+#simDockPanel .sim-strat-row{padding:5px 6px;border-radius:6px;cursor:pointer;font-size:10px;line-height:1.5;color:#cbd5e1;background:rgba(148,163,184,.06);margin-bottom:4px}
+#simDockPanel .sim-strat-row:hover{background:rgba(124,156,255,.14)}
+#simDockPanel .sim-strat-row b{color:#9db4ff;margin-right:5px}
+#simDockPanel .sim-strat-row span{color:#94a3b8;display:block}
+#simDockPanel .sim-foot{margin-top:7px;font-size:10px;line-height:1.5;color:#94a3b8}
 @media(max-width:720px){#simDock{right:8px;bottom:8px}#simDockBtn{font-size:11px;padding:7px 10px}}
 </style>
 </head>
@@ -1568,7 +1577,7 @@ body.learn-open #dataContractBar{visibility:hidden}
     <span class="sb-right">跨平台真实选股去重汇总 · 共识排序 · 风险提示 · 不改名单与模型</span></div>
   <div class="ap-wrap">
     <div class="ap-top"><div class="no">07</div>
-      <div><h2>全平台选 · 跨平台共识汇总</h2><div class="sub">只读聚合各平台真实已落盘选股，按代码去重、按跨平台共识排序，附概念与 08 风险提示</div></div>
+      <div><h2>全平台选 · 跨平台共识汇总</h2><div class="sub">只读聚合各平台真实已落盘选股，按代码去重、按跨平台共识排序，附概念与 06 风险提示</div></div>
       <span class="ap-mode" id="apMode">汇总中…</span>
       <div class="ap-actions"><button class="ap-btn" id="apRefresh" type="button">↻ 刷新汇总</button></div></div>
     <div class="ap-sum" id="apSum"></div>
@@ -1577,7 +1586,7 @@ body.learn-open #dataContractBar{visibility:hidden}
     <div class="ap-list" id="apList"></div>
     <div class="ap-note">
       说明：本板块只做**只读汇总**，股票全部来自各平台真实已落盘名单（每日五股 Top5、参考组五股、AI 命中规律参考组、09:45 / 13:15 两场次、06 连板持仓/观察、AI 预测候选），按代码去重并逐只标注来源平台与来源日期，非当日定格如实标出，不补造名单与评分。<br>
-      · 共识数 = 同一只股票被几个独立来源选中；风险等级与提示沿用 08 事件判读结果，实时涨跌沿用腾讯行情（红涨绿跌）。<br>
+      · 共识数 = 同一只股票被几个独立来源选中；风险等级与提示沿用 06 事件判读结果，实时涨跌沿用腾讯行情（红涨绿跌）。<br>
       · 不改动主模型、四因子、每日五股、09:45 盘前精选与任何选股名单；仅为观察参考，不构成投资建议。
     </div>
   </div>
@@ -5471,7 +5480,7 @@ function renderLowDig(){
   }).join('');
 }
 
-/* ---------- 08 事件判读 · 全平台风险提示 ---------- */
+/* ---------- 06 事件判读 · 全平台风险提示 ---------- */
 let evLoading=false;
 async function renderEventRisk(force){
   const sum=$('#evSum'),view=$('#evView'),evBox=$('#evEvents'),rkBox=$('#evRisks');
@@ -5624,12 +5633,12 @@ function paintAllPicks(){
   const multi=stocks.filter(x=>(x.source_count||0)>=2).length;
   const high=stocks.filter(x=>x.risk_level==='high').length;
   const kpi=[['全平台选股',stocks.length+' 只','代码去重'],['多平台共识',multi+' 只','≥2 个来源'],
-    ['来源类别',sources.length+' 类','真实已落盘'],['高风险提示',high+' 只','沿用 08 判读']];
+    ['来源类别',sources.length+' 类','真实已落盘'],['高风险提示',high+' 只','沿用 06 判读']];
   sum.innerHTML=kpi.map(([l,v,s])=>'<div class="ap-kpi"><b>'+esc(v)+'</b><span>'+esc(l)+' · '+esc(s)+'</span></div>').join('');
   $('#apMode').textContent='✦ 只读汇总 · '+(d.risk_mode==='llm'?'AI 风险判读':'本地规则风险');
   const srcLine=sources.map(s=>esc(s.source)+' '+esc(s.n)+'只'+(s.date?'('+esc(s.date)+')':'')).join(' · ');
   view.innerHTML='<b>全平台选股汇总</b>：共 '+stocks.length+' 只去重股票，来自 '+sources.length+' 类真实已落盘名单；'
-    +'按跨平台共识数排序，逐只标注来源日期与 08 风险提示 <span style="color:var(--muted)">｜生成 '+esc(String(d.generated_at||'').slice(5,16).replace('T',' '))+'</span>'
+    +'按跨平台共识数排序，逐只标注来源日期与 06 风险提示 <span style="color:var(--muted)">｜生成 '+esc(String(d.generated_at||'').slice(5,16).replace('T',' '))+'</span>'
     +'<div style="color:var(--muted);margin-top:4px;font-size:10.5px">'+srcLine+'</div>';
   const names=Object.keys(sc).sort((a,b)=>(sc[b]||0)-(sc[a]||0));
   filters.innerHTML=['全部',...names].map(n=>'<button class="ap-chip'+((state.apFilter||'全部')===n?' on':'')+'" data-src="'+esc(n)+'" type="button">'+esc(n)+(n==='全部'?' '+stocks.length:' '+sc[n])+'</button>').join('');
@@ -8640,13 +8649,38 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
   function initUI(){
     if(document.getElementById('simDock'))return;
     var dock=document.createElement('div');dock.id='simDock';
+    var STRATS=[
+      ['03','picks','03 AI 选股 · 09:45 / 13:15 双时段','09:45 趋势/首板/2–6连板/龙头各 1 只，13:15 首板与 2–6 连板按后验上涨概率取 1 只，剔一字板 → 今日买入'],
+      ['00','war','00 连板作战台 · 每日五股 / AI 预测','每日五股按 0.65×基因命中+0.35×四因子从 8 选 5（主组原选保底 2），AI 明日预测为次日候选 → 今日定格 / 明日买入'],
+      ['04','alpha','04 AI连板选股 · 高胜率持仓/观察','确定性四层叠加，每日最多 3 只、同板块≤2 只，隔天验证与自优化 → 持仓今日买入 / 观察池明日买入'],
+      ['06','event','06 事件判读 · 高风险提示','真实市场事件逐只判读高风险等级 → 明日卖出；核心名单不降级，仅附 ⚠ 风险提示'],
+      ['02','quant','02 AI 量化交易 · 全股评分 / 形态','五套策略适配 + 全 A 推荐评分；四因子综合分前 0.5% → 明日买入，日K高乖离加速段排除与大跌走弱 → 明日卖出'],
+      ['01·05·07','allpicks','01 主线 / 05 低位 / 07 全平台选','实时概念热度、低位潜伏与跨平台只读汇总；个股同样逐只标注，标签依据按上述当日落盘来源映射']
+    ];
     dock.innerHTML='<div id="simDockPanel"><div class="sim-h"><b>AI 模拟交易状态</b><span>三动作 · 四状态</span></div>'
       +'<div class="sim-stats" id="simDockStats"></div><div id="simDockList"></div>'
-      +'<div class="sim-foot" id="simDockFoot"></div></div>'
+      +'<div class="simFootWrap"><button class="sim-strat-btn" id="simStratBtn" type="button">对应板块选股策略 <i>展开查看 ▾</i></button>'
+      +'<div class="sim-strat-body" id="simStratBody">'+STRATS.map(function(r){
+          return '<div class="sim-strat-row" data-pf="'+r[1]+'" title="点击切换到 '+esc(r[2])+'"><b>'+esc(r[0])+'</b>'+esc(r[2])+'<span>'+esc(r[3])+'</span></div>';
+        }).join('')+'</div>'
+      +'<div class="sim-foot" id="simDockFoot"></div></div></div>'
       +'<button id="simDockBtn" type="button" title="查看今日/明日重点观察与全平台模拟交易状态"><i class="sim-dot"></i>AI 模拟 · 载入中</button>';
     document.body.appendChild(dock);
     var btn=document.getElementById('simDockBtn'),panel=document.getElementById('simDockPanel');
     btn.addEventListener('click',function(){panel.classList.toggle('open');});
+    var sb=document.getElementById('simStratBtn'),sbody=document.getElementById('simStratBody');
+    if(sb&&sbody){
+      sb.addEventListener('click',function(){
+        var op=sbody.classList.toggle('open');
+        sb.innerHTML='对应板块选股策略 <i>'+(op?'收起 ▴':'展开查看 ▾')+'</i>';
+      });
+      sbody.addEventListener('click',function(e){
+        var row=e.target.closest('[data-pf]');if(!row)return;
+        var p=document.querySelector('.pb-item[data-pf="'+row.getAttribute('data-pf')+'"]');
+        if(p)p.click();
+        panel.classList.remove('open');
+      });
+    }
     function hint(msg){
       var t=document.getElementById('toast');if(!t)return;
       t.textContent=msg;t.classList.add('show');
