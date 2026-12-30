@@ -1,11 +1,11 @@
 {
   "schema": "ref_group_backup/v1",
   "file": "ref_group_log.json",
-  "sha256": "ee46f4f6e2313ad040e62da32de6a7608d644f31b6b54b878ff794ba52feb25c",
-  "size": 854853,
-  "updated_at": "2026-12-30T21:29:12+08:00",
-  "backed_up_at": "2026-12-30T21:29:12+08:00",
-  "entries": 12,
+  "sha256": "1f25906997ec94b733b6009d0d5090f9af81ed8f3026632d84ba74351ee2a9ea",
+  "size": 1083141,
+  "updated_at": "2026-12-30T21:38:59+08:00",
+  "backed_up_at": "2026-12-30T21:39:04+08:00",
+  "entries": 14,
   "rule_version": "ref-2026-12-23-gene8b",
   "copies": [
     "snapshot/data/ref_group_log.json",
