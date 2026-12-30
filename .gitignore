@@ -15,6 +15,7 @@ data/alpha_shadow.json
 data/open_check.json
 data/pattern_scan.json
 data/ai_sim_tags.json
+data/ai_sim_plan.json
 data/enhance_comp_llm.json
 data/enhance_comp_llm_fail.json
 data/cloud_lastgood/

@@ -1694,10 +1694,10 @@ def gateway(path):
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
 
-    # 2e-九）全平台个股 AI 模拟交易状态标签（三动作四状态 · 当日硬校验 · 旁路不进选池）
+    # 2e-九）全平台个股 AI 自定义「最佳交易时机」标签（AI 动态标签集 · 当日硬校验 · 旁路不进选池）
     if path == "api/ext/ai-sim-tags":
         import engine.ai_sim_tag as ai_sim_tag
-        # 每次请求按上游签名与判定阶段同步核验；任一变化立即重建，禁止旧判断外泄
+        # 每次请求按上游签名与判定阶段同步核验；任一变化触发 AI 重算，禁止旧判断外泄
         ai_sim_tag.tick(force=_flag("refresh", "force"))
         body = dict(ai_sim_tag.load(now=bj_now()) or {})
         bd = str(body.get("date") or "").replace("-", "")
@@ -1705,17 +1705,18 @@ def gateway(path):
                 or (bd and bd != phase["data_date"].replace("-", "")):
             body["stale"] = True
             body["tags"] = {}
+            body["groups"] = []
             body["focus_today"] = []
             body["focus_tomorrow"] = []
             body["avoid_tomorrow"] = []
             body["session"] = ai_sim_tag._session(bj_now())
             body["context"] = ai_sim_tag._context(
                 bj_now(), phase["data_date"], body["session"], 0)
-            body["context"]["headline"] = (phase["label"] + " · 当日模拟判断未就绪或已过期，"
-                                          "已清空旧标签，待上游同步后自动重建")
+            body["context"]["headline"] = (phase["label"] + " · AI 最佳交易时机未就绪或已过期，"
+                                          "已清空旧标签，待 AI 与上游同步后自动重建")
             body["_veto"] = {"stale": True, "status": "stale", "date": body.get("date"),
                              "expected": phase["data_date"],
-                             "reason": "模拟交易标签非当日或开休盘语境不符，禁止旧状态当当日结论"}
+                             "reason": "AI 最佳交易时机标签非当日或开休盘语境不符，禁止旧判断当当日结论"}
         body["ok"] = True
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
@@ -2164,7 +2165,7 @@ def _render_index_html(html: str, phase: Dict[str, Any]) -> str:
         inline += ("<script>window.__AI_FORECAST__=" +
                    json.dumps(af, ensure_ascii=False).replace("</", "<\\/") + ";</script>")
     html = html.replace("</head>", inline + "\n</head>", 1)
-    html = html.replace("</body>", '<script src="/data_contract.js?v=20261229-v46"></script>\n</body>', 1)
+    html = html.replace("</body>", '<script src="/data_contract.js?v=20261230-v47"></script>\n</body>', 1)
     return html
 
 
