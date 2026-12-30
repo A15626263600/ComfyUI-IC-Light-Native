@@ -1454,6 +1454,73 @@ def open_check_rerun():
     return json_response(res)
 
 
+_DUE_KICK_STATE: Dict[str, Any] = {"at": 0.0, "day": "", "res": None}
+
+
+@app.route("/api/ext/due-kick", methods=["GET", "POST"])
+def due_kick():
+    """过点任务打开即更新：打开页面 / 切回前台时立即复核并刷新，幂等 + 5s 冷却。
+
+    仅触发真实核查、当日核验重算与 09:45/13:15 缺失场次补跑；
+    20:10 收盘入选属上游产出，未回传一律如实标注，绝不补造名单与概率。
+    清数据缓存后页面当次 fetch 即可拿到最新回传，无需等待 60s 轮询。
+    """
+    import engine.auto_rerun as auto_rerun
+    import engine.ai_sim_tag as ai_sim_tag
+    import engine.open_check as open_check_mod
+    import engine.platform_contract as platform_contract
+
+    ph = market_phase()
+    now = open_check_mod.bj_now()
+    day = now.date().isoformat()
+    hm = now.hour * 60 + now.minute
+    t = time.time()
+    st = _DUE_KICK_STATE
+    fast = _flag("fast", "fast")
+    if (st["day"] == day and st["res"] is not None
+            and t - st["at"] < 5.0 and bool(st.get("fast")) == bool(fast)):
+        hit = dict(st["res"])
+        hit["cache"] = "hit"
+        return json_response(hit)
+
+    kicked = []
+    if not fast:
+        try:
+            daily_cycle.run(phase=ph, cloud_get_fn=cloud_get_plain, force=True)
+            kicked.append("daily_verification")
+        except Exception as e:  # noqa: BLE001
+            kicked.append("daily_verification:error:" + type(e).__name__)
+        try:
+            rr = auto_rerun.tick(now=now)
+            kicked.append("auto_rerun:" + str(rr.get("status")))
+        except Exception as e:  # noqa: BLE001
+            kicked.append("auto_rerun:error:" + type(e).__name__)
+        try:
+            ai_sim_tag.tick(now=now)
+            kicked.append("ai_sim_tags")
+        except Exception as e:  # noqa: BLE001
+            kicked.append("ai_sim_tags:error:" + type(e).__name__)
+    else:
+        kicked.append("light_check")
+    opt.cache_clear()
+    rep = platform_contract.report(ph, now=now)
+    oc = open_check_mod.check(now)
+    due_pending = [r["no"] + ":" + s["key"]
+                   for r in rep["platforms"] for s in r.get("subs", [])
+                   if s.get("status") in ("pending", "not_due")]
+    res = {
+        "ok": True, "checked_at": now.isoformat(timespec="seconds"),
+        "phase": ph.get("id"), "data_date": ph.get("data_date"), "hm": hm,
+        "kicked": kicked, "due_pending": due_pending,
+        "platforms_ready": (rep.get("summary") or {}).get("ready"),
+        "platforms_total": (rep.get("summary") or {}).get("total"),
+        "open_check_stale": oc.get("stale") or [],
+        "cross_platform_blocking": oc.get("cross_platform_blocking", 0),
+    }
+    st.update({"at": t, "day": day, "fast": bool(fast), "res": res})
+    return json_response(res)
+
+
 @app.route("/", defaults={"path": "index.html"})
 @app.route("/<path:path>")
 def gateway(path):

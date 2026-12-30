@@ -1993,7 +1993,7 @@ window.fetch=function(input,init){
     if(pathPart.indexOf('/api/run')===0||pathPart.indexOf('/api/status')===0
       ||pathPart.indexOf('/api/export')===0||pathPart.indexOf('/api/import')===0
       ||pathPart.indexOf('/api/ext/refresh-status')===0||pathPart.indexOf('/api/ext/auto-refresh')===0
-      ||pathPart.indexOf('/api/ext/freshness')===0||pathPart.indexOf('/api/ext/cross-check')===0||pathPart.indexOf('/api/ext/intel-brief')===0||pathPart.indexOf('/api/ext/ztpool')===0||pathPart.indexOf('/api/ext/date-gate')===0||pathPart.indexOf('/api/ext/aiboost')===0||pathPart.indexOf('/api/ext/self-heal')===0||pathPart.indexOf('/api/ext/macro')===0||pathPart.indexOf('/api/ext/data-veto')===0||pathPart.indexOf('/api/ext/market-pulse')===0||pathPart.indexOf('/api/ext/ref-group')===0||pathPart.indexOf('/api/ext/hit-gene')===0||pathPart.indexOf('/api/ext/ai-forecast')===0||pathPart.indexOf('/api/ext/event-risk')===0||pathPart.indexOf('/api/ext/all-picks')===0||pathPart.indexOf('/api/ext/auto-guard')===0||pathPart.indexOf('/api/ext/alpha-shadow')===0||pathPart.indexOf('/api/ext/ai-sim-tags')===0||pathPart.indexOf('/api/ext/platform-contract')===0||pathPart.indexOf('/api/ext/daily-verification')===0||pathPart.indexOf('/api/ext/daily-cycle')===0||pathPart.indexOf('/api/enhance/comp')===0)
+      ||pathPart.indexOf('/api/ext/freshness')===0||pathPart.indexOf('/api/ext/cross-check')===0||pathPart.indexOf('/api/ext/intel-brief')===0||pathPart.indexOf('/api/ext/ztpool')===0||pathPart.indexOf('/api/ext/date-gate')===0||pathPart.indexOf('/api/ext/aiboost')===0||pathPart.indexOf('/api/ext/self-heal')===0||pathPart.indexOf('/api/ext/macro')===0||pathPart.indexOf('/api/ext/data-veto')===0||pathPart.indexOf('/api/ext/market-pulse')===0||pathPart.indexOf('/api/ext/ref-group')===0||pathPart.indexOf('/api/ext/hit-gene')===0||pathPart.indexOf('/api/ext/ai-forecast')===0||pathPart.indexOf('/api/ext/event-risk')===0||pathPart.indexOf('/api/ext/all-picks')===0||pathPart.indexOf('/api/ext/auto-guard')===0||pathPart.indexOf('/api/ext/alpha-shadow')===0||pathPart.indexOf('/api/ext/ai-sim-tags')===0||pathPart.indexOf('/api/ext/platform-contract')===0||pathPart.indexOf('/api/ext/due-kick')===0||pathPart.indexOf('/api/ext/daily-verification')===0||pathPart.indexOf('/api/ext/daily-cycle')===0||pathPart.indexOf('/api/enhance/comp')===0)
       return __nativeFetch(input,init).catch(()=>__jsonResp({data:{}}));
     if(pathPart.indexOf('/concepts')>=0)return Promise.resolve(__jsonResp({concepts:{}}));
     if(pathPart.indexOf('/minute')>=0)return Promise.resolve(__jsonResp({data:[]}));
@@ -8650,6 +8650,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
         LOADED=true;paint();renderDock();
       }).catch(function(){}).finally(function(){BUSY=false;});
   }
+  window.__aiSimLoad=load;
   function renderDock(){
     var btn=document.getElementById('simDockBtn');if(!btn)return;
     var sig='';try{sig=JSON.stringify([INFO.date,INFO.phase,INFO.count,INFO.summary,INFO.context,INFO.labels,INFO.groups,INFO.ai_meta,FILTER,INFO.sources])}catch(e){sig=String(Date.now())}
@@ -8870,6 +8871,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
       .then(function(j){if(j&&j.platforms){PC=j;render()}})
       .catch(function(){});
   }
+  window.__pbCalLoad=load;
   document.addEventListener('click',function(e){
     var t=e.target;if(!t)return;
     if(t.getAttribute&&t.getAttribute('data-pbc-toggle')){OPEN=!OPEN;SIG='';render();return}
@@ -8878,6 +8880,45 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     }
   },true);
   load();setInterval(load,60000);
+})();
+</script>
+<script>
+/* ===== 过点任务打开即更新：首屏 / 切回前台立即复核，过点待产出时 15s 轻查 ===== */
+(function(){
+  var LAST=0,BUSY=false,FAST_TIMER=null;
+  function sc(){return (typeof APP_SC!=='undefined'&&APP_SC)?'?sharecode='+encodeURIComponent(APP_SC):''}
+  function refreshViews(){
+    try{if(typeof loadTop5==='function')loadTop5(true)}catch(e){}
+    try{if(typeof t5LensHTML==='function'){var el=document.getElementById('t5Lens');if(el)el.innerHTML=t5LensHTML()}}catch(e){}
+    try{if(window.__pbCalLoad)window.__pbCalLoad()}catch(e){}
+    try{if(window.__aiSimLoad)window.__aiSimLoad()}catch(e){}
+    try{if(typeof loadDateGate==='function')loadDateGate(true)}catch(e){}
+    try{if(typeof loadFreshness==='function')loadFreshness()}catch(e){}
+    try{if(typeof loadCrossCheck==='function')loadCrossCheck()}catch(e){}
+    try{if(typeof loadDailyMeta==='function')loadDailyMeta()}catch(e){}
+  }
+  function kick(fast){
+    var now=Date.now();
+    if(BUSY||(!fast&&now-LAST<8000))return;
+    LAST=now;BUSY=true;
+    fetch('/api/ext/due-kick'+sc()+(fast?'&fast=1':''),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(d){
+        if(!d||!d.ok)return;
+        refreshViews();
+        var pend=(d.due_pending||[]).length>0;
+        if(FAST_TIMER){clearInterval(FAST_TIMER);FAST_TIMER=null}
+        if(pend&&!document.hidden){
+          FAST_TIMER=setInterval(function(){if(!document.hidden)kick(true)},15000);
+        }
+      })
+      .catch(function(){}).finally(function(){BUSY=false});
+  }
+  window.__dueKick=kick;
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden)kick(false);
+  });
+  kick(false);
 })();
 </script>
 </body>
