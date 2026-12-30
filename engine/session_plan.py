@@ -147,10 +147,10 @@ ZZ_DOMAINS = {"ztpool", "theme", "aiboost", "ladder", "alpha", "pick945", "pick1
 FALLBACK_FILES: Dict[str, Tuple[str, Tuple[str, ...]]] = {
     "pick945": ("AUTOGEN", ("pick945.json", "latest_date")),
     "pick1315": ("AUTOGEN", ("pick1315.json", "latest_date")),
-    "fundflow": ("data", ("top5_fundflow.json", "latest")),
-    "eod": ("data", ("eod_latest.json", "date")),
-    "macro": ("api", ("ext_macro.json", "date")),
-    "prev_ladder": ("data", ("prev_ladder.json", "date")),
+    "fundflow": ("MIRROR", ("data/top5_fundflow.json", "latest")),
+    "eod": ("MIRROR", ("data/eod_latest.json", "date")),
+    "macro": ("MIRROR", ("api/ext_macro.json", "date")),
+    "prev_ladder": ("MIRROR", ("data/prev_ladder.json", "date")),
     "alpha": ("APP_DATA", ("alpha_shadow.json", "date")),
 }
 # 每个域的候选观测源（按当日可写层 → 当日本地引擎 → 历史镜像顺序）
@@ -486,6 +486,8 @@ def _fallback_observed(key: str) -> Optional[Tuple[str, str]]:
         base = os.path.join(BASE_DIR, "data")
     elif sub == "AUTOGEN":
         base = os.path.join(SNAP_DIR, "autogen")
+    elif sub == "MIRROR":
+        base = os.path.join(SNAP_DIR, "mirror")
     else:
         base = os.path.join(SNAP_DIR, sub)
     d = _read_json(os.path.join(base, fname))

@@ -7460,7 +7460,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     </div>
   </div>
   <div class="eh-alert" id="ehAlert">⚠ 数据接口或研判服务异常，请看上方红色标识定位。红色=跑不通/不实时。</div>
-  <div class="eh-sub">本板块基于<b>本地全量镜像与本地引擎</b>：上方为六平台自身数据，下方为互补方案（本地引擎 LLM）研判及每日五股数据分析；上游原平台已彻底断开，此层不改动任何核心名单与模型。</div>
+  <div class="eh-sub">本板块基于<b>本地全量镜像与本地引擎</b>：上方为六平台自身数据，下方为互补方案（本地引擎 LLM）研判及每日五股数据分析；上游链接已恢复并按交易日增量同步当日镜像，此层不改动任何核心名单与模型。</div>
 
   <div class="eh-cols">
     <div class="eh-box">
@@ -7596,7 +7596,8 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
       else {
         // 定格快照（休盘/非交易时段或快照源）不得写成「实时」，按数据定格时刻如实标注
         var ca=String(j.checked_at||'');
-        var snapCtx=(window.__MARKET_FROZEN__===true)||((j._data_tag&&j._data_tag.source)==='frozen_snapshot');
+        var snapCtx=(window.__MARKET_FROZEN__===true)||((j._data_tag&&j._data_tag.source)==='frozen_snapshot')
+          ||((typeof marketPhase==='function')&&marketPhase().frozen);
         lamp('#ehHealth','#ehHealthTxt','ok', snapCtx
           ? ('定格快照 · '+esc(String(j.data_date||'').slice(5))+' '+esc(ca.slice(11,16)))
           : ('实时 · '+esc(ca.slice(11))));

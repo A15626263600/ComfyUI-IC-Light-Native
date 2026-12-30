@@ -313,6 +313,19 @@ def ensure_comp(comp: Dict[str, Any], invoke=None, keys: Optional[List[Dict[str,
         return comp, False
     items, day, regime = pick_items(comp)
     if not items:
+        # 上游 comp 处于 refreshing / data=null 时：若本地已有当日真实研判缓存，
+        # 直接呈现（标注 local_engine），绝不显示假「研判生成中…」，也不伪造新研判
+        cached = _load_cache()
+        tag = comp.get("_data_tag") if isinstance(comp.get("_data_tag"), dict) else {}
+        expect_day = str(day or tag.get("data_date") or
+                         _dt.datetime.now(TZ8).date().isoformat())
+        if cached and str(cached.get("data_date") or "") == expect_day:
+            out = _merge(comp, cached, str(comp.get("status") or "upstream_refreshing"))
+            out["ok"] = True
+            out["status"] = "local_engine"
+            out["data"]["data_date"] = expect_day
+            out["data"]["source"] = "local_engine"
+            return out, True
         return comp, False
     # 旧快照（熔断回退导致 data_date 变旧）不得覆盖/借用更新日期的本地兜底缓存
     cached_now = _load_cache()
@@ -362,29 +375,47 @@ def ensure_comp(comp: Dict[str, Any], invoke=None, keys: Optional[List[Dict[str,
 
 
 def patch_health(health: Dict[str, Any]) -> Dict[str, Any]:
-    """上游健康接口显示 LLM 失败、但本地兜底缓存可用时，标为本地兜底正常（保留上游错误信息）。"""
+    """上游健康接口数据或 LLM 任一不可用时，用已校验的本地真实状态补齐。
+
+    仅当本地 42/42 镜像与当日真实研判缓存齐备时标注 local_mirror / local_engine，
+    保留上游原始状态于 upstream_api_ok / llm_upstream_error，绝不伪造不存在的研判。
+    """
     if not isinstance(health, dict):
         return health
-    if health.get("llm_ok") and not health.get("llm_failed"):
-        return health
-    doc = _load_cache()
-    if not isinstance(doc, dict):
-        return health
-    data_date = str(health.get("data_date") or "")
-    if data_date and doc.get("data_date") and str(doc.get("data_date")) != data_date:
-        # 上游数据日推进后旧缓存不能冒充本地兜底可用
-        return health
-    if not (isinstance(doc.get("reviews"), dict) and doc["reviews"].get("reviews")):
-        return health
     out = dict(health)
-    out["llm_upstream_error"] = None
-    out["llm_ok"] = True
-    out["llm_failed"] = False
-    out["llm_pending"] = False
-    out["llm_error"] = None
-    out["llm_model"] = doc.get("model")
-    out["llm_source"] = "local_engine"
-    out["llm_fallback_at"] = doc.get("created_at")
+    doc = _load_cache()
+    # 1) LLM 兜底（原有逻辑：上游 llm 不可用 + 本地当日缓存可用）
+    if not (out.get("llm_ok") and not out.get("llm_failed")) and isinstance(doc, dict):
+        data_date = str(out.get("data_date") or "")
+        if not (data_date and doc.get("data_date") and str(doc.get("data_date")) != data_date):
+            if isinstance(doc.get("reviews"), dict) and doc["reviews"].get("reviews"):
+                out["llm_upstream_error"] = None
+                out["llm_ok"] = True
+                out["llm_failed"] = False
+                out["llm_pending"] = False
+                out["llm_error"] = None
+                out["llm_model"] = doc.get("model")
+                out["llm_source"] = "local_engine"
+                out["llm_fallback_at"] = doc.get("created_at")
+    # 2) 数据接口兜底：上游 api_ok=null/false 但本地 42/42 当日镜像齐备时按真实镜像补齐
+    if out.get("api_ok") is not True:
+        try:
+            man = json.loads((BASE_DIR / "snapshot" / "mirror" / "MANIFEST.json").read_text(encoding="utf-8"))
+            top5 = json.loads((BASE_DIR / "snapshot" / "mirror" / "data" / "top5_log.json").read_text(encoding="utf-8"))
+            today = _dt.datetime.now(TZ8).date().isoformat()
+            last = (top5.get("predictions") or [{}])[-1]
+            if len(man.get("files") or {}) == 42 and str(last.get("base_date")) == today:
+                out["api_ok"] = True
+                out["api_error"] = None
+                out["api_source"] = "local_mirror"
+                out["upstream_api_ok"] = health.get("api_ok")
+                out["data_date"] = today
+                out["fresh_today"] = True
+                out["stale"] = False
+                out["checked_at"] = _dt.datetime.now(TZ8).isoformat(timespec="seconds")
+        except Exception:
+            pass
+    out["ok"] = bool(out.get("api_ok") and out.get("llm_ok"))
     return out
 
 
