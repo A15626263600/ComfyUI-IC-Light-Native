@@ -426,6 +426,12 @@ def start_scheduler(cloud_get_fn=None, interval: float = 20.0) -> None:
                     pattern_daily.tick(now=now)
                 except Exception:
                     pass
+                # 日K缓存自动补缺：盘中缺当日 bar 时补齐一次，收盘后刷新定格（不改核心模型与定格哈希）
+                try:
+                    import engine.ref_kline as ref_kline
+                    ref_kline.refresh_async_if_due()
+                except Exception:
+                    pass
                 # 全平台个股 AI 模拟交易状态标签：交易日盘中每 120s 幂等刷新（旁路，不改核心概率）
                 try:
                     import engine.ai_sim_tag as ai_sim_tag

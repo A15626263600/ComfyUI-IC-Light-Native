@@ -176,20 +176,26 @@ def refresh_cache(workers: int = 64, symbols_limit: Optional[int] = None) -> Dic
 
 
 def refresh_async_if_due(min_interval_sec: int = 900) -> bool:
-    """后台非阻塞刷新：缓存最新交易日落后今日（收盘后）或超 min_interval 且非盘中时使用。"""
+    """后台非阻塞刷新：盘中缺当日 bar 时补齐一次，收盘后按间隔刷新定格。"""
     global _REFRESHING
     now = dc.bj_now()
     today = now.date().isoformat()
     hm = now.hour * 60 + now.minute
-    if not dc.is_trading_day(today) or hm < 15 * 60 + 5:
+    if not dc.is_trading_day(today) or hm < 9 * 60 + 35:
         return False
     lg = load_cache()
     cache_last = str((lg or {}).get("last_date") or "")
     mtime = os.path.getmtime(CACHE_FILE) if os.path.isfile(CACHE_FILE) else 0
-    if cache_last >= today and time.time() - mtime < 20 * 3600:
-        return False
-    if time.time() - mtime < min_interval_sec and cache_last >= today:
-        return False
+    age = time.time() - mtime
+    if hm < 15 * 60 + 5:
+        # 盘中：每 30 分钟刷新一次当日日K bar，四因子与模拟标签随最新行情同步；防重启连刷
+        if age < max(min_interval_sec, 1800):
+            return False
+    else:
+        if cache_last >= today and age < 20 * 3600:
+            return False
+        if age < min_interval_sec:
+            return False
     with _LOCK:
         if _REFRESHING:
             return False
