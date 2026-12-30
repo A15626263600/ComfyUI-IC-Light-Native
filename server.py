@@ -68,9 +68,10 @@ def gzip_response(resp):
     return resp
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SNAP = os.path.join(BASE_DIR, "snapshot")
-# 上游原平台已彻底移除：全量数据镜像落盘于 snapshot/mirror/，运行时零外网上游请求
-UPSTREAM = ""
-SHARECODE = ""
+# 上游链接已恢复（2026-12-30）：用于当日镜像增量同步；
+# 运行时仍以本地镜像 + 当日可写层为展示基准，8 平台独立口径与本地引擎保持不变
+UPSTREAM = "https://ad21246455b7cdb4d.app.workbuddy.host"
+SHARECODE = "5LR5666FEM"
 LOCAL_MIRROR_ONLY = True
 MIRROR_DIR = os.path.join(SNAP, "mirror")
 HOP = {"host", "connection", "content-length", "accept-encoding", "transfer-encoding"}
@@ -567,7 +568,8 @@ def local_mirror_contract_view(contract: Dict[str, Any], phase: Optional[Dict[st
     v = dict(contract)
     v["source"] = "local_mirror"
     v["cloud_reachable"] = False
-    v["upstream_removed"] = True
+    v["upstream_removed"] = not bool(UPSTREAM)
+    v["upstream_link"] = UPSTREAM or None
     v["mirror_check"] = mc
     v["ok_data"] = bool(mc["ok"])
     # 本地镜像模式：时段与校时以服务端按北京时间实时计算的 phase 为准，不用镜像里旧 session 的定格时刻
@@ -615,12 +617,16 @@ def local_mirror_contract_view(contract: Dict[str, Any], phase: Optional[Dict[st
         "archived_mirror_dates": pcontract["archived_mirror_dates"],
         "note": "本地镜像模式：旧同步归档仅留痕；8 平台各自按对应口径与产出时点独立判定、互不阻断",
     }
+    _up_txt = "上游链接已恢复 · 当日镜像同步" if UPSTREAM else "上游已彻底断开"
     v["verdict"] = (
-        f"本地镜像 {mc['checked']}/{mc['total']} 份 SHA-256 全匹配 · 本地引擎研判正常 · 上游已彻底断开"
+        f"本地镜像 {mc['checked']}/{mc['total']} 份 SHA-256 全匹配 · 本地引擎研判正常 · {_up_txt}"
         if mc["ok"] else
         f"本地镜像校验异常（{mc['checked']}/{mc['total']}）· 如实标注，不冒充当前"
     )
-    v["note"] = ("上游已彻底断开；全部数据来自本地全量镜像（逐份 SHA-256 校验）与本地引擎研判，"
+    v["note"] = ((f"{_up_txt}；展示以本地全量镜像（逐份 SHA-256 校验）+ 当日可写层为基准，"
+                  "8 平台独立口径与本地引擎研判保持不变。")
+                 if UPSTREAM else
+                 "上游已彻底断开；全部数据来自本地全量镜像（逐份 SHA-256 校验）与本地引擎研判，"
                  "不依赖 GitHub 令牌或上游可用性。")
     return v
 
@@ -1461,8 +1467,8 @@ _DUE_KICK_STATE: Dict[str, Any] = {"at": 0.0, "day": "", "res": None}
 def due_kick():
     """过点任务打开即更新：打开页面 / 切回前台时立即复核并刷新，幂等 + 5s 冷却。
 
-    仅触发真实核查、当日核验重算与 09:45/13:15 缺失场次补跑；
-    20:10 收盘入选属上游产出，未回传一律如实标注，绝不补造名单与概率。
+    全量模式先增量同步上游 42 份当日镜像，再触发真实核查、当日核验重算与
+    09:45/13:15 缺失场次补跑；上游未回传一律如实标注，绝不补造名单与概率。
     清数据缓存后页面当次 fetch 即可拿到最新回传，无需等待 60s 轮询。
     """
     import engine.auto_rerun as auto_rerun
@@ -1485,6 +1491,13 @@ def due_kick():
 
     kicked = []
     if not fast:
+        try:
+            import engine.upstream_sync as usync
+            _us = usync.sync(UPSTREAM, SHARECODE)
+            kicked.append("upstream_sync:" + str(_us.get("status"))
+                          + ":" + str(_us.get("updated_n", 0)))
+        except Exception as e:  # noqa: BLE001
+            kicked.append("upstream_sync:error:" + type(e).__name__)
         try:
             daily_cycle.run(phase=ph, cloud_get_fn=cloud_get_plain, force=True)
             kicked.append("daily_verification")
@@ -1518,6 +1531,16 @@ def due_kick():
         "cross_platform_blocking": oc.get("cross_platform_blocking", 0),
     }
     st.update({"at": t, "day": day, "fast": bool(fast), "res": res})
+    return json_response(res)
+
+
+@app.route("/api/ext/upstream-sync", methods=["GET", "POST"])
+def upstream_sync_api():
+    """把上游当日 42 份镜像增量同步回本地（不覆盖当日可写层与本地引擎产出）。"""
+    import engine.upstream_sync as usync
+    res = usync.sync(UPSTREAM, SHARECODE, force=_flag("force", "force"))
+    res["_data_tag"] = data_tag("/api/ext/upstream-sync", "local_derived",
+                                market_phase(), not res.get("ok"))
     return json_response(res)
 
 
@@ -1601,9 +1624,12 @@ def gateway(path):
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         if LOCAL_MIRROR_ONLY:
             body["mode"] = "local_mirror"
-            body["upstream_removed"] = True
+            body["upstream_removed"] = not bool(UPSTREAM)
+            body["upstream_link"] = UPSTREAM or None
             body["cloud"] = {"alive": False, "mode": "local_mirror",
-                             "upstream_removed": True, "throttle": {"count": 0, "last_reason": None},
+                             "upstream_removed": not bool(UPSTREAM),
+                             "upstream_link": UPSTREAM or None,
+                             "throttle": {"count": 0, "last_reason": None},
                              "mirror_files": len(_mirror_files())}
         return json_response(body)
 
@@ -1860,7 +1886,8 @@ def gateway(path):
     if path == "api/upstream-health":
         r = cloud_get("api/ext/session", timeout=6)
         return json_response({"ok": r.status_code == 200, "http": r.status_code,
-                              "mode": "local_mirror", "upstream_removed": True,
+                              "mode": "local_mirror", "upstream_removed": not bool(UPSTREAM),
+                              "upstream_link": UPSTREAM or None,
                               "mirror_files": len(_mirror_files()),
                               "checked_at": phase["server_time"]})
 
@@ -2635,8 +2662,9 @@ if __name__ == "__main__":
               "zzshare-fallback(6 paths, 4 ok/2 warn, no fabricated prob) + "
               "session-plan(10 phases/16 domains/prev_day_guard/contract keys) + data-sources + atomic-io + live-overlay")
         sys.exit(0)
-    # 上游原平台已彻底移除：启动只加载本地全量镜像，零外网请求
-    print("local mirror mode: upstream removed, mirror_files=%d" % len(_mirror_files()), flush=True)
+    # 展示基准始终为本地镜像 + 当日可写层；上游链接仅用于当日镜像增量同步
+    print("local mirror mode: upstream_link=%s, mirror_files=%d"
+          % (UPSTREAM or "removed", len(_mirror_files())), flush=True)
     # 收盘后自动形成当日双备份版本（幂等），3 个交易日滚动保留
     try:
         opt.ensure_daily_version(market_phase(), verify_version)

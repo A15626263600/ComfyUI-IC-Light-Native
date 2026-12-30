@@ -62,14 +62,25 @@ def _doc_date(doc: Optional[Dict[str, Any]], fields: Tuple[str, ...]) -> str:
     return ""
 
 
-def _read_source(rel: str, fields: Tuple[str, ...]) -> Tuple[str, str, str, str]:
-    """按当日可写层优先读取单源 → (date, target_date, rel, note_extra)。"""
+def _read_source(rel: str, fields: Tuple[str, ...],
+                 expect: str = "") -> Tuple[str, str, str, str]:
+    """按当日可写层优先读取单源 → (date, target_date, rel, note_extra)。
+
+    expect 非空时（历史留痕子口径）只取 target_date <= expect 的最后一期，
+    与页面「昨日选出 · 今日验证」一致，绝不把尚未到期的次日名单当作验证期。
+    """
     doc = _readj(rel)
     if not doc:
         return "", "", "", ""
     # top5_log.json 的逐期名单在 predictions 列表中
     if "predictions" in doc and isinstance(doc["predictions"], list) and doc["predictions"]:
-        last = doc["predictions"][-1]
+        pool = doc["predictions"]
+        if expect:
+            due = [p for p in pool
+                   if isinstance(p, dict) and _norm(p.get("target_date")) and _norm(p.get("target_date")) <= expect]
+            if due:
+                pool = due
+        last = pool[-1]
         if isinstance(last, dict):
             d = _doc_date(last, fields)
             td = _norm(last.get("target_date"))
@@ -210,11 +221,12 @@ def _next_day(day: str) -> str:
 
 def _sub_state(sub: Dict[str, Any], expect: str, hm: int, trading: bool) -> Dict[str, Any]:
     date, target, rel, extra = "", "", "", ""
+    kind = sub.get("kind") or "scheduled"
     for rel_c, fields in sub["sources"]:
-        date, target, rel, extra = _read_source(rel_c, fields)
+        date, target, rel, extra = _read_source(rel_c, fields,
+                                               expect=expect if kind == "history" else "")
         if date:
             break
-    kind = sub.get("kind") or "scheduled"
     due = sub.get("due_hm")
     target = target or _next_day(expect)
     # 历史留痕：只看是否真实存在，不按当日 expect 判 stale
