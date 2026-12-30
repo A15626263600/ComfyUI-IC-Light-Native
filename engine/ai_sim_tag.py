@@ -585,6 +585,19 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
             c = _code6(x if isinstance(x, str) else ((x or {}).get("c") or (x or {}).get("code")))
             if len(c) == 6:
                 extra.add(c)
+        # 主题梯队展示池（科创/北交所等日K未覆盖个股）同样补齐标签，避免前端槽位空白
+        import re as _re
+        for _tp in (os.path.join(MIRROR, "data", "api_theme.json"),
+                    os.path.join(BASE_DIR, "snapshot", "data", "api_theme.json")):
+            try:
+                with open(_tp, encoding="utf-8") as _fh:
+                    _txt = _fh.read()
+                for _m in _re.finditer(r'"(?:code|c)"\s*:\s*"?((?:sh|sz|bj)?\d{6})', _txt):
+                    _c = _code6(_m.group(1))
+                    if len(_c) == 6:
+                        extra.add(_c)
+            except OSError:
+                pass
         for c6 in sorted(extra - set(tags.keys())):
             e = decide(c6, {}, False)
             e["why"] = (e["why"] + "；日K四因子样本未覆盖，仅按当日落盘信号标注")[:190]

@@ -1805,6 +1805,7 @@ body.learn-open #dataContractBar{visibility:hidden}
   var FALL=null;
   try{FALL=JSON.parse(document.getElementById('alphaFallbackData').textContent)}catch(e){FALL=null}
   function ftext(s){try{var o=JSON.parse(s);return Object.keys(o).map(function(k){return k+':'+o[k]}).join(' · ')}catch(e){return ''}}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function pct(v){return v==null?'-':(v*100).toFixed(0)+'%'}
   function choice(code,def){
     var k='alpha_choice_'+code, saved=null;
