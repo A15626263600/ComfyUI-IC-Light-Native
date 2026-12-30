@@ -5012,7 +5012,7 @@ function t5LensHTML(){
   const vBadge=s.filled?'ok':(isFinalBoard()||ph.id==='pre'||!t5Verify?'wait':'');
   const cStatus=t5Current?(t5Current['status'+sfx]==='filled'?'已回填':'已生成 · 名单默认隐藏')
     :(isTradingDay(t)?(ph.frozen&&bjHM()>=15*60
-        ?(bjHM()>=20*60+10?'20:10 入选任务待执行':'收盘后待 20:10 入选')
+        ?(bjHM()>=20*60+10?('20:10 已过 · 本期未回传（逾 '+Math.max(1,bjHM()-(20*60+10))+' 分钟）'):'收盘后待 20:10 入选')
         :'今日 20:10 收盘后入选'):'非交易日不生成');
   const vSpan=t5Verify?(String(t5Verify.base_date||'').slice(5)+' 收盘 → '+String(t5Verify.target_date||'').slice(5)):'--';
   const cSpan=t5Current?(String(t5Current.base_date||'').slice(5)+' 收盘 → '+String(t5Current.target_date||'').slice(5)):(t.slice(5)+' 收盘 → '+nx.slice(5));
@@ -5022,6 +5022,7 @@ function t5LensHTML(){
   const vLine=t5Verify
     ? '<b>'+esc(vSpan)+'</b> · '+esc(t5Scope==='main'?'仅主板':'不限板块')+' '+t5Picks(t5Verify).length+' 只'
       +'<span class="t5-lbadge '+vBadge+'">'+esc(vStatus)+'</span>'
+      +(String(t5Verify.target_date||'')!==t?'<span class="t5-lbadge wait">历史留痕 · 非今日</span>':'')
       +' · 今日命中 <b>'+(s.valid?s.up+'/'+s.valid:'--')+'</b>、均收益 <b>'+t5Sgn(s.avg)+'</b>（'+vNote+'）'
       +t5PMBadge(pmV)
     : '<b>暂无到期名单</b><span class="t5-lbadge wait">'+esc(vStatus)+'</span>';
@@ -5034,7 +5035,7 @@ function t5LensHTML(){
 }
 function t5EmptyHTML(){
   const t=todayStr(),nx=nextTradingDay(t),ph=marketPhase();
-  const why=!isTradingDay(t)?'今日为非交易日，不生成新名单。':(ph.id==='pre'?'当前为盘前，今日 20:10 收盘后入选任务生成后自动出现。':(ph.frozen&&bjHM()>=15*60?'当前为收盘定格阶段，20:10 入选任务生成后自动出现。':'当前盘中，收盘前不预测、不拿昨日名单冒充。'));
+  const why=!isTradingDay(t)?'今日为非交易日，不生成新名单。':(ph.id==='pre'?'当前为盘前，今日 20:10 收盘后入选任务生成后自动出现。':(ph.frozen&&bjHM()>=15*60?(bjHM()>=20*60+10?'当前 20:10 已过（逾 '+Math.max(1,bjHM()-(20*60+10))+' 分钟），上游本期未回传；页面每分钟自动复查，回传后立即呈现，绝不拿旧期顶替或补造名单与概率。':'当前为收盘定格阶段，待 20:10 入选任务产出后自动出现。'):'当前盘中，收盘前不预测、不拿昨日名单冒充。'));
   return '<div class="t5-loading">「今日入选 · 明日预测」尚未生成：以 '+t+' 收盘全 A 数据为基准、目标 '+nx+' 的 5 只由 <b>20:10 收盘后入选任务</b>自动生成（次日 08:45 开盘前自动复核隔夜信息并用小标识提示变化）；'+why+' 查看上一交易日选出、今日正在验证的名单请切到「昨日选出 · 今日验证」。</div>';
 }
 function t5AutoOptHTML(){
