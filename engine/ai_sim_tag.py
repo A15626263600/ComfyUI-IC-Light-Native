@@ -73,6 +73,8 @@ SIGNAL_FILES = (
     "data/event_risk.json",
     "data/pattern_scan.json",
     "data/open_check.json",
+    "data/enhance_comp_llm.json",
+    "snapshot/mirror/api/ext_ztpool.json",
 )
 
 
@@ -263,7 +265,7 @@ def _collect(day: str) -> Dict[str, Any]:
                 if str((x or {}).get("level") or "") == "high"]
         out["risk_high"] = high
         for c in high:
-            out["sell"].setdefault(c, []).append("08 事件判读高风险")
+            out["sell"].setdefault(c, []).append("06 事件判读高风险")
 
     ps = _readj(os.path.join(DATA_DIR, "pattern_scan.json")) or {}
     if not ps.get("stale") and str(ps.get("date") or "")[:10] == day:
@@ -328,14 +330,13 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
         focus = {k: [] for k in ("today_buy", "tomorrow_buy", "tomorrow_sell")}
         core = sigs["core"]
 
-        for sym, ent in syms.items():
-            c6 = sym[2:] if len(sym) > 2 and sym[:2] in ("sh", "sz", "bj") else _code6(sym)
-            if len(c6) != 6:
-                continue
-            sc = scores.get(sym, {})
+        top_set = set(top_factor)
+
+        def decide(c6: str, sc: Dict[str, Any], has_factor: bool = True) -> Dict[str, Any]:
+            """统一判定：有日K四因子用四因子，缺失样本仅按当日落盘信号，不臆造概率。"""
             base = float(sc.get("base_pct") or 0.0)
             sell_why = list(sigs["sell"].get(c6) or [])
-            if base <= -7.0 and float(sc.get("score_raw") or 0.5) < 0.5:
+            if has_factor and base <= -7.0 and float(sc.get("score_raw") or 0.5) < 0.5:
                 sell_why.append("当日大跌且四因子走弱")
             # 核心重点名单（每日五股 / AI预测 / 09:45·13:15 / 04持仓）不被旁路规则降级为卖出，
             # 仅附风险提示，避免与平台核心定格口径冲突。
@@ -352,7 +353,7 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
                 pri = 1
             else:
                 tmr = list(sigs["tomorrow"].get(c6) or [])
-                if c6 in top_factor:
+                if c6 in top_set:
                     tmr.append("四因子综合分全A前0.5%")
                 tdy = list(sigs["today"].get(c6) or [])
                 if tradable and tdy:
@@ -374,14 +375,42 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
             summary[state] += 1
             if state in focus:
                 focus[state].append(c6)
-            tags[c6] = {
+            entry = {
                 "s": state, "l": LABELS[state], "why": why, "pri": pri,
                 "f": {"mom5": sc.get("mom5"), "mom20": sc.get("mom20"),
                       "vr": sc.get("vr"), "amp": sc.get("amp"),
-                      "score_raw": sc.get("score_raw"), "base_pct": round(base, 2)},
+                      "score_raw": sc.get("score_raw"),
+                      "base_pct": round(base, 2) if has_factor else None},
             }
             if warn:
-                tags[c6]["warn"] = warn
+                entry["warn"] = warn
+            return entry
+
+        for sym, _ent in syms.items():
+            c6 = sym[2:] if len(sym) > 2 and sym[:2] in ("sh", "sz", "bj") else _code6(sym)
+            if len(c6) != 6:
+                continue
+            tags[c6] = decide(c6, scores.get(sym, {}), True)
+
+        # 平台各板块选出的个股全量补齐：日K缓存未覆盖的科创板/涨停池/互补研判票同样逐只标注
+        extra = set(core) | set(sigs["today"]) | set(sigs["tomorrow"]) | set(sigs["sell"])
+        comp = _readj(os.path.join(DATA_DIR, "enhance_comp_llm.json")) or {}
+        revs = comp.get("reviews") or {}
+        if isinstance(revs, dict):
+            revs = revs.get("reviews") or []
+        for x in revs:
+            c = _code6(x if isinstance(x, str) else ((x or {}).get("code")))
+            if len(c) == 6:
+                extra.add(c)
+        zt = _readj(os.path.join(MIRROR, "api", "ext_ztpool.json")) or {}
+        for x in ((zt.get("data") or {}).get("pool") or []):
+            c = _code6(x if isinstance(x, str) else ((x or {}).get("c") or (x or {}).get("code")))
+            if len(c) == 6:
+                extra.add(c)
+        for c6 in sorted(extra - set(tags.keys())):
+            e = decide(c6, {}, False)
+            e["why"] = (e["why"] + "；日K四因子样本未覆盖，仅按当日落盘信号标注")[:170]
+            tags[c6] = e
 
         doc = {
             "schema": "ai_sim_tags/v1", "ok": True, "date": day, "stale": False,

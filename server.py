@@ -2164,7 +2164,7 @@ def _render_index_html(html: str, phase: Dict[str, Any]) -> str:
         inline += ("<script>window.__AI_FORECAST__=" +
                    json.dumps(af, ensure_ascii=False).replace("</", "<\\/") + ";</script>")
     html = html.replace("</head>", inline + "\n</head>", 1)
-    html = html.replace("</body>", '<script src="/data_contract.js?v=20261229-v45"></script>\n</body>', 1)
+    html = html.replace("</body>", '<script src="/data_contract.js?v=20261229-v46"></script>\n</body>', 1)
     return html
 
 

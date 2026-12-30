@@ -1853,7 +1853,7 @@ body.learn-open #dataContractBar{visibility:hidden}
     var watch=d.watch||[], wb=document.getElementById('alphaWatch');
     if(wb)wb.innerHTML=watch.length?
       '<table class="a-tbl"><thead><tr><th>代码</th><th>名称</th><th>连板</th><th>评分</th><th>板块</th><th>模型决策</th><th>我的决策</th></tr></thead><tbody>'+
-      watch.map(function(s){return '<tr><td class="mono">'+(s.code||'')+'</td><td>'+(s.name||'')+'</td><td>'+(s.lbc?(s.lbc+'板'):'—')+'</td>'+
+      watch.map(function(s){return '<tr><td class="mono">'+(s.code||'')+'<span class="sim-slot" data-sim-code="'+esc(s.code||'')+'"></span></td><td>'+(s.name||'')+'</td><td>'+(s.lbc?(s.lbc+'板'):'—')+'</td>'+
         '<td class="score-w">'+(s.score!=null?s.score:'-')+'</td><td>'+(s.board||'-')+'</td><td class="obs">观察 · 等确定性买点</td><td>'+choice(s.code,'空仓')+'</td></tr><tr class="a-cgrow"><td colspan="7">'+(window.__qtLive?window.__qtLive.html(s.code):(window.__conceptHTML?window.__conceptHTML(s.code):''))+'</td></tr>'}).join('')+
       '</tbody></table>':'<div class="a-empty">暂无观察标的</div>';
     if(window.__qtLive)window.__qtLive.kick();
@@ -7726,7 +7726,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
       var rv=(llm.ok&&llm.reviews)?llm.reviews:null;
       var rows=(rv&&rv.reviews||[]).map(function(x,i){
         var rc=String(x.code||'').replace(/\D/g,'');
-        return '<tr><td>'+(i+1)+'</td><td class="eh-stk"><div class="eh-stk-nm">'+esc(x.name)+'</div>'
+        return '<tr><td>'+(i+1)+'</td><td class="eh-stk"><div class="eh-stk-nm">'+esc(x.name)+'<span class="sim-slot" data-sim-code="'+esc(rc)+'"></span></div>'
           +(rc?'<div class="eh-stk-cd">'+esc(rc)+'</div>':'')
           +'<div class="eh-rt" data-ehq="'+esc(rc)+'"><span class="eh-px">--</span><span class="eh-pc">--</span><span class="eh-st flat">载入</span></div></td>'
           +'<td class="'+viewCls(x.view)+'">'+esc(x.view)+'</td><td style="text-align:left">'+esc(x.one_line||'')+'</td></tr>'
