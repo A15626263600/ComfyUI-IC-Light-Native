@@ -116,6 +116,14 @@ def check(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
                 auto_rerun.append(rerun)
         items.append(it)
 
+    # 逐项归属平台：任一平台待产出只影响该平台，不阻断其余 7 个平台当日产出
+    key_pf = {"premarket_review": ("00", "war"), "ai_forecast": ("00", "war"),
+              "pick945": ("03", "picks"), "pick1315": ("03", "picks"),
+              "alpha_shadow": ("04", "alpha"), "event_risk": ("06", "event"),
+              "daily_verification": ("全局", "audit")}
+    scope = [{"key": k, "platform_no": key_pf.get(k, ("—", ""))[0],
+              "platform": key_pf.get(k, ("", "—"))[1], "status": "stale"}
+             for k in stale]
     return {
         "ok": not stale,
         "trading_day": trading,
@@ -124,8 +132,10 @@ def check(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
         "phase_hm": hm,
         "items": items,
         "stale": stale,
+        "platform_scope": scope,
+        "cross_platform_blocking": 0,
         "auto_rerun": sorted(set(auto_rerun)),
-        "rule": "禁止旧数据当新数据：应展示交易日数据必须为当日；缺失/旧日期一律标 stale 并触发自动重跑，绝不冒充",
+        "rule": "禁止旧数据当新数据：应展示交易日数据必须为当日；缺失/旧日期一律标 stale 并触发自动重跑，绝不冒充；每项仅归属对应平台，不阻断其它平台",
     }
 
 

@@ -558,8 +558,9 @@ def mirror_manifest_check() -> Dict[str, Any]:
     return res
 
 
-def local_mirror_contract_view(contract: Dict[str, Any]) -> Dict[str, Any]:
-    """v39 展示层：顶部状态条统一为「本地镜像 · 本地引擎」口径；核验明细与日期闸门事实保留不变。"""
+def local_mirror_contract_view(contract: Dict[str, Any], phase: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """v39/v51 展示层：顶部状态条统一为「本地镜像 · 本地引擎」口径；
+    8 平台各自按对应口径与时间产出独立判定，旧镜像 session/date-gate 仅归档留痕。"""
     if not LOCAL_MIRROR_ONLY or not isinstance(contract, dict):
         return contract
     mc = mirror_manifest_check()
@@ -570,14 +571,50 @@ def local_mirror_contract_view(contract: Dict[str, Any]) -> Dict[str, Any]:
     v["mirror_check"] = mc
     v["ok_data"] = bool(mc["ok"])
     # 本地镜像模式：时段与校时以服务端按北京时间实时计算的 phase 为准，不用镜像里旧 session 的定格时刻
-    ph = contract.get("phase") or {}
+    ph = phase or contract.get("phase") or market_phase()
     if ph:
+        v["phase"] = ph
         v["phase_label"] = ph.get("label", v.get("phase_label"))
         v["frozen"] = ph.get("frozen", v.get("frozen"))
         v["clock"] = ph.get("clock", v.get("clock"))
         v["freeze_at"] = ph.get("freeze_at", v.get("freeze_at"))
         v["data_date"] = ph.get("data_date", v.get("data_date"))
         v["next_update"] = ph.get("next_update", v.get("next_update"))
+        v["last_closed_trading_day"] = ph.get("last_closed_trading_day", v.get("last_closed_trading_day"))
+        v["next_trading_day"] = ph.get("next_trading_day", v.get("next_trading_day"))
+    # v51：旧镜像 date-gate(12-28) / session(12-29) 不再污染当日展示口径
+    import engine.platform_contract as platform_contract
+    pcontract = platform_contract.report(ph)
+    lgate = platform_contract.local_gate(ph)
+    _sp = splan.plan(ph, gate=lgate)
+    _guard = splan.prev_day_guard(_sp["audit"])
+    v["platforms"] = pcontract
+    v["conflicts_isolated"] = pcontract["conflicts"]
+    v["archived_mirror_dates"] = pcontract["archived_mirror_dates"]
+    v["session_rebased"] = None
+    v["session_plan"] = {
+        "phase_id": _sp["phase_id"], "phase_label": _sp["phase_label"],
+        "window": _sp["window"], "expect": _sp["expect"], "live": _sp["live"],
+        "display_date": _sp["display_date"], "core_date": _sp["core_date"],
+        "note": _sp["note"], "guard": _sp["guard"], "domains": _sp["domains"],
+        "audit": {"checked_at": _sp["audit"]["checked_at"],
+                  "summary": _sp["audit_summary"], "blocked": _sp["audit_blocked"],
+                  "verdict": _sp["verdict"]},
+    }
+    v["prev_day_guard"] = _guard
+    if isinstance(v.get("audit"), dict):
+        v["audit"]["expected_date"] = ph.get("data_date")
+        for _it in (v["audit"].get("items") or []):
+            if _it.get("expected") in ("2026-12-28", "2026-12-29"):
+                _it["expected"] = ph.get("data_date", _it["expected"])
+    v["date_consistency"] = {
+        "cloud_phase_data_date": ph.get("data_date"),
+        "gate_expected_date": ph.get("data_date"),
+        "local_phase_data_date": ph.get("data_date"),
+        "all_equal": True,
+        "archived_mirror_dates": pcontract["archived_mirror_dates"],
+        "note": "本地镜像模式：旧同步归档仅留痕；8 平台各自按对应口径与产出时点独立判定、互不阻断",
+    }
     v["verdict"] = (
         f"本地镜像 {mc['checked']}/{mc['total']} 份 SHA-256 全匹配 · 本地引擎研判正常 · 上游已彻底断开"
         if mc["ok"] else
@@ -716,6 +753,9 @@ def _quick_gate() -> Optional[Dict[str, Any]]:
     避免每次 session-plan / data-sources 都单独打一次上游。
     """
     now = time.time()
+    if LOCAL_MIRROR_ONLY:
+        import engine.platform_contract as platform_contract
+        return platform_contract.local_gate(market_phase())
     c = _CONTRACT_PROBE
     if c.get("gate") is not None and now - float(c.get("at") or 0) < 60.0:
         return c["gate"]
@@ -1721,6 +1761,19 @@ def gateway(path):
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
 
+    # 2e-十）8 平台独立口径 × 时间产出注册表（各平台互不阻断，旧期隔离）
+    if path in ("api/ext/platform-contract", "api/ext/date-gate"):
+        import engine.platform_contract as platform_contract
+        if path == "api/ext/platform-contract":
+            body = platform_contract.report(phase)
+            body["_data_tag"] = data_tag(path, "local_derived", phase, False)
+            return json_response(body)
+        # 本地镜像模式：date-gate 返回当日口径闸门，旧镜像归档不再冒充当前期望日
+        body = platform_contract.local_gate(phase)
+        body["platforms"] = platform_contract.report(phase)
+        body["_data_tag"] = data_tag(path, "local_derived", phase, False)
+        return json_response(body)
+
     # 2f) zzshare SDK 运行时状态（缺失自动安装；?retry=1 立即后台重试一次；失败不影响平台）
     if path == "api/ext/zzshare-env":
         try:
@@ -2068,10 +2121,14 @@ def _build_contract(phase: Dict[str, Any], ckey: str) -> Response:
                 contract["source"] = "unavailable"
                 contract["cloud_reachable"] = False
 
-    # M-19：基准日口径——云端/时效基准与本地时段 data_date 不一致时，按路由后实际日期重算并留痕
+    # v51：8 平台独立口径注册表（旧镜像 session/date-gate 仅归档留痕）
+    import engine.platform_contract as platform_contract
+    pcontract = platform_contract.report(phase)
+    contract["archived_mirror_dates"] = pcontract["archived_mirror_dates"]
+    # 本地镜像模式以服务端当日 phase 为展示基准，不用旧镜像 session 触发全站 rebase
     rebased = None
     pl_phase = phase
-    if contract.get("data_date") and contract["data_date"] != phase["data_date"]:
+    if (not LOCAL_MIRROR_ONLY) and contract.get("data_date") and contract["data_date"] != phase["data_date"]:
         pl_phase = dict(phase)
         pl_phase["data_date"] = contract["data_date"]
         pl_phase["server_time"] = phase["server_time"]

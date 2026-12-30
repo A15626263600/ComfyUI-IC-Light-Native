@@ -286,8 +286,22 @@ body.learn-open #dataContractBar{visibility:hidden}
 .pb-sub{display:block;font-size:9px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb-item.active .pb-sub{color:#b9c8e6}
 .pb-live{font-size:8px;color:#8fe0b4;border:1px solid rgba(47,197,134,.3);background:rgba(47,197,134,.08);border-radius:4px;padding:1px 5px;margin-left:auto;flex:none;white-space:nowrap}
+.pb-cal{margin-top:9px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.02);font-size:10.5px;color:var(--muted);line-height:1.5}
+.pb-cal-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pb-cal b{color:var(--ink,#eaf1ff);font-weight:760}
+.pb-cal .pbc-st{border-radius:5px;padding:1px 6px;font-size:9.5px;font-weight:750;border:1px solid transparent}
+.pb-cal .pbc-st.ready{color:#7ee2b3;border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.1)}
+.pb-cal .pbc-st.pending,.pb-cal .pbc-st.not_due{color:#ffd18a;border-color:rgba(255,184,77,.35);background:rgba(255,184,77,.1)}
+.pb-cal .pbc-st.old_isolated{color:#ff9b93;border-color:rgba(255,110,100,.35);background:rgba(255,110,100,.1)}
+.pb-cal .pbc-toggle{margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:6px;padding:2px 8px;font-size:9.5px;cursor:pointer;font-family:inherit}
+.pb-cal .pbc-toggle:hover{color:var(--ink,#eaf1ff);border-color:var(--c-theme,#7c9cff)}
+.pb-cal .pbc-all{display:none;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+.pb-cal .pbc-all.open{display:block}
+.pb-cal .pbc-line{display:flex;gap:8px;align-items:baseline;padding:2px 0;flex-wrap:wrap}
+.pb-cal .pbc-no{font-weight:800;min-width:20px;color:var(--c-theme,#7c9cff)}
+.pb-cal .pbc-note{color:var(--muted);font-size:9.5px}
 @media(max-width:1000px){.pb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.pbar{padding:10px;position:relative;top:0!important}.pb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.pb-item{padding:9px 8px;gap:7px}.pb-live{display:none}.pb-no{font-size:14px;min-width:19px}.pb-name{font-size:11px}.pb-sub{font-size:8.5px}.pb-actions{width:100%;margin-left:0}.pb-title{font-size:12px}.pb-title i{display:none}}
+@media(max-width:720px){.pbar{padding:10px;position:relative;top:0!important}.pb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.pb-item{padding:9px 8px;gap:7px}.pb-live{display:none}.pb-no{font-size:14px;min-width:19px}.pb-name{font-size:11px}.pb-sub{font-size:8.5px}.pb-actions{width:100%;margin-left:0}.pb-title{font-size:12px}.pb-title i{display:none}.pb-cal{font-size:9.5px;padding:6px 8px}}
 
 /* 平台内交换条 + 平台头 */
 .swapbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 15px;padding:11px 13px;border:1px solid rgba(124,156,255,.2);border-radius:12px;background:linear-gradient(120deg,rgba(20,27,42,.9),rgba(14,20,32,.9))}
@@ -1055,6 +1069,7 @@ body.learn-open #dataContractBar{visibility:hidden}
     <button class="pb-item" data-pf="event" style="--pc:var(--c-event)" type="button"><span class="pb-no">06</span><span class="pb-txt"><span class="pb-name">事件判读</span><span class="pb-sub">AI风险提示 · 全平台</span></span><span class="pb-live">AI判读</span></button>
     <button class="pb-item" data-pf="allpicks" style="--pc:var(--c-allpicks)" type="button"><span class="pb-no">07</span><span class="pb-txt"><span class="pb-name">全平台选</span><span class="pb-sub">跨平台共识 · 去重汇总</span></span><span class="pb-live">AI汇总</span></button>
   </div>
+  <div class="pb-cal" id="pbCal" title="8 平台各自按对应口径与产出时点独立判定，互不阻断"><div class="pbc-row">口径载入中…</div></div>
 </div>
 
 <!-- ===================== 平台 00：连板作战台（原有内容包在此视图内） ===================== -->
@@ -1978,7 +1993,7 @@ window.fetch=function(input,init){
     if(pathPart.indexOf('/api/run')===0||pathPart.indexOf('/api/status')===0
       ||pathPart.indexOf('/api/export')===0||pathPart.indexOf('/api/import')===0
       ||pathPart.indexOf('/api/ext/refresh-status')===0||pathPart.indexOf('/api/ext/auto-refresh')===0
-      ||pathPart.indexOf('/api/ext/freshness')===0||pathPart.indexOf('/api/ext/cross-check')===0||pathPart.indexOf('/api/ext/intel-brief')===0||pathPart.indexOf('/api/ext/ztpool')===0||pathPart.indexOf('/api/ext/date-gate')===0||pathPart.indexOf('/api/ext/aiboost')===0||pathPart.indexOf('/api/ext/self-heal')===0||pathPart.indexOf('/api/ext/macro')===0||pathPart.indexOf('/api/ext/data-veto')===0||pathPart.indexOf('/api/ext/market-pulse')===0||pathPart.indexOf('/api/ext/ref-group')===0||pathPart.indexOf('/api/ext/hit-gene')===0||pathPart.indexOf('/api/ext/ai-forecast')===0||pathPart.indexOf('/api/ext/event-risk')===0||pathPart.indexOf('/api/ext/all-picks')===0||pathPart.indexOf('/api/ext/auto-guard')===0||pathPart.indexOf('/api/ext/alpha-shadow')===0||pathPart.indexOf('/api/ext/ai-sim-tags')===0||pathPart.indexOf('/api/ext/daily-verification')===0||pathPart.indexOf('/api/ext/daily-cycle')===0||pathPart.indexOf('/api/enhance/comp')===0)
+      ||pathPart.indexOf('/api/ext/freshness')===0||pathPart.indexOf('/api/ext/cross-check')===0||pathPart.indexOf('/api/ext/intel-brief')===0||pathPart.indexOf('/api/ext/ztpool')===0||pathPart.indexOf('/api/ext/date-gate')===0||pathPart.indexOf('/api/ext/aiboost')===0||pathPart.indexOf('/api/ext/self-heal')===0||pathPart.indexOf('/api/ext/macro')===0||pathPart.indexOf('/api/ext/data-veto')===0||pathPart.indexOf('/api/ext/market-pulse')===0||pathPart.indexOf('/api/ext/ref-group')===0||pathPart.indexOf('/api/ext/hit-gene')===0||pathPart.indexOf('/api/ext/ai-forecast')===0||pathPart.indexOf('/api/ext/event-risk')===0||pathPart.indexOf('/api/ext/all-picks')===0||pathPart.indexOf('/api/ext/auto-guard')===0||pathPart.indexOf('/api/ext/alpha-shadow')===0||pathPart.indexOf('/api/ext/ai-sim-tags')===0||pathPart.indexOf('/api/ext/platform-contract')===0||pathPart.indexOf('/api/ext/daily-verification')===0||pathPart.indexOf('/api/ext/daily-cycle')===0||pathPart.indexOf('/api/enhance/comp')===0)
       return __nativeFetch(input,init).catch(()=>__jsonResp({data:{}}));
     if(pathPart.indexOf('/concepts')>=0)return Promise.resolve(__jsonResp({concepts:{}}));
     if(pathPart.indexOf('/minute')>=0)return Promise.resolve(__jsonResp({data:[]}));
@@ -5015,7 +5030,7 @@ function t5LensHTML(){
     : '<b>'+esc(cSpan)+'</b> · 尚未生成<span class="t5-lbadge wait">'+esc(cStatus)+'</span>';
   return '<div class="t5-li"><span class="t5-lk">昨日选出 · 今日验证</span><span class="t5-lv">'+vLine+'</span></div>'
     +'<div class="t5-li"><span class="t5-lk">今日入选 · 明日预测</span><span class="t5-lv">'+cLine+'</span></div>'
-    +'<span class="t5-lnote">两组基准日不同、不混用：上一组用目标日（今日）表现逐只验证，下一组须以今日收盘全 A 数据于 <b>20:10 收盘后入选任务</b>生成、目标 '+esc(nx)+'；收盘前绝不拿昨日名单冒充今日入选。次日 <b>08:45 开盘前自动复核</b>隔夜美股/经济数据/新闻，若情况变化导致预测股票情况变化，仅用行内小标识（⚑ 关注 / ⚠ 异动 / ⚑ 外围）提示，不换股、不改选股模型权重与概率。自评胜率 / alpha 为历史同口径回测，与今日验证分开标注。'+((t5Lens==='verify'&&t5Scope==='main'&&t5Verify&&t5Verify.source_main)?' 仅主板名单来源：'+esc(t5Verify.source_main)+'。':'')+'</span>';
+    +'<span class="t5-lnote">两组基准日不同、不混用：上一组（'+esc(vSpan)+'）按其实际目标日表现逐只验证，属已归档期留痕；下一组须以 '+esc(t)+' 收盘全 A 数据于 <b>20:10 收盘后入选任务</b>生成、目标 '+esc(nx)+'；本期未回传时仅如实标注待产出，绝不拿旧期名单顶替或补造名单与概率。次日 <b>08:45 开盘前自动复核</b>隔夜美股/经济数据/新闻，若情况变化导致预测股票情况变化，仅用行内小标识（⚑ 关注 / ⚠ 异动 / ⚑ 外围）提示，不换股、不改选股模型权重与概率。自评胜率 / alpha 为历史同口径回测，与该期验证分开标注。'+((t5Lens==='verify'&&t5Scope==='main'&&t5Verify&&t5Verify.source_main)?' 仅主板名单来源：'+esc(t5Verify.source_main)+'。':'')+'</span>';
 }
 function t5EmptyHTML(){
   const t=todayStr(),nx=nextTradingDay(t),ph=marketPhase();
@@ -8806,6 +8821,62 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     });
     mo.observe(document.body,{childList:true,subtree:true});
   }catch(e){}
+})();
+</script>
+<script>
+/* ===== 8 平台独立口径 × 时间产出条（各平台互不阻断，旧期隔离） ===== */
+(function(){
+  var PC=null,SIG='',OPEN=false,T=null;
+  var ST={ready:'本期已产出',pending:'本期待产出',not_due:'待到点',old_isolated:'旧期已隔离',history:'历史留痕',missing:'暂无归档'};
+  function $(s){return document.querySelector(s)}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function sc(){return (typeof APP_SC!=='undefined'&&APP_SC)?'?sharecode='+encodeURIComponent(APP_SC):''}
+  function curPf(){var a=$('.pb-item.active');return a?a.getAttribute('data-pf'):'war'}
+  function render(){
+    var box=$('#pbCal');if(!box)return;
+    var pf=curPf(),p=PC&&(PC.platforms||[]).filter(function(x){return x.pf===pf})[0];
+    if(!p)return;
+    var sig=JSON.stringify([pf,p.status,p.date,p.cadence,OPEN,PC.checked_at,PC.summary,
+      (p.subs||[]).map(function(s){return [s.key,s.status,s.date]})]);
+    if(sig===SIG)return;SIG=sig;
+    var subs=(p.subs||[]).filter(function(s){return s.status!=='history'});
+    var subTxt=subs.length?(' · '+subs.map(function(s){return esc(s.label)+'：'+esc(ST[s.status]||s.status)+(s.date?'('+esc(s.date)+')':'')}).join(' / ')):'';
+    var sm=PC.summary||{};
+    var head='<div class="pbc-row"><b>'+esc(p.no+' '+p.name)+' 口径</b>'
+      +'<span>'+esc(p.cadence)+'</span>'
+      +'<span>口径日 '+esc(p.date||p.expect_date||'—')+'</span>'
+      +'<span class="pbc-st '+esc(p.status)+'">'+esc(ST[p.status]||p.status)+'</span>'
+      +'<span>'+esc(p.schedule)+'</span>'
+      +'<button class="pbc-toggle" type="button" data-pbc-toggle="1">'+(OPEN?'收起 8 平台总览':'展开 8 平台总览')+'</button></div>';
+    var note='<div class="pbc-note" style="margin-top:3px">'+subTxt+(subTxt?' · ':'')
+      +'8 平台独立产出（'+esc((sm.ready||0)+'/'+sm.total)+' 就绪'
+      +(sm.pending?'，'+sm.pending+' 待产出':'')
+      +'），跨平台阻断 0；旧归档已隔离，不互相顶替。</div>';
+    var all='<div class="pbc-all'+(OPEN?' open':'')+'">'+(PC.platforms||[]).map(function(x){
+      var d=(x.subs||[]).filter(function(s){return s.status!=='history'}).map(function(s){
+        return esc(s.label)+'：'+esc(ST[s.status]||s.status)+(s.note?'（'+esc(s.note.slice(0,64))+'）':'');
+      }).join('；');
+      return '<div class="pbc-line"><span class="pbc-no">'+esc(x.no)+'</span><b>'+esc(x.name)+'</b>'
+        +'<span class="pbc-st '+esc(x.status)+'">'+esc(ST[x.status]||x.status)+'</span>'
+        +'<span>'+esc(x.cadence)+' · '+esc(x.date||x.expect_date||'—')+'</span>'
+        +'<span class="pbc-note">'+esc(d||x.note)+'</span></div>';
+    }).join('')+'</div>';
+    box.innerHTML=head+note+all;
+  }
+  function load(){
+    fetch('/api/ext/platform-contract'+sc(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(j){if(j&&j.platforms){PC=j;render()}})
+      .catch(function(){});
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t)return;
+    if(t.getAttribute&&t.getAttribute('data-pbc-toggle')){OPEN=!OPEN;SIG='';render();return}
+    if(t.closest&&(t.closest('.pb-item')||t.closest('.sb-chip')||t.closest('#swapExchange')||t.closest('#backPrevPlatform'))){
+      if(T)clearTimeout(T);T=setTimeout(function(){T=null;render()},60);
+    }
+  },true);
+  load();setInterval(load,60000);
 })();
 </script>
 </body>

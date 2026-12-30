@@ -1,7 +1,7 @@
 {
   "schema": "daily_selection_verification/v1",
   "ok": true,
-  "checked_at": "2026-12-30T20:53:02+08:00",
+  "checked_at": "2026-12-30T21:15:41+08:00",
   "verification_date": "2026-12-30",
   "quote_date": "2026-12-30",
   "quote_count": 0,
@@ -15,7 +15,7 @@
       "expected_date": "2026-12-30",
       "last_date": "2026-12-28",
       "status": "missing_upstream",
-      "checked_minute": 1253,
+      "checked_minute": 1275,
       "note": "时点已过但当日未生成：上游定时任务缺产出，平台拒绝把上一期内容当当前，也不补造名单。"
     }
   ],

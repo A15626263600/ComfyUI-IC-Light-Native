@@ -142,15 +142,27 @@ GATE_KEY_TO_DOMAIN: Dict[str, str] = {
 # zzshare 当日快照可派生的域（网关限频时服务实际返回的当日数据来源）
 ZZ_DOMAINS = {"ztpool", "theme", "aiboost", "ladder", "alpha", "pick945", "pick1315", "prev_ladder"}
 
-# 无 gate、无 zzshare 时的本地文件兜底观测（相对 snapshot 目录；alpha 例外在 app data/）
+# 本地文件兜底观测（相对 snapshot 目录；APP_DATA 相对应用根目录）。
+# 当日可写层排在同日镜像之前：旧同步 date-gate 不得覆盖当日已落盘产出。
 FALLBACK_FILES: Dict[str, Tuple[str, Tuple[str, ...]]] = {
-    "pick945": ("data", ("pick945.json", "latest_date")),
-    "pick1315": ("data", ("pick1315.json", "latest_date")),
+    "pick945": ("AUTOGEN", ("pick945.json", "latest_date")),
+    "pick1315": ("AUTOGEN", ("pick1315.json", "latest_date")),
     "fundflow": ("data", ("top5_fundflow.json", "latest")),
     "eod": ("data", ("eod_latest.json", "date")),
     "macro": ("api", ("ext_macro.json", "date")),
     "prev_ladder": ("data", ("prev_ladder.json", "date")),
-    "alpha": ("APP_DATA", ("alpha_signals.json", "date")),
+    "alpha": ("APP_DATA", ("alpha_shadow.json", "date")),
+}
+# 每个域的候选观测源（按当日可写层 → 当日本地引擎 → 历史镜像顺序）
+OBS_CANDIDATES: Dict[str, Tuple[Tuple[str, str], ...]] = {
+    "pick945": (("snapshot/autogen/pick945.json", "latest_date"),
+                ("snapshot/data/pick945.json", "latest_date"),
+                ("snapshot/mirror/data/pick945.json", "latest_date")),
+    "pick1315": (("snapshot/autogen/pick1315.json", "latest_date"),
+                 ("snapshot/data/pick1315.json", "latest_date"),
+                 ("snapshot/mirror/data/pick1315.json", "latest_date")),
+    "alpha": (("data/alpha_shadow.json", "date"),
+              ("data/alpha_signals.json", "date")),
 }
 
 
@@ -470,14 +482,19 @@ def _fallback_observed(key: str) -> Optional[Tuple[str, str]]:
     if key not in FALLBACK_FILES:
         return None
     sub, (fname, field) = FALLBACK_FILES[key]
-    base = os.path.join(BASE_DIR, "data") if sub == "APP_DATA" else os.path.join(SNAP_DIR, sub)
+    if sub == "APP_DATA":
+        base = os.path.join(BASE_DIR, "data")
+    elif sub == "AUTOGEN":
+        base = os.path.join(SNAP_DIR, "autogen")
+    else:
+        base = os.path.join(SNAP_DIR, sub)
     d = _read_json(os.path.join(base, fname))
     if not d:
         return None
     v = _norm_date(d.get(field))
     if not v:
         return None
-    return v, f"本地快照 {fname}"
+    return v, f"本地快照 {sub}/{fname}"
 
 
 def audit_now(phase: Optional[Dict[str, Any]] = None, gate: Optional[Dict[str, Any]] = None,
@@ -490,8 +507,11 @@ def audit_now(phase: Optional[Dict[str, Any]] = None, gate: Optional[Dict[str, A
     ph = _norm_phase(phase, now)
     hm = _phase_now_hm(ph)
 
+    # 旧同步 date-gate（expected_date < 当日）只作历史归档参考，不得覆盖当日可写层产出
+    stale_gate = isinstance(gate, dict) and bool(
+        gate.get("expected_date") and _norm_date(gate.get("expected_date")) != ph["data_date"])
     gate_map: Dict[str, Dict[str, Any]] = {}
-    if isinstance(gate, dict):
+    if isinstance(gate, dict) and not stale_gate:
         for src in gate.get("sources") or []:
             if not isinstance(src, dict):
                 continue
@@ -521,11 +541,24 @@ def audit_now(phase: Optional[Dict[str, Any]] = None, gate: Optional[Dict[str, A
             continue
 
         observed, src_label = None, "无本地快照"
-        if key in gate_map:
+        if not stale_gate and key in gate_map:
             observed = _norm_date(gate_map[key].get("date"))
             src_label = f"云端核验 {gate_map[key].get('label') or key}"
+        # 当日可写层 / 当日本地引擎优先于任何旧同步归档
+        if observed is None and key in OBS_CANDIDATES:
+            for rel, field in OBS_CANDIDATES[key]:
+                doc = _read_json(os.path.join(BASE_DIR, rel))
+                if doc:
+                    v = _norm_date(doc.get(field))
+                    if v:
+                        observed, src_label = v, f"当日可写层 {rel}"
+                        break
         if observed is None and snap is not None and key in ZZ_DOMAINS:
             observed, src_label = snap_date, "zzshare 当日快照（live）"
+        # 旧 gate 只用于隔离旧目录归档，不覆盖上面已读到的当日层
+        if observed is None and stale_gate and key in gate_map:
+            observed = _norm_date(gate_map[key].get("date"))
+            src_label = f"历史归档（已隔离）{gate_map[key].get('label') or key}"
         if observed is None:
             fb = _fallback_observed(key)
             if fb:
@@ -558,7 +591,8 @@ def audit_now(phase: Optional[Dict[str, Any]] = None, gate: Optional[Dict[str, A
                 else:
                     status = "stale"
                     blocked = True
-                    note = f"数据日期 {observed} 不在当前时段允许集合 {allowed}，已拦截（不得标实时/当前）"
+                    note = (f"数据日期 {observed} 不在当前时段允许集合 {allowed}，"
+                            "仅隔离本数据域对应目录源，不得标实时/当前，不阻断其它平台当日产出")
                     pres = f"已拦截：旧数据 {observed}"
             elif temporal == "prev_day" and observed in (ph["core_date"], ph["today"], prev_trading_day(ph["today"])):
                 status = "prev_close"
@@ -567,7 +601,8 @@ def audit_now(phase: Optional[Dict[str, Any]] = None, gate: Optional[Dict[str, A
             else:
                 status = "stale"
                 blocked = True
-                note = f"数据日期 {observed} 早于允许日期 {allowed}，已拦截（不得标实时/当前）"
+                note = (f"数据日期 {observed} 早于允许日期 {allowed}，"
+                        "仅隔离本数据域对应目录源，不得标实时/当前，不阻断其它平台当日产出")
                 pres = f"已拦截：旧数据 {observed}"
         else:
             if temporal in ("intraday", "auction"):
