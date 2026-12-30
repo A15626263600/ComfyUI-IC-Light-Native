@@ -197,6 +197,17 @@ def check_gaps(cloud_get_fn, now: dt.datetime) -> List[Dict[str, Any]]:
         if hm < due:
             continue
         d = _read_data(cloud_get_fn, path)
+        # 当日 09:45 / 13:15 由本地引擎写入 snapshot/autogen/（server.py 当日可写层优先），
+        # 核验缺口须同源读取，避免把已落盘的当日两场次误报为缺失。
+        if key in ("pick945", "pick1315"):
+            _ag = os.path.join(SNAP, "autogen", key + ".json")
+            if os.path.isfile(_ag):
+                try:
+                    _aj = json.loads(open(_ag, encoding="utf-8").read())
+                    if _aj.get("latest_date") == today:
+                        d = _aj
+                except Exception:
+                    pass
         if key == "top5":
             rows = ((d or {}).get("predictions") or [])
             latest = max((r.get("base_date") for r in rows if r.get("base_date")), default=None)

@@ -1,7 +1,7 @@
 {
   "schema": "daily_selection_verification/v1",
   "ok": true,
-  "checked_at": "2026-12-30T19:41:05+08:00",
+  "checked_at": "2026-12-30T20:53:02+08:00",
   "verification_date": "2026-12-30",
   "quote_date": "2026-12-30",
   "quote_count": 0,
@@ -10,30 +10,12 @@
   "rule": "T-1 选出→T 日核验；T 日 09:45/13:15 选出→T 日收盘时点内验证；上游缺产出只告警不补造。",
   "gaps": [
     {
-      "key": "pick945",
-      "label": "09:45 盘前 AI 选股",
-      "expected_date": "2026-12-30",
-      "last_date": "2026-12-29",
-      "status": "missing_upstream",
-      "checked_minute": 1181,
-      "note": "时点已过但当日未生成：上游定时任务缺产出，平台拒绝把上一期内容当当前，也不补造名单。"
-    },
-    {
-      "key": "pick1315",
-      "label": "13:15 午后 AI 选股",
-      "expected_date": "2026-12-30",
-      "last_date": "2026-12-28",
-      "status": "missing_upstream",
-      "checked_minute": 1181,
-      "note": "时点已过但当日未生成：上游定时任务缺产出，平台拒绝把上一期内容当当前，也不补造名单。"
-    },
-    {
       "key": "top5",
       "label": "每日五股（收盘定格）",
       "expected_date": "2026-12-30",
       "last_date": "2026-12-28",
       "status": "missing_upstream",
-      "checked_minute": 1181,
+      "checked_minute": 1253,
       "note": "时点已过但当日未生成：上游定时任务缺产出，平台拒绝把上一期内容当当前，也不补造名单。"
     }
   ],
