@@ -8642,7 +8642,9 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     var hot=gs.filter(function(g){return (g.codes||[]).length>0&&g.count>0;});
     var brief=hot.slice(0,2).map(function(g){return esc(g.short||g.name)+' '+(s[g.k]||0);}).join(' · ');
     var dayShort=String((cx.calendar&&cx.calendar.date)||INFO.date||'').slice(5);
-    btn.innerHTML='<i class="sim-dot"></i>AI 时机 · '+(brief||'生成中')+' · '+(dayShort?dayShort+' ':'')+phaseTxt+(FILTER?' · 筛选中':'');
+    var winShort=String((cx.calendar&&cx.calendar.window_date)||'').slice(5);
+    var winTag=(winShort&&winShort!==dayShort)?' · 窗口'+winShort:'';
+    btn.innerHTML='<i class="sim-dot"></i>AI 时机 · '+(brief||'生成中')+' · '+(dayShort?dayShort+' ':'')+phaseTxt+winTag+(FILTER?' · 筛选中':'');
     var ctx=document.getElementById('simDockCtx');
     if(ctx){
       ctx.className='sim-ctx'+(cx.today_effective?' live':'');
