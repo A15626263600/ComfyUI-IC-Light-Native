@@ -53,7 +53,7 @@ SYSTEM_PROMPT = """你是严谨的 A 股短线「最佳交易时机」研究助�
 {
   "market_view": "≤60字，当日结构与当前时段的最佳操作节奏总述",
   "labels": [
-    {"k":"英文唯一key", "name":"分类名(4~8字)", "short":"badge短时机文案(≤8字，必须含时机词，如 09:45低吸 / 明日竞价买 / 冲高兑现 / 回踩再看 / 暂观望)",
+    {"k":"英文唯一key", "name":"分类名(4~8字)", "short":"badge短时机文案(≤8字，只写时机词、不要写日期，如 09:45低吸 / 13:15确认 / 冲高兑现 / 回踩再看 / 暂观望)",
      "action":"buy|sell|wait", "window":"默认最佳交易时间窗", "tone":"red|amber|green|blue|purple|gray",
      "rule":"全A未逐只研判个股归入本类的条件"}
   ],
@@ -63,8 +63,13 @@ SYSTEM_PROMPT = """你是严谨的 A 股短线「最佳交易时机」研究助�
 }
 
 硬性约束：
-1) labels 定义 4~6 个，必须至少含 1 个 buy、1 个 sell、1 个 wait；name 与 short 都要体现「何时交易最好」，short 必须互不相同且尽量含明确时机词（09:45 / 10:00 / 13:15 / 尾盘 / 次日 / 回踩 / 冲高），不得复述固定四状态；
-2) 结合 session.tradable：若当前不可下单（盘前/集合竞价/午休/收盘竞价/收盘结算/收盘定格/休市），所有 buy 类标签的 window 必须指向下一可下单时段，不得出现「立即/此刻买入」；
+1) labels 定义 4~6 个，必须至少含 1 个 buy、1 个 sell、1 个 wait；name 与 short 都要体现「何时交易最好」，short 必须互不相同、只写时机词且不含日期（09:45低吸 / 10:00回踩 / 13:15确认 / 尾盘再定 / 冲高兑现），不得复述固定四状态；
+2) **必须与日期时间严格配合**：结合 calendar.date（当日日期）、calendar.clock（当前时刻）、calendar.is_trading_day、session.tradable、calendar.window_date（窗口所属交易日）与 calendar.next_tradable_window（下一可下单时段）；所有 window 必须写明具体日期（MM-DD）与具体时点（HH:MM），日期统一写在 window，不写进 short：
+   - 收盘定格 / 收盘结算 / 收盘集合竞价 / 休市：所有标签的 window 必须写明具体下一交易日日期（MM-DD，例如 12-31 09:45-10:00），不得只写模糊的「次日」，更不得出现「立即/此刻/今日买入」；
+   - 集合竞价 / 开盘静默 / 盘前：买点窗口必须落到 calendar.date 09:30 之后的连续竞价时段并写明日期与具体时点；
+   - 午间休市：当日买点窗口必须落到 calendar.date 13:00-14:57 并写明日期与具体时点；
+   - 早盘 / 午后实时（tradable=true）：买点窗口必须落在当前仍可下单的时段内（早盘 09:30-11:30、午后 13:00-14:57），写明 calendar.date 与具体时点；若当前时刻已晚于某时点，不得再给出已过时的买点；
+   - market_view 必须点明当日日期、当前时段与可下单/休盘状态；
 3) picks 必须覆盖输入 candidates 中的全部 code，不得新增、不得遗漏；每个 pick 的 k 必须在 labels 中；
 4) rules 的每个 value 以及 default 必须是 labels 中已定义的 k；其中 rules.default **必须指向 action=wait 的标签**（无当日重点信号的全 A 个股默认观望待确认，不得默认标成买点或卖点）；
 5) 核心名单（core=true）若带风险提示，不要在 picks 中降级为 sell 类，可在 why 中提示风险；
@@ -176,16 +181,37 @@ def _normalize(parsed: Any, payload: Dict[str, Any]) -> Optional[Dict[str, Any]]
     if cands and len(picks) < max(1, int(len(cands) * 0.8)):
         return None
     used_short = set()
+    cal = payload.get("calendar") or {}
+    window_day = str(cal.get("window_date") or payload.get("date") or "")
+    tradable = bool(payload.get("session", {}).get("tradable"))
+
+    def bind_date(text: Any, limit: int = 48) -> str:
+        """把 AI 时间窗强制绑定具体交易日（MM-DD），杜绝只写「次日」或过时窗口。"""
+        t = _clamp(text, limit)
+        mmdd = window_day[5:] if len(window_day) >= 10 else ""
+        if not t:
+            return (mmdd + " " if mmdd else "") + ("当前可下单时段" if tradable else "下一可下单时段")
+        if mmdd and mmdd not in t and window_day not in t:
+            t = (mmdd + " " + t)[:limit]
+        elif mmdd and t.startswith(mmdd):
+            t = (mmdd + " " + t[len(mmdd):].lstrip())[:limit]
+        return t
+
     for x in labels:
+        if len(x["short"]) >= 5 and x["short"][2] == "-" and x["short"][:2].isdigit():
+            x["short"] = x["short"][5:].strip()[:9] or _clamp(x["name"], 8)
         if x["short"] in used_short:
             cand = _clamp(x["name"], 8)
             x["short"] = cand if cand not in used_short else _clamp(x["short"][:6] + x["name"][:2], 9)
         used_short.add(x["short"])
+        x["window"] = bind_date(x["window"], 48)
+    for p in picks.values():
+        p["window"] = bind_date(p["window"], 40)
     return {
         "schema": "ai_sim_plan/v1", "ok": True,
         "date": payload.get("date"), "phase": payload.get("phase"),
         "sig": payload.get("sig"), "input_sig": payload.get("input_sig"),
-        "session": payload.get("session"),
+        "session": payload.get("session"), "calendar": payload.get("calendar") or {},
         "model": llm.DEFAULT_MODEL,
         "market_view": _clamp(parsed.get("market_view"), 100),
         "labels": labels, "rules": rules, "picks": picks,

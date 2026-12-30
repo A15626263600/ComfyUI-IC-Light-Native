@@ -127,35 +127,68 @@ def _expected_day(now: dt.datetime) -> str:
     return now.date().isoformat()
 
 
+def _next_trading_day(now: dt.datetime) -> str:
+    d = now.date()
+    for step in range(1, 12):
+        cand = d + dt.timedelta(days=step)
+        if dc.is_trading_day(cand.isoformat()):
+            return cand.isoformat()
+    return (d + dt.timedelta(days=1)).isoformat()
+
+
+def _calendar(now: dt.datetime) -> Dict[str, Any]:
+    """把当日日期、时钟、开休盘与下一可下单窗口明确交给 AI，避免笼统「次日」。"""
+    sess = _session(now)
+    day = _expected_day(now)
+    trading = dc.is_trading_day(day)
+    pid = sess["id"]
+    if trading and pid in ("pre", "auction", "preopen", "am"):
+        window_date, next_window = day, day + " 09:30-11:30"
+    elif trading and pid in ("lunch", "pm"):
+        window_date, next_window = day, day + " 13:00-14:57"
+    else:
+        window_date, next_window = _next_trading_day(now), _next_trading_day(now) + " 09:30-11:30"
+    return {
+        "date": day, "clock": now.strftime("%H:%M"),
+        "is_trading_day": trading, "tradable": sess["tradable"],
+        "session_id": pid, "session_label": sess["label"],
+        "window_date": window_date, "next_trading_day": _next_trading_day(now),
+        "next_tradable_window": next_window, "next_update": sess["next_update"],
+        "tradable_windows": ([day + " 09:30-11:30", day + " 13:00-14:57"] if trading else []),
+    }
+
+
 def _context(now: dt.datetime, day: str, sess: Dict[str, Any], carried: int = 0,
              ai_view: str = "") -> Dict[str, Any]:
     """语境由 AI 模拟层按「当日交易日 + 开休盘时段 + AI 自定义时机」自行判定。"""
     pid, tradable = sess["id"], sess["tradable"]
+    cal = _calendar(now)
+    prefix = "%s · %s（%s） · " % (day, sess["label"], "可下单" if tradable else "不可下单")
     if not dc.is_trading_day(day):
-        mode, headline = "non_trading_day", "非交易日 · 不生成当日模拟交易判断，旧标签已清空"
+        mode, headline = "non_trading_day", prefix + "非交易日 · 不生成当日模拟交易判断，旧标签已清空"
     elif tradable:
         mode = "intraday_live"
-        headline = sess["label"] + " · 开盘可下单，AI 自定义时机标签按当前时间窗生效"
+        headline = prefix + "开盘可下单，AI 自定义时机标签按当前时间窗生效"
     elif pid in ("pre", "auction", "preopen"):
         mode = "pre_open"
-        headline = sess["label"] + " · 尚未开盘，AI 买点窗口统一指向 09:30 后，09:30 起同步"
+        headline = prefix + "尚未开盘，AI 买点窗口统一指向 " + cal["next_tradable_window"] + " 之后"
     elif pid == "lunch":
         mode = "lunch_break"
-        headline = "午间休市 · 暂停当日买点，AI 时机窗口顺延至 13:00 午后开盘"
+        headline = prefix + "暂停当日买点，AI 时机窗口顺延至 " + cal["next_tradable_window"]
     elif pid in ("close_auction", "settle"):
         mode = "closing"
-        headline = sess["label"] + " · 当日可下单窗口已关闭，AI 买点窗口顺延下一交易日"
+        headline = prefix + "当日可下单窗口已关闭，AI 买点窗口顺延至 " + cal["next_tradable_window"]
     else:
         mode = "after_close"
-        headline = "收盘定格 · 今日已休盘，AI 自定义买点窗口统一指向下一交易日"
+        headline = prefix + "今日已休盘，AI 自定义买点窗口统一指向 " + cal["next_tradable_window"]
     if ai_view:
         headline += "｜" + ai_view
     return {
-        "mode": mode, "day": day, "session": sess,
+        "mode": mode, "day": day, "session": sess, "calendar": cal,
         "headline": headline,
         "today_effective": bool(tradable and dc.is_trading_day(day)),
         "carried_today": carried,
-        "carry_note": ("非可下单时段 · 顺延至下一可下单窗口 %d 只" % carried) if carried else "",
+        "carry_note": ("非可下单时段 · 顺延至 " + cal["next_tradable_window"] + "，涉及 %d 只" % carried) if carried else "",
         "next_update": sess["next_update"],
         "generated_at": now.isoformat(timespec="seconds"),
     }
@@ -345,6 +378,7 @@ def plan_payload(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
     usig = upstream_sig(n)
     return {
         "date": day, "phase": sess["label"], "session": sess, "sig": usig,
+        "calendar": _calendar(n),
         "input_sig": usig[:300] + ("|picks:%d" % len(candidates)),
         "market": _base_market_stats(scores, cache),
         "factor_top_n": top_n,
