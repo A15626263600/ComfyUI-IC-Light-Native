@@ -954,7 +954,7 @@ body.learn-open #dataContractBar{visibility:hidden}
 .sim-hi{outline:1px solid rgba(255,168,66,.7);outline-offset:2px;border-radius:8px}
 .sim-dim{opacity:.62}
 #simDock{position:fixed;right:14px;bottom:14px;z-index:9200;font-family:inherit}
-#simDockBtn{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,168,66,.55);background:rgba(22,28,40,.94);color:#ffd9a8;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+#simDockBtn{display:flex;align-items:center;gap:6px;padding:8px 12px;max-width:calc(100vw - 28px);white-space:nowrap;border-radius:999px;border:1px solid rgba(255,168,66,.55);background:rgba(22,28,40,.94);color:#ffd9a8;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
 #simDockBtn:hover{border-color:#ffa842;color:#fff}
 #simDockBtn .sim-dot{width:7px;height:7px;border-radius:50%;background:#ffa842;box-shadow:0 0 8px #ffa842}
 #simDockPanel{display:none;width:min(360px,calc(100vw - 28px));max-height:62vh;overflow:auto;margin-bottom:8px;padding:12px 13px;border-radius:12px;border:1px solid var(--border,#334155);background:rgba(15,20,30,.97);color:var(--ink,#e5e7eb);box-shadow:0 12px 36px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
@@ -962,6 +962,9 @@ body.learn-open #dataContractBar{visibility:hidden}
 #simDockPanel .sim-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 #simDockPanel .sim-h b{font-size:13px;color:#ffd9a8}
 #simDockPanel .sim-h span{font-size:10px;color:#94a3b8}
+#simDockPanel .sim-ctx{margin:-2px 0 9px;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,168,66,.3);background:rgba(255,168,66,.08);color:#ffd9a8;font-size:10px;line-height:1.5}
+#simDockPanel .sim-ctx.live{border-color:rgba(46,224,138,.32);background:rgba(46,224,138,.08);color:#9df0c5}
+#simDockPanel .sim-ctx small{display:block;color:#94a3b8;font-size:9.5px;margin-top:2px}
 #simDockPanel .sim-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
 #simDockPanel .sim-stat{padding:6px 4px;border-radius:8px;text-align:center;cursor:pointer;border:1px solid transparent;background:rgba(148,163,184,.08)}
 #simDockPanel .sim-stat b{display:block;font-size:15px;line-height:1.2}
@@ -8615,17 +8618,25 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     if(BUSY)return;BUSY=true;
     fetch('/api/ext/ai-sim-tags'+sc(),{cache:'no-store'})
       .then(function(r){return r.json()}).then(function(d){
-        if(!d||!d.ok||d.stale){TAGS={};INFO={date:'',phase:'',stale:true,summary:{}};}
+        if(!d||!d.ok||d.stale){TAGS={};INFO={date:'',phase:'',stale:true,summary:{},context:(d&&d.context)||null};}
         else{TAGS=d.tags||{};INFO=d;}
         LOADED=true;paint();renderDock();
       }).catch(function(){}).finally(function(){BUSY=false;});
   }
   function renderDock(){
     var btn=document.getElementById('simDockBtn');if(!btn)return;
-    var sig='';try{sig=JSON.stringify([INFO.date,INFO.phase,INFO.count,INFO.summary,FILTER,INFO.sources,INFO.focus_today,INFO.focus_tomorrow,INFO.focus_avoid_tomorrow])}catch(e){sig=String(Date.now())}
+    var sig='';try{sig=JSON.stringify([INFO.date,INFO.phase,INFO.count,INFO.summary,INFO.context,FILTER,INFO.sources,INFO.focus_today,INFO.focus_tomorrow,INFO.focus_avoid_tomorrow])}catch(e){sig=String(Date.now())}
     if(sig===_dockSig)return;_dockSig=sig;
     var s=INFO.summary||{},td=s.today_buy||0,tm=s.tomorrow_buy||0;
-    btn.innerHTML='<i class="sim-dot"></i>AI 模拟 · 今 '+td+' / 明 '+tm+(FILTER?' · 筛选中':'');
+    var cx=INFO.context||{},sess=cx.session||{},phaseTxt=INFO.phase||sess.label||'当日';
+    btn.innerHTML='<i class="sim-dot"></i>AI 模拟 · 今 '+td+' / 明 '+tm+' · '+phaseTxt+(FILTER?' · 筛选中':'');
+    var ctx=document.getElementById('simDockCtx');
+    if(ctx){
+      ctx.className='sim-ctx'+(cx.today_effective?' live':'');
+      ctx.innerHTML=esc(cx.headline||('口径：'+phaseTxt+' · '+(INFO.date||'—')))
+        +(cx.carry_note?'<small>'+esc(cx.carry_note)+'</small>':'')
+        +(cx.next_update?'<small>下次同步：'+esc(cx.next_update)+'</small>':'');
+    }
     var stats=document.getElementById('simDockStats');if(!stats)return;
     stats.innerHTML=STATES.map(function(st){
       return '<div class="sim-stat '+st[0]+(FILTER===st[0]?' active':'')+'" data-sim-filter="'+st[0]+'" title="点击在当前页面高亮该状态个股">'
@@ -8644,7 +8655,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     }).join('')||'<div class="sim-foot">当日数据未就绪，稍后自动刷新</div>';
     var foot=document.getElementById('simDockFoot');
     if(foot)foot.textContent='口径：'+(INFO.phase||'当日')+' · '+(INFO.date||'—')+' · 全 A '+(INFO.count||0)
-      +' 只逐只标注；随平台上游同步更新，非当日/过期判断自动清空。点击代码直达所属平台板块（角标为板块编号），依据真实日K四因子与当日落盘信号，仅作观察优先级，不自动交易、不构成投资建议。';
+      +' 只逐只标注；语境由 AI 按当日日期与开休盘自动判定（「今日买入」仅开盘可下单时段生效，午休/收盘自动顺延次日），随平台上游同步更新，非当日/过期判断自动清空。点击代码直达所属平台板块（角标为板块编号），依据真实日K四因子与当日落盘信号，仅作观察优先级，不自动交易、不构成投资建议。';
   }
   function initUI(){
     if(document.getElementById('simDock'))return;
@@ -8658,6 +8669,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
       ['01·05·07','allpicks','01 主线 / 05 低位 / 07 全平台选','实时概念热度、低位潜伏与跨平台只读汇总；个股同样逐只标注，标签依据按上述当日落盘来源映射']
     ];
     dock.innerHTML='<div id="simDockPanel"><div class="sim-h"><b>AI 模拟交易状态</b><span>三动作 · 四状态</span></div>'
+      +'<div class="sim-ctx" id="simDockCtx"></div>'
       +'<div class="sim-stats" id="simDockStats"></div><div id="simDockList"></div>'
       +'<div class="simFootWrap"><button class="sim-strat-btn" id="simStratBtn" type="button">对应板块选股策略 <i>展开查看 ▾</i></button>'
       +'<div class="sim-strat-body" id="simStratBody">'+STRATS.map(function(r){
@@ -8752,6 +8764,14 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
   // 随平台同步更新：20 秒核验上游签名与判定阶段，签名未变不写 DOM
   setInterval(function(){if(!document.hidden)load();},20000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden){window.__simLastLoad=Date.now();load();}});
+  // 开盘 / 午休 / 收盘等时段跨界立即重同步，确保语境与当日日期、开休盘一致
+  var _simSessionKey='';
+  try{_simSessionKey=(typeof marketPhase==='function')?marketPhase().sessionKey:'';}catch(e){}
+  setInterval(function(){
+    if(document.hidden)return;
+    var k='';try{k=(typeof marketPhase==='function')?marketPhase().sessionKey:'';}catch(e){}
+    if(k&&k!==_simSessionKey){_simSessionKey=k;load();}
+  },5000);
   try{
     // 只关心新增/移除的个股槽位，不监听全量属性/文本变化，避免被实时轮询不断唤醒
     var mo=new MutationObserver(function(ms){

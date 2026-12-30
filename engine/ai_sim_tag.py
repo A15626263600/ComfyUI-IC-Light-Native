@@ -3,15 +3,22 @@
 """全平台个股「AI 模拟交易状态」标签（旁路研究层，不进入线上选池与概率）。
 
 三动作四状态：
-  - today_buy     今日买入   —— 当日已定格重点观察（09:45 / 13:15 / 每日五股 / 04 持仓）
-  - tomorrow_buy  明日买入   —— 次日重点观察（AI 预测候选 / 每日五股次日验证 / 04 观察池 / 四因子前 0.5%）
-  - tomorrow_sell 明日卖出   —— 次日规避或离场（08 高风险 / 日K加速段排除 / 大跌破位）
+  - today_buy     今日买入   —— 仅在当日**开盘可交易时段**（09:30–11:30 / 13:00–14:57）生效；
+                               当日重点观察（09:45 / 13:15 / 每日五股 / 04 持仓）
+  - tomorrow_buy  明日买入   —— 次日重点观察（AI 预测候选 / 每日五股次日验证 / 04 观察池 / 四因子前 0.5%，
+                               以及盘前/午休/收盘等非可交易时段由「今日买入」顺延的观察信号）
+  - tomorrow_sell 明日卖出   —— 次日规避或离场（06 高风险 / 日K加速段排除 / 大跌破位）
   - hold          继续持有   —— 中性维持观察，不新增买卖动作
+
+交易日与开休盘口径：
+  - 与 server.market_phase / 前端 marketPhase() 完全同口径的 10 段交易时段；
+  - 非交易日、盘前或 09:30 前主动 stale=true 清空，禁止旧判断跨日沿用；
+  - 午休 / 集合竞价 / 收盘结算 / 收盘定格一律不输出「今日买入」，今日信号自动顺延到「明日买入」并留痕；
+  - 时段、日期或上游落盘签名任一变化即同步重建，前端 20s 轮询 + 时段切换即时跟进。
 
 严格边界：
   - 全部依据来自当日真实落盘信号与现有日K四因子分位，不臆造概率、收益、仓位与买卖指令；
-  - 核心模型、四因子、每日五股、49 份定格哈希、42/42 镜像与线上概率一律不动；
-  - 非应展示交易日一律 stale=true 且清空标签，禁止旧数据当新数据。
+  - 核心模型、四因子、每日五股、49 份定格哈希、42/42 镜像与线上概率一律不动。
 """
 from __future__ import annotations
 
@@ -88,16 +95,86 @@ def _readj(path: str) -> Optional[Dict[str, Any]]:
         return None
 
 
-def _stage(now: dt.datetime) -> str:
-    """标签判定阶段：与 build/load/server 同口径，杜绝盘中旧判断跨收盘沿用。"""
+def _session(now: dt.datetime) -> Dict[str, Any]:
+    """交易时段：与 server.market_phase / 前端 marketPhase() 逐段同口径。
+
+    tradable=True 仅表示连续竞价、当日可下单窗口（09:30–11:30 / 13:00–14:57）；
+    盘前、集合竞价、午休、收盘竞价、结算与收盘定格均为不可下单时段。
+    """
     hm = now.hour * 60 + now.minute
-    return "收盘定格" if hm >= 15 * 60 else ("盘中" if hm >= 9 * 60 + 30 else "盘前")
+    t = now.date().isoformat()
+    if not dc.is_trading_day(t):
+        pid, label, tradable, nxt = "closed", "休市", False, "下一交易日 09:30 开盘"
+    elif hm < 9 * 60 + 15:
+        pid, label, tradable, nxt = "pre", "盘前", False, t + " 09:15 集合竞价后"
+    elif hm < 9 * 60 + 25:
+        pid, label, tradable, nxt = "auction", "集合竞价", False, t + " 09:30 开盘"
+    elif hm < 9 * 60 + 30:
+        pid, label, tradable, nxt = "preopen", "开盘静默", False, t + " 09:30 开盘"
+    elif hm < 11 * 60 + 30:
+        pid, label, tradable, nxt = "am", "早盘实时", True, t + " 11:30 上午定格"
+    elif hm < 13 * 60:
+        pid, label, tradable, nxt = "lunch", "午间休市", False, t + " 13:00 午后开盘"
+    elif hm < 14 * 60 + 57:
+        pid, label, tradable, nxt = "pm", "午后实时", True, t + " 15:10 收盘定格完成"
+    elif hm < 15 * 60:
+        pid, label, tradable, nxt = "close_auction", "收盘集合竞价", False, t + " 15:00 收盘"
+    elif hm < 15 * 60 + 10:
+        pid, label, tradable, nxt = "settle", "收盘结算", False, t + " 15:10 收盘定格完成"
+    else:
+        pid, label, tradable = "close", "收盘定格", False
+        nd = (now + dt.timedelta(days=1)).date().isoformat()
+        for step in range(1, 8):
+            cand = (now.date() + dt.timedelta(days=step)).isoformat()
+            if dc.is_trading_day(cand):
+                nd = cand
+                break
+        nxt = "%s 09:30 开盘（下一交易日）" % nd
+    return {"id": pid, "label": label, "tradable": tradable, "next_update": nxt}
+
+
+def _stage(now: dt.datetime) -> str:
+    """标签判定阶段：10 段交易时段中文名，与 server / 前端完全同口径。"""
+    return _session(now)["label"]
+
+
+def _context(now: dt.datetime, day: str, sess: Dict[str, Any], carried: int = 0) -> Dict[str, Any]:
+    """由 AI 模拟层按「当日交易日 + 开休盘时段 + 当日信号」自行判定语境，不套用固定文案。"""
+    pid, tradable = sess["id"], sess["tradable"]
+    if not dc.is_trading_day(day):
+        mode, headline = "non_trading_day", "非交易日 · 不生成当日模拟交易判断，旧标签已清空"
+    elif tradable:
+        mode = "intraday_live"
+        headline = sess["label"] + " · 开盘可下单，「今日买入」按当日落盘重点生效"
+    elif pid in ("pre", "auction", "preopen"):
+        mode = "pre_open"
+        headline = sess["label"] + " · 尚未开盘，今日买入暂不生效；09:30 开盘后按当日信号同步"
+    elif pid == "lunch":
+        mode = "lunch_break"
+        headline = "午间休市 · 暂停当日买入，今日重点顺延次日观察；13:00 开盘后恢复"
+    elif pid in ("close_auction", "settle"):
+        mode = "closing"
+        headline = sess["label"] + " · 当日买入窗口已关闭，「今日买入」不再生效，今日重点顺延为「明日买入」"
+    else:
+        mode = "after_close"
+        headline = "收盘定格 · 今日已休盘，「今日买入」不再生效，今日重点自动顺延为「明日买入」"
+    return {
+        "mode": mode, "day": day, "session": sess,
+        "headline": headline,
+        "today_effective": bool(tradable and dc.is_trading_day(day)),
+        "carried_today": carried,
+        "carry_note": ("今日重点顺延次日观察 %d 只" % carried) if carried else "",
+        "next_update": sess["next_update"],
+        "generated_at": now.isoformat(timespec="seconds"),
+    }
 
 
 def _sig(now: Optional[dt.datetime] = None) -> str:
-    """平台全部上游信号 + 交易日 + 判定阶段共同构成签名，任一变化即视为需重算。"""
+    """平台全部上游信号 + 交易日 + 开休盘时段共同构成签名，任一变化即视为需重算。"""
     n = now or _bj_now()
-    parts = ["day:" + _expected_day(n), "stage:" + _stage(n)]
+    sess = _session(n)
+    parts = ["day:" + _expected_day(n), "stage:" + sess["label"],
+             "session:" + sess["id"], "tradable:" + ("1" if sess["tradable"] else "0")]
     for rel in SIGNAL_FILES:
         p = os.path.join(BASE_DIR, rel)
         try:
@@ -202,14 +279,17 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
     global _LAST_SIG, _CACHE
     n = now or _bj_now()
     day = _expected_day(n)
-    phase = _stage(n)
+    sess = _session(n)
+    phase = sess["label"]
     sig = _sig(n)
-    if not dc.is_trading_day(day):
+    if not dc.is_trading_day(day) or sess["id"] in ("pre", "auction", "preopen"):
+        reason = "non_trading_day" if not dc.is_trading_day(day) else "before_open"
         doc = {"schema": "ai_sim_tags/v1", "ok": True, "date": day, "stale": True,
-               "reason": "non_trading_day", "phase": phase, "sig": "", "count": 0,
-               "tags": {}, "summary": {},
+               "reason": reason, "phase": phase, "session": sess,
+               "context": _context(n, day, sess, 0),
+               "sig": "", "count": 0, "tags": {}, "summary": {},
                "generated_at": n.isoformat(timespec="seconds"),
-               "note": "非交易日不生成当日模拟交易标签"}
+               "note": "非交易日或开盘前不生成当日模拟交易标签，禁止旧判断提前生效"}
         aio.atomic_write_json(OUT, doc)
         _CACHE, _LAST_SIG = doc, ""
         return doc
@@ -239,9 +319,12 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
         top_n = max(1, int(len(ordered) * 0.005))
         top_factor = [s[2:] for s, _ in ordered[:top_n]]
 
+        tradable = sess["tradable"]
+        carry_note = "" if tradable else "（%s不可下单·今日信号转次日观察）" % sess["label"]
         tags: Dict[str, Dict[str, Any]] = {}
         summary = {k: 0 for k in ORDER}
         summary["risk_flagged"] = 0
+        summary["carried_today"] = 0
         focus = {k: [] for k in ("today_buy", "tomorrow_buy", "tomorrow_sell")}
         core = sigs["core"]
 
@@ -272,14 +355,17 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
                 if c6 in top_factor:
                     tmr.append("四因子综合分全A前0.5%")
                 tdy = list(sigs["today"].get(c6) or [])
-                # 收盘后优先「明日买入」；盘中优先「今日买入」
-                hm = n.hour * 60 + n.minute
-                if hm >= 15 * 60 and tmr:
-                    state, why, pri = "tomorrow_buy", "；".join(dict.fromkeys(tmr))[:110], 1
-                elif tdy:
+                if tradable and tdy:
+                    # 仅开盘可交易时段输出「今日买入」
                     state, why, pri = "today_buy", "；".join(dict.fromkeys(tdy))[:110], 2
-                elif tmr:
-                    state, why, pri = "tomorrow_buy", "；".join(dict.fromkeys(tmr))[:110], 1
+                elif tmr or tdy:
+                    # 盘前/集合竞价/午休/收盘竞价/结算/收盘定格：今日信号一律顺延次日观察，不产生当日买入
+                    merged = list(dict.fromkeys(tmr + tdy))
+                    why = "；".join(merged)[:110]
+                    if not tradable and tdy:
+                        why = (why + carry_note)[:150]
+                        summary["carried_today"] += 1
+                    state, why, pri = "tomorrow_buy", why, 1
                 else:
                     state, why, pri = "hold", "无当日重点信号 · 维持观察，不新增买卖动作", 3
                 if warn:
@@ -299,7 +385,8 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
 
         doc = {
             "schema": "ai_sim_tags/v1", "ok": True, "date": day, "stale": False,
-            "phase": phase, "sig": sig, "count": len(tags), "summary": summary,
+            "phase": phase, "session": sess, "sig": sig, "count": len(tags), "summary": summary,
+            "context": _context(n, day, sess, summary.get("carried_today", 0)),
             "focus_today": focus["today_buy"], "focus_tomorrow": focus["tomorrow_buy"],
             "avoid_tomorrow": focus["tomorrow_sell"],
             "sources": {
@@ -312,6 +399,7 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
             "tags": tags,
             "generated_at": n.isoformat(timespec="seconds"),
             "note": ("AI 模拟交易状态标签（三动作四状态）· 全A真实日K四因子 + 当日落盘信号透明规则生成；"
+                     "「今日买入」仅在开盘可交易时段生效，盘前/午休/收盘等非可交易时段自动顺延次日观察；"
                      "仅作今日/明日观察优先级标注，不自动交易、不产生新概率与收益、不构成投资建议；"
                      "核心模型/四因子/每日五股/定格档案均未改动"),
             "bypass_only": True, "model_unchanged": True,
@@ -321,26 +409,34 @@ def build(now: Optional[dt.datetime] = None, force: bool = False) -> Dict[str, A
         return doc
 
 
-def _empty(want: str, reason: str) -> Dict[str, Any]:
+def _empty(want: str, reason: str, sess: Optional[Dict[str, Any]] = None,
+           now: Optional[dt.datetime] = None) -> Dict[str, Any]:
+    n = now or _bj_now()
+    s = sess or _session(n)
     return {"ok": True, "date": want, "stale": True, "count": 0,
+            "phase": s.get("label", ""), "session": s,
+            "context": _context(n, want, s, 0),
             "tags": {}, "summary": {k: 0 for k in ORDER},
             "focus_today": [], "focus_tomorrow": [], "avoid_tomorrow": [],
             "reason": reason}
 
 
 def load(day: Optional[str] = None, now: Optional[dt.datetime] = None) -> Dict[str, Any]:
-    """读取标签并做当日 + 阶段 + 上游签名三重硬校验；任一不符一律清空并置 stale。"""
+    """读取标签并做当日 + 开休盘时段 + 上游签名三重硬校验；任一不符一律清空并置 stale。"""
     n = now or _bj_now()
     want = day or _expected_day(n)
+    sess = _session(n)
     if not dc.is_trading_day(want):
-        return _empty(want, "non_trading_day")
+        return _empty(want, "non_trading_day", sess, n)
+    if sess["id"] in ("pre", "auction", "preopen"):
+        return _empty(want, "before_open", sess, n)
     d = _readj(OUT)
     if not d or d.get("date") != want or d.get("stale"):
-        return _empty(want, "stale_or_missing")
-    if d.get("phase") != _stage(n):
-        return _empty(want, "phase_mismatch")
+        return _empty(want, "stale_or_missing", sess, n)
+    if d.get("phase") != sess["label"] or (d.get("session") or {}).get("id") != sess["id"]:
+        return _empty(want, "phase_mismatch", sess, n)
     if d.get("sig") != _sig(n):
-        return _empty(want, "signal_changed")
+        return _empty(want, "signal_changed", sess, n)
     return d
 
 

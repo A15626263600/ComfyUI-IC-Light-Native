@@ -1,0 +1,1 @@
+{"ok": true, "server_time": "2026-12-25T02:42:43+08:00", "phase": {"id": "pre", "label": "盘前", "frozen": true, "live": false}, "target_trading_day": "2026-12-24", "eod_date": "2026-12-24", "data_current": true, "need_freeze": false, "can_freeze": false, "reason": "已定格到 2026-12-24，无需更新"}

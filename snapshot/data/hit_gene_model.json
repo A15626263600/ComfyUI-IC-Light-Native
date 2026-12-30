@@ -1,7 +1,7 @@
 {
   "schema": "hit_gene/v1",
   "title": "AI命中规律参考组 · 10日一组自动升级",
-  "generated_at": "2026-12-30T11:22:28+08:00",
+  "generated_at": "2026-12-30T13:48:40+08:00",
   "window_days": 10,
   "generation": {
     "id": "G2",
@@ -36,7 +36,7 @@
       "samples": 50,
       "hit": 26,
       "hit_rate": 0.52,
-      "avg_ret": 0.511,
+      "avg_ret": 0.404,
       "latest_verified_date": "2026-12-29",
       "objective": "next_open_to_close_up",
       "objective_label": "次日开盘买→次日收盘（剔次日一字板）",
@@ -49,7 +49,7 @@
         "train_hit": 26,
         "train_periods": 10,
         "train_hit_rate": 0.52,
-        "train_avg_ret": 0.511,
+        "train_avg_ret": 0.404,
         "train_target_min": "2026-12-16",
         "train_target_max": "2026-12-29",
         "warmup": false,
@@ -72,7 +72,7 @@
             "ok_hr": 0.8,
             "no_hr": 0.45,
             "ok_avg": 2.398,
-            "no_avg": 0.039,
+            "no_avg": -0.095,
             "weight": 0.4776
           },
           {
@@ -91,8 +91,8 @@
             "no_n": 40,
             "ok_hr": 0.8,
             "no_hr": 0.45,
-            "ok_avg": 4.539,
-            "no_avg": -0.496,
+            "ok_avg": 4.52,
+            "no_avg": -0.625,
             "weight": 0.4434
           },
           {
@@ -111,8 +111,8 @@
             "no_n": 8,
             "ok_hr": 0.594,
             "no_hr": 0.25,
-            "ok_avg": 1.009,
-            "no_avg": -0.667,
+            "ok_avg": 0.848,
+            "no_avg": -0.69,
             "weight": 0.412
           },
           {
@@ -131,8 +131,8 @@
             "no_n": 15,
             "ok_hr": 0.6,
             "no_hr": 0.333,
-            "ok_avg": 0.915,
-            "no_avg": -0.433,
+            "ok_avg": 0.91,
+            "no_avg": -0.776,
             "weight": 0.3571
           }
         ],
@@ -165,8 +165,8 @@
             "ok_hr": 0.55,
             "no_hr": 0.4,
             "lift": 0.15,
-            "ok_avg": 0.881,
-            "no_avg": -0.969,
+            "ok_avg": 0.833,
+            "no_avg": -1.312,
             "op": "<=",
             "th": 41.0562
           },
@@ -186,8 +186,8 @@
             "ok_hr": 0.6,
             "no_hr": 0.467,
             "lift": 0.133,
-            "ok_avg": 1.791,
-            "no_avg": -0.343,
+            "ok_avg": 1.953,
+            "no_avg": -0.629,
             "op": "<=",
             "th": 33.1716
           },
@@ -207,8 +207,8 @@
             "ok_hr": 0.8,
             "no_hr": 0.45,
             "lift": 0.35,
-            "ok_avg": 4.539,
-            "no_avg": -0.496,
+            "ok_avg": 4.52,
+            "no_avg": -0.625,
             "op": ">=",
             "th": 5.3136
           },
@@ -228,8 +228,8 @@
             "ok_hr": 0.594,
             "no_hr": 0.25,
             "lift": 0.344,
-            "ok_avg": 1.009,
-            "no_avg": -0.667,
+            "ok_avg": 0.848,
+            "no_avg": -0.69,
             "op": "<=",
             "th": 16.9206
           },
@@ -250,7 +250,7 @@
             "no_hr": 0.45,
             "lift": 0.35,
             "ok_avg": 2.398,
-            "no_avg": 0.039,
+            "no_avg": -0.095,
             "op": "<=",
             "th": 4.1302
           },
@@ -270,8 +270,8 @@
             "ok_hr": 0.525,
             "no_hr": 0.5,
             "lift": 0.025,
-            "ok_avg": 0.309,
-            "no_avg": 1.319,
+            "ok_avg": 0.285,
+            "no_avg": 0.88,
             "op": ">=",
             "th": 0.9558
           },
@@ -291,7 +291,7 @@
             "ok_hr": 0.575,
             "no_hr": 0.3,
             "lift": 0.275,
-            "ok_avg": 1.28,
+            "ok_avg": 1.147,
             "no_avg": -2.567,
             "op": "<=",
             "th": 8.406
@@ -312,8 +312,8 @@
             "ok_hr": 0.6,
             "no_hr": 0.333,
             "lift": 0.267,
-            "ok_avg": 0.915,
-            "no_avg": -0.433,
+            "ok_avg": 0.91,
+            "no_avg": -0.776,
             "op": "<=",
             "th": 22.49
           },
@@ -333,8 +333,8 @@
             "ok_hr": 0.6,
             "no_hr": 0.5,
             "lift": 0.1,
-            "ok_avg": 2.777,
-            "no_avg": -0.056,
+            "ok_avg": 2.339,
+            "no_avg": -0.08,
             "op": ">=",
             "th": 61.112
           }
@@ -410,7 +410,7 @@
       "samples": 50,
       "hit": 28,
       "hit_rate": 0.56,
-      "avg_ret": 0.939,
+      "avg_ret": 0.768,
       "latest_verified_date": "2026-12-29",
       "objective": "next_open_to_close_up",
       "objective_label": "次日开盘买→次日收盘（剔次日一字板）",
@@ -423,7 +423,7 @@
         "train_hit": 28,
         "train_periods": 10,
         "train_hit_rate": 0.56,
-        "train_avg_ret": 0.939,
+        "train_avg_ret": 0.768,
         "train_target_min": "2026-12-16",
         "train_target_max": "2026-12-29",
         "warmup": false,
@@ -446,7 +446,7 @@
             "ok_hr": 0.9,
             "no_hr": 0.475,
             "ok_avg": 2.522,
-            "no_avg": 0.544,
+            "no_avg": 0.329,
             "weight": 0.5533
           },
           {
@@ -465,8 +465,8 @@
             "no_n": 20,
             "ok_hr": 0.7,
             "no_hr": 0.35,
-            "ok_avg": 1.471,
-            "no_avg": 0.142,
+            "ok_avg": 1.357,
+            "no_avg": -0.116,
             "weight": 0.5298
           },
           {
@@ -486,7 +486,7 @@
             "ok_hr": 0.875,
             "no_hr": 0.5,
             "ok_avg": 4.129,
-            "no_avg": 0.539,
+            "no_avg": 0.271,
             "weight": 0.4915
           },
           {
@@ -505,8 +505,8 @@
             "no_n": 25,
             "ok_hr": 0.72,
             "no_hr": 0.4,
-            "ok_avg": 2.194,
-            "no_avg": -0.315,
+            "ok_avg": 2.155,
+            "no_avg": -0.62,
             "weight": 0.429
           }
         ],
@@ -539,8 +539,8 @@
             "ok_hr": 0.72,
             "no_hr": 0.4,
             "lift": 0.32,
-            "ok_avg": 2.194,
-            "no_avg": -0.315,
+            "ok_avg": 2.155,
+            "no_avg": -0.62,
             "op": "<=",
             "th": 29.4485
           },
@@ -561,7 +561,7 @@
             "no_hr": 0.44,
             "lift": 0.24,
             "ok_avg": 2.356,
-            "no_avg": -0.477,
+            "no_avg": -0.82,
             "op": "<=",
             "th": 34.5685
           },
@@ -581,8 +581,8 @@
             "ok_hr": 0.7,
             "no_hr": 0.525,
             "lift": 0.175,
-            "ok_avg": 2.994,
-            "no_avg": 0.426,
+            "ok_avg": 2.651,
+            "no_avg": 0.297,
             "op": ">=",
             "th": 5.1302
           },
@@ -603,7 +603,7 @@
             "no_hr": 0.5,
             "lift": 0.375,
             "ok_avg": 4.129,
-            "no_avg": 0.539,
+            "no_avg": 0.271,
             "op": "<=",
             "th": 8.9958
           },
@@ -624,7 +624,7 @@
             "no_hr": 0.475,
             "lift": 0.425,
             "ok_avg": 2.522,
-            "no_avg": 0.544,
+            "no_avg": 0.329,
             "op": "<=",
             "th": 3.7848
           },
@@ -644,8 +644,8 @@
             "ok_hr": 0.575,
             "no_hr": 0.5,
             "lift": 0.075,
-            "ok_avg": 0.91,
-            "no_avg": 1.055,
+            "ok_avg": 0.806,
+            "no_avg": 0.616,
             "op": ">=",
             "th": 0.9488
           },
@@ -665,7 +665,7 @@
             "ok_hr": 0.6,
             "no_hr": 0.4,
             "lift": 0.2,
-            "ok_avg": 1.232,
+            "ok_avg": 1.018,
             "no_avg": -0.233,
             "op": "<=",
             "th": 6.912
@@ -686,8 +686,8 @@
             "ok_hr": 0.7,
             "no_hr": 0.35,
             "lift": 0.35,
-            "ok_avg": 1.471,
-            "no_avg": 0.142,
+            "ok_avg": 1.357,
+            "no_avg": -0.116,
             "op": "<=",
             "th": 20.448
           },
@@ -708,7 +708,7 @@
             "no_hr": 0.467,
             "lift": 0.233,
             "ok_avg": 2.411,
-            "no_avg": -0.042,
+            "no_avg": -0.328,
             "op": "<=",
             "th": 59.8
           }
@@ -1900,7 +1900,7 @@
         "train_hit": 26,
         "train_periods": 10,
         "train_hit_rate": 0.52,
-        "train_avg_ret": 0.511,
+        "train_avg_ret": 0.404,
         "train_target_min": "2026-12-16",
         "train_target_max": "2026-12-29",
         "warmup": false,
@@ -1923,7 +1923,7 @@
             "ok_hr": 0.8,
             "no_hr": 0.45,
             "ok_avg": 2.398,
-            "no_avg": 0.039,
+            "no_avg": -0.095,
             "weight": 0.4776
           },
           {
@@ -1942,8 +1942,8 @@
             "no_n": 40,
             "ok_hr": 0.8,
             "no_hr": 0.45,
-            "ok_avg": 4.539,
-            "no_avg": -0.496,
+            "ok_avg": 4.52,
+            "no_avg": -0.625,
             "weight": 0.4434
           },
           {
@@ -1962,8 +1962,8 @@
             "no_n": 8,
             "ok_hr": 0.594,
             "no_hr": 0.25,
-            "ok_avg": 1.009,
-            "no_avg": -0.667,
+            "ok_avg": 0.848,
+            "no_avg": -0.69,
             "weight": 0.412
           },
           {
@@ -1982,8 +1982,8 @@
             "no_n": 15,
             "ok_hr": 0.6,
             "no_hr": 0.333,
-            "ok_avg": 0.915,
-            "no_avg": -0.433,
+            "ok_avg": 0.91,
+            "no_avg": -0.776,
             "weight": 0.3571
           }
         ],
@@ -2016,8 +2016,8 @@
             "ok_hr": 0.55,
             "no_hr": 0.4,
             "lift": 0.15,
-            "ok_avg": 0.881,
-            "no_avg": -0.969,
+            "ok_avg": 0.833,
+            "no_avg": -1.312,
             "op": "<=",
             "th": 41.0562
           },
@@ -2037,8 +2037,8 @@
             "ok_hr": 0.6,
             "no_hr": 0.467,
             "lift": 0.133,
-            "ok_avg": 1.791,
-            "no_avg": -0.343,
+            "ok_avg": 1.953,
+            "no_avg": -0.629,
             "op": "<=",
             "th": 33.1716
           },
@@ -2058,8 +2058,8 @@
             "ok_hr": 0.8,
             "no_hr": 0.45,
             "lift": 0.35,
-            "ok_avg": 4.539,
-            "no_avg": -0.496,
+            "ok_avg": 4.52,
+            "no_avg": -0.625,
             "op": ">=",
             "th": 5.3136
           },
@@ -2079,8 +2079,8 @@
             "ok_hr": 0.594,
             "no_hr": 0.25,
             "lift": 0.344,
-            "ok_avg": 1.009,
-            "no_avg": -0.667,
+            "ok_avg": 0.848,
+            "no_avg": -0.69,
             "op": "<=",
             "th": 16.9206
           },
@@ -2101,7 +2101,7 @@
             "no_hr": 0.45,
             "lift": 0.35,
             "ok_avg": 2.398,
-            "no_avg": 0.039,
+            "no_avg": -0.095,
             "op": "<=",
             "th": 4.1302
           },
@@ -2121,8 +2121,8 @@
             "ok_hr": 0.525,
             "no_hr": 0.5,
             "lift": 0.025,
-            "ok_avg": 0.309,
-            "no_avg": 1.319,
+            "ok_avg": 0.285,
+            "no_avg": 0.88,
             "op": ">=",
             "th": 0.9558
           },
@@ -2142,7 +2142,7 @@
             "ok_hr": 0.575,
             "no_hr": 0.3,
             "lift": 0.275,
-            "ok_avg": 1.28,
+            "ok_avg": 1.147,
             "no_avg": -2.567,
             "op": "<=",
             "th": 8.406
@@ -2163,8 +2163,8 @@
             "ok_hr": 0.6,
             "no_hr": 0.333,
             "lift": 0.267,
-            "ok_avg": 0.915,
-            "no_avg": -0.433,
+            "ok_avg": 0.91,
+            "no_avg": -0.776,
             "op": "<=",
             "th": 22.49
           },
@@ -2184,8 +2184,8 @@
             "ok_hr": 0.6,
             "no_hr": 0.5,
             "lift": 0.1,
-            "ok_avg": 2.777,
-            "no_avg": -0.056,
+            "ok_avg": 2.339,
+            "no_avg": -0.08,
             "op": ">=",
             "th": 61.112
           }
@@ -2201,7 +2201,7 @@
       "verified_days": 12,
       "samples": 50,
       "hit_rate": 0.52,
-      "avg_ret": 0.511,
+      "avg_ret": 0.404,
       "latest_verified_date": "2026-12-29"
     },
     "top5_main": {
@@ -2835,7 +2835,7 @@
         "train_hit": 28,
         "train_periods": 10,
         "train_hit_rate": 0.56,
-        "train_avg_ret": 0.939,
+        "train_avg_ret": 0.768,
         "train_target_min": "2026-12-16",
         "train_target_max": "2026-12-29",
         "warmup": false,
@@ -2858,7 +2858,7 @@
             "ok_hr": 0.9,
             "no_hr": 0.475,
             "ok_avg": 2.522,
-            "no_avg": 0.544,
+            "no_avg": 0.329,
             "weight": 0.5533
           },
           {
@@ -2877,8 +2877,8 @@
             "no_n": 20,
             "ok_hr": 0.7,
             "no_hr": 0.35,
-            "ok_avg": 1.471,
-            "no_avg": 0.142,
+            "ok_avg": 1.357,
+            "no_avg": -0.116,
             "weight": 0.5298
           },
           {
@@ -2898,7 +2898,7 @@
             "ok_hr": 0.875,
             "no_hr": 0.5,
             "ok_avg": 4.129,
-            "no_avg": 0.539,
+            "no_avg": 0.271,
             "weight": 0.4915
           },
           {
@@ -2917,8 +2917,8 @@
             "no_n": 25,
             "ok_hr": 0.72,
             "no_hr": 0.4,
-            "ok_avg": 2.194,
-            "no_avg": -0.315,
+            "ok_avg": 2.155,
+            "no_avg": -0.62,
             "weight": 0.429
           }
         ],
@@ -2951,8 +2951,8 @@
             "ok_hr": 0.72,
             "no_hr": 0.4,
             "lift": 0.32,
-            "ok_avg": 2.194,
-            "no_avg": -0.315,
+            "ok_avg": 2.155,
+            "no_avg": -0.62,
             "op": "<=",
             "th": 29.4485
           },
@@ -2973,7 +2973,7 @@
             "no_hr": 0.44,
             "lift": 0.24,
             "ok_avg": 2.356,
-            "no_avg": -0.477,
+            "no_avg": -0.82,
             "op": "<=",
             "th": 34.5685
           },
@@ -2993,8 +2993,8 @@
             "ok_hr": 0.7,
             "no_hr": 0.525,
             "lift": 0.175,
-            "ok_avg": 2.994,
-            "no_avg": 0.426,
+            "ok_avg": 2.651,
+            "no_avg": 0.297,
             "op": ">=",
             "th": 5.1302
           },
@@ -3015,7 +3015,7 @@
             "no_hr": 0.5,
             "lift": 0.375,
             "ok_avg": 4.129,
-            "no_avg": 0.539,
+            "no_avg": 0.271,
             "op": "<=",
             "th": 8.9958
           },
@@ -3036,7 +3036,7 @@
             "no_hr": 0.475,
             "lift": 0.425,
             "ok_avg": 2.522,
-            "no_avg": 0.544,
+            "no_avg": 0.329,
             "op": "<=",
             "th": 3.7848
           },
@@ -3056,8 +3056,8 @@
             "ok_hr": 0.575,
             "no_hr": 0.5,
             "lift": 0.075,
-            "ok_avg": 0.91,
-            "no_avg": 1.055,
+            "ok_avg": 0.806,
+            "no_avg": 0.616,
             "op": ">=",
             "th": 0.9488
           },
@@ -3077,7 +3077,7 @@
             "ok_hr": 0.6,
             "no_hr": 0.4,
             "lift": 0.2,
-            "ok_avg": 1.232,
+            "ok_avg": 1.018,
             "no_avg": -0.233,
             "op": "<=",
             "th": 6.912
@@ -3098,8 +3098,8 @@
             "ok_hr": 0.7,
             "no_hr": 0.35,
             "lift": 0.35,
-            "ok_avg": 1.471,
-            "no_avg": 0.142,
+            "ok_avg": 1.357,
+            "no_avg": -0.116,
             "op": "<=",
             "th": 20.448
           },
@@ -3120,7 +3120,7 @@
             "no_hr": 0.467,
             "lift": 0.233,
             "ok_avg": 2.411,
-            "no_avg": -0.042,
+            "no_avg": -0.328,
             "op": "<=",
             "th": 59.8
           }
@@ -3136,7 +3136,7 @@
       "verified_days": 12,
       "samples": 50,
       "hit_rate": 0.56,
-      "avg_ret": 0.939,
+      "avg_ret": 0.768,
       "latest_verified_date": "2026-12-29"
     },
     "pick945": {
@@ -4268,7 +4268,7 @@
             "n": 5,
             "hit": 2,
             "hit_rate": 0.4,
-            "avg_ret": 1.408,
+            "avg_ret": 0.341,
             "objective": "next_open_to_close_up",
             "status": "verified"
           },
@@ -4276,7 +4276,7 @@
             "n": 5,
             "hit": 2,
             "hit_rate": 0.4,
-            "avg_ret": 0.205,
+            "avg_ret": -1.51,
             "objective": "next_open_to_close_up",
             "status": "verified"
           },
@@ -4718,7 +4718,7 @@
         "samples": 50,
         "hit": 26,
         "hit_rate": 0.52,
-        "avg_ret": 0.511,
+        "avg_ret": 0.404,
         "latest_verified_date": "2026-12-29",
         "objective": "next_open_to_close_up",
         "objective_label": "次日开盘买→次日收盘（剔次日一字板）"
@@ -4728,7 +4728,7 @@
         "samples": 50,
         "hit": 28,
         "hit_rate": 0.56,
-        "avg_ret": 0.939,
+        "avg_ret": 0.768,
         "latest_verified_date": "2026-12-29",
         "objective": "next_open_to_close_up",
         "objective_label": "次日开盘买→次日收盘（剔次日一字板）"
@@ -5955,7 +5955,7 @@
             "board": "主板",
             "bucket": null,
             "hit": false,
-            "ret": -4.1494,
+            "ret": -7.5726,
             "objective": "next_open_to_close_up",
             "feat": {
               "mom5": 42.17,
@@ -5975,7 +5975,7 @@
             "board": "创业板",
             "bucket": null,
             "hit": true,
-            "ret": 12.037,
+            "ret": 15.2778,
             "objective": "next_open_to_close_up",
             "feat": {
               "mom5": 23.636,
@@ -5995,7 +5995,7 @@
             "board": "主板",
             "bucket": null,
             "hit": false,
-            "ret": -3.3627,
+            "ret": -4.3235,
             "objective": "next_open_to_close_up",
             "feat": {
               "mom5": 13.491,
@@ -6035,7 +6035,7 @@
             "board": "主板",
             "bucket": null,
             "hit": false,
-            "ret": -5.4638,
+            "ret": -9.6569,
             "objective": "next_open_to_close_up",
             "feat": {
               "mom5": 30.466,
@@ -7241,7 +7241,7 @@
             "board": "主板",
             "bucket": null,
             "hit": false,
-            "ret": -4.1494,
+            "ret": -7.5726,
             "objective": "next_open_to_close_up",
             "feat": {
               "mom5": 42.17,
@@ -7261,7 +7261,7 @@
             "board": "主板",
             "bucket": null,
             "hit": false,
-            "ret": -3.3627,
+            "ret": -4.3235,
             "objective": "next_open_to_close_up",
             "feat": {
               "mom5": 13.491,
@@ -7301,7 +7301,7 @@
             "board": "主板",
             "bucket": null,
             "hit": false,
-            "ret": -5.4638,
+            "ret": -9.6569,
             "objective": "next_open_to_close_up",
             "feat": {
               "mom5": 30.466,
@@ -8005,5 +8005,5 @@
     "order": "参考组综合分=0.6×同法基础分归一分+0.4×基因加权命中率；无启用基因时按基础分同法复选"
   },
   "note": "本模型只做参考组与命中统计观察：不替换主组、不补位、不改变主模型权重与排序；AI 规律每 10 个已验证交易日为一组自动升级，每日用最近 10 个验证日真实命中样本重学；样本不足法定门槛时标预热期，不启用统计基因；历史命中不等于未来表现，不构成投资建议。",
-  "input_sig": "f732b022c5a2c6277b43ed0a57a244e199e83bbe"
+  "input_sig": "e0ea8d2712a3fb202eff14a9fd993994ab5e9c9f"
 }

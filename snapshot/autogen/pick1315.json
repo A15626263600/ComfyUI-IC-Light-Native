@@ -1,87 +1,108 @@
 {
   "title": "13:15 多梯队 AI 选股",
-  "updated_at": "2026-12-29T06:53:06.284Z",
+  "updated_at": "2026-12-30T05:32:16.969Z",
   "session_code": "1315",
   "cutoff": "13:15",
   "model_version": "1.0.0",
-  "latest_date": "2026-12-29",
+  "latest_date": "2026-12-30",
   "dates": [
-    "2026-12-29"
+    "2026-12-30"
   ],
-  "session": "页面自动生成（北京 14:53:06）",
-  "quote_time": "20261229145304",
+  "session": "页面自动生成（北京 13:32:16）",
+  "quote_time": "20261230133216",
   "picks": [
     {
-      "code": "sz002553",
-      "name": "南方精工",
-      "price_at_pick": 16.41,
-      "prob": 31.89,
+      "code": "sz002594",
+      "name": "比亚迪",
+      "price_at_pick": 77.88,
+      "prob": 32.66,
       "bucket": "trend",
       "bucket_name": "趋势股",
-      "candidate_count": 104,
-      "clean_count": 104,
+      "candidate_count": 103,
+      "clean_count": 103,
       "is_yiziban": false,
-      "quote_time": "20261229145303",
-      "reason": "趋势股 · 31.9% 条件上涨概率 · 连涨形态与资金结构驱动 · 封板状态、量比"
+      "quote_time": "20261230133212",
+      "reason": "趋势股 · 32.7% 条件上涨概率 · 连涨形态与资金结构驱动 · 主力净额、量比"
     },
     {
-      "code": "sh605011",
-      "name": "杭州热电",
-      "price_at_pick": 15.91,
-      "prob": 68.09,
+      "code": "sz003029",
+      "name": "吉大正元",
+      "price_at_pick": 28.56,
+      "prob": 70.27,
       "bucket": "first",
       "bucket_name": "首板",
       "candidate_count": 36,
-      "clean_count": 36,
+      "clean_count": 35,
       "is_yiziban": false,
-      "quote_time": "20261229145303",
-      "reason": "首板 · 68.1% 条件上涨概率 · 模型置信度 18% · "
+      "quote_time": "20261230133215",
+      "reason": "首板 · 70.3% 条件上涨概率 · 模型置信度 22% · 封单强度"
     },
     {
-      "code": "sh600868",
-      "name": "梅雁吉祥",
-      "price_at_pick": 2.79,
-      "prob": 48.97,
+      "code": "sz003016",
+      "name": "欣贺股份",
+      "price_at_pick": 6.23,
+      "prob": 52.22,
       "bucket": "b2",
       "bucket_name": "二板",
-      "candidate_count": 5,
+      "candidate_count": 6,
       "clean_count": 5,
       "is_yiziban": false,
-      "quote_time": "20261229145303",
-      "reason": "二板 · 49.0% 条件上涨概率 · 模型置信度 12% · "
+      "quote_time": "20261230133212",
+      "reason": "二板 · 52.2% 条件上涨概率 · 模型置信度 12% · "
     },
     {
       "code": "sz002212",
       "name": "天融信",
-      "price_at_pick": 10.25,
-      "prob": 62.82,
-      "bucket": "b3",
-      "bucket_name": "三板",
+      "price_at_pick": 10.54,
+      "prob": 50.31,
+      "bucket": "b4",
+      "bucket_name": "四板",
       "candidate_count": 1,
       "clean_count": 1,
       "is_yiziban": false,
-      "quote_time": "20261229145303",
-      "reason": "三板 · 62.8% 条件上涨概率 · 模型置信度 17% · 封单强度"
+      "quote_time": "20261230133212",
+      "reason": "四板 · 50.3% 条件上涨概率 · 模型置信度 12% · "
     },
     {
-      "code": "sh600268",
-      "name": "国电南自",
-      "price_at_pick": 9.57,
-      "prob": 31.22,
+      "code": "sz002583",
+      "name": "海能达",
+      "price_at_pick": 9.41,
+      "prob": 57,
       "bucket": "sector",
       "bucket_name": "板块龙头",
       "candidate_count": 12,
       "clean_count": 12,
       "is_yiziban": false,
-      "quote_time": "20261229145303",
-      "reason": "[object Object] 板块龙头 · 主线共振 0 · 31.2% 条件上涨概率"
+      "quote_time": "20261230133215",
+      "reason": "[object Object] 板块龙头 · 主线共振 0 · 57.0% 条件上涨概率"
     }
   ],
-  "excluded_yiziban": [],
+  "excluded_yiziban": [
+    {
+      "bucket": "first",
+      "bucket_name": "首板",
+      "yiziban": [
+        {
+          "code": "sz002912",
+          "name": "中新赛克"
+        }
+      ]
+    },
+    {
+      "bucket": "b2",
+      "bucket_name": "二板",
+      "yiziban": [
+        {
+          "code": "sh600665",
+          "name": "天地源"
+        }
+      ]
+    }
+  ],
   "buckets_empty": [
     {
-      "bucket": "b4",
-      "name": "四板",
+      "bucket": "b3",
+      "name": "三板",
       "reason": "当日该梯队无候选"
     }
   ],
@@ -91,8 +112,8 @@
   "_veto": {
     "stale": false,
     "status": "ok",
-    "date": "2026-12-29",
-    "expected": "2026-12-29",
+    "date": "2026-12-30",
+    "expected": "2026-12-30",
     "key": "pick1315",
     "checked": true
   }

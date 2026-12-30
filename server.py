@@ -1708,9 +1708,14 @@ def gateway(path):
             body["focus_today"] = []
             body["focus_tomorrow"] = []
             body["avoid_tomorrow"] = []
+            body["session"] = ai_sim_tag._session(bj_now())
+            body["context"] = ai_sim_tag._context(
+                bj_now(), phase["data_date"], body["session"], 0)
+            body["context"]["headline"] = (phase["label"] + " · 当日模拟判断未就绪或已过期，"
+                                          "已清空旧标签，待上游同步后自动重建")
             body["_veto"] = {"stale": True, "status": "stale", "date": body.get("date"),
                              "expected": phase["data_date"],
-                             "reason": "模拟交易标签非当日，禁止旧状态当当日结论"}
+                             "reason": "模拟交易标签非当日或开休盘语境不符，禁止旧状态当当日结论"}
         body["ok"] = True
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
@@ -2159,7 +2164,7 @@ def _render_index_html(html: str, phase: Dict[str, Any]) -> str:
         inline += ("<script>window.__AI_FORECAST__=" +
                    json.dumps(af, ensure_ascii=False).replace("</", "<\\/") + ";</script>")
     html = html.replace("</head>", inline + "\n</head>", 1)
-    html = html.replace("</body>", '<script src="/data_contract.js?v=20261229-v44"></script>\n</body>', 1)
+    html = html.replace("</body>", '<script src="/data_contract.js?v=20261229-v45"></script>\n</body>', 1)
     return html
 
 
@@ -2325,8 +2330,11 @@ if __name__ == "__main__":
         assert daily_cycle.norm_symbol("sh603307") == "sh603307"
         rep = daily_cycle.load_report()
         assert rep and len(rep.get("verification_date", "")) == 10 and rep.get("quote_date", "") >= rep["verification_date"]
-        assert rep["top5"]["variants"]["allA"]["summary"]["n"] == 5
-        assert rep["top5"]["variants"]["main_board"]["summary"]["n"] == 5
+        t5rep = rep.get("top5") or {}
+        # 盘中当日核验期次尚未形成时，报告为 no_session（不补造核验结果），自检放行
+        if t5rep.get("status") != "no_session":
+            assert t5rep["variants"]["allA"]["summary"]["n"] == 5
+            assert t5rep["variants"]["main_board"]["summary"]["n"] == 5
         assert all("key" in g and "status" in g for g in rep.get("gaps", []))
         with app.test_request_context("/api/ext/daily-verification"):
             d = json.loads(gateway("api/ext/daily-verification").get_data(as_text=True))
