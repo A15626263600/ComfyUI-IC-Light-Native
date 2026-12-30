@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "created_at": "2026-12-30T21:39:22+08:00",
+  "created_at": "2026-12-30T22:05:27+08:00",
   "source": "upstream_full_mirror_20261230",
   "upstream": "https://ad21246455b7cdb4d.app.workbuddy.host",
   "count": 42,
@@ -10,16 +10,16 @@
       "size": 3823
     },
     "api/enhance_comp.json": {
-      "sha256": "8ae47c777a404f912370860ee423a237078a67dca4c8163554c163b71e4e8c4d",
-      "size": 1906
+      "sha256": "54c143c82f7c76735165e84e5e17295aafb7cb76f5629074f6b454fed88bd8d2",
+      "size": 64
     },
     "api/enhance_factors.json": {
       "sha256": "2f2499f83557134f06ddf75067891f7680d220f83df1fab6c98df26674032e87",
       "size": 207899
     },
     "api/enhance_health.json": {
-      "sha256": "e20c5339b4cd40948c92881ef309fa32960d10e0394ec486389856782dcceca6",
-      "size": 288
+      "sha256": "b53281bb61aec9df4c0512940fcb943223fb34385ea073efde15874913d7322f",
+      "size": 231
     },
     "api/ext_aiboost.json": {
       "sha256": "2da19052f7f8705e41f7ddc422076547f42c191def3a614c4aea5f1b4734ee32",
@@ -30,19 +30,19 @@
       "size": 60
     },
     "api/ext_cross-check.json": {
-      "sha256": "825cbcaf5ebcb1a01ef8f2f62cc3a33af537f4370e1a84b79646962efb5ff177",
+      "sha256": "dead31f30a41050501dbc1f4150d3b87feba5bde178f6722e5e8d725feaa3dfc",
       "size": 6006
     },
     "api/ext_data-veto.json": {
-      "sha256": "cde97517cdc0f0f351a78deb9959dea07d24c9de7f982da740179091f303028d",
+      "sha256": "92ef16828ceb0a65ea67300464a3859f9ecd8109ecd2bfd138ef2b22659bbe16",
       "size": 19305
     },
     "api/ext_date-gate.json": {
-      "sha256": "ed73618126c052c5a0c8bbc146ec2b62a8f892815b8519be2b85c972b1c39c40",
+      "sha256": "62d4317b0b4e7976660c6430f3c36327b7263040de4bb6bea2bd5fe048d81891",
       "size": 2382
     },
     "api/ext_freshness.json": {
-      "sha256": "4e31f42c5388b6bbb191f0e4c8ee150af5cefc3ff542ab50b5dc5eef7b9da123",
+      "sha256": "c7519b2ef07210f29285f9ca52dedfbc71ddbefefdd28f7f55f1a84df2409e05",
       "size": 3157
     },
     "api/ext_intel-brief.json": {
@@ -54,19 +54,19 @@
       "size": 273
     },
     "api/ext_refresh-status.json": {
-      "sha256": "d7960295dac07f7a9d8b3073178b43e73559a22c2317b0cc0808ab53ba545dcf",
+      "sha256": "c87320845da33d34687fb823552d95be9620d790e343f7de1022ed0c5079dbdb",
       "size": 292
     },
     "api/ext_self-heal.json": {
-      "sha256": "3f8ff67ecb4236ca651a58c33ccd902a0e5b40133c90ae4f4405711fae340e88",
+      "sha256": "5e52ffe0755f024d4de7c8623a729d127de93bee12170f64e44c0c111e0b5bb3",
       "size": 15013
     },
     "api/ext_session.json": {
-      "sha256": "9587ba5968dc47a7cfa67df83090c475290773f4ff29c0ce2000adeaece6fc4d",
+      "sha256": "2bfb22a4c77c636325a05f85a81dfaed24c7fdc8dca877c5eab0ad28d97b8fe4",
       "size": 446
     },
     "api/ext_ztpool.json": {
-      "sha256": "d1cb184762f891bff0cad2a4508610b59664fcfddc55858f2b69d9eec3728e57",
+      "sha256": "1f79f09dc2063c4ded27f839fb46579022df9655b8ee6de59fa1e6b916a98de7",
       "size": 10841
     },
     "api/status.json": {
