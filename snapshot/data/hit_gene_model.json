@@ -1,7 +1,7 @@
 {
   "schema": "hit_gene/v1",
   "title": "AI命中规律参考组 · 10日一组自动升级",
-  "generated_at": "2026-12-31T11:00:27+08:00",
+  "generated_at": "2026-12-31T11:02:43+08:00",
   "window_days": 10,
   "generation": {
     "id": "G2",
@@ -774,7 +774,7 @@
       "samples": 30,
       "hit": 4,
       "hit_rate": 0.1333,
-      "avg_ret": -0.601,
+      "avg_ret": -0.614,
       "latest_verified_date": "2026-12-31",
       "objective": "pick_to_close",
       "objective_label": "选中价→当日收盘（时点内验证）",
@@ -787,7 +787,7 @@
         "train_hit": 4,
         "train_periods": 6,
         "train_hit_rate": 0.1333,
-        "train_avg_ret": -0.601,
+        "train_avg_ret": -0.614,
         "train_target_min": "2026-12-24",
         "train_target_max": "2026-12-31",
         "warmup": false,
@@ -810,7 +810,7 @@
             "ok_hr": 0.5,
             "no_hr": 0.042,
             "ok_avg": -0.368,
-            "no_avg": -0.659,
+            "no_avg": -0.676,
             "weight": 0.7243
           },
           {
@@ -827,7 +827,7 @@
             "ok_hr": 0.5,
             "no_hr": 0.042,
             "ok_avg": 0.832,
-            "no_avg": -0.959,
+            "no_avg": -0.976,
             "weight": 0.4125
           }
         ],
@@ -957,7 +957,7 @@
             "no_hr": 0.042,
             "lift": 0.458,
             "ok_avg": -0.368,
-            "no_avg": -0.659,
+            "no_avg": -0.676,
             "op": "<=",
             "th": 44.834
           }
@@ -3507,7 +3507,7 @@
         "train_hit": 4,
         "train_periods": 6,
         "train_hit_rate": 0.1333,
-        "train_avg_ret": -0.601,
+        "train_avg_ret": -0.614,
         "train_target_min": "2026-12-24",
         "train_target_max": "2026-12-31",
         "warmup": false,
@@ -3530,7 +3530,7 @@
             "ok_hr": 0.5,
             "no_hr": 0.042,
             "ok_avg": -0.368,
-            "no_avg": -0.659,
+            "no_avg": -0.676,
             "weight": 0.7243
           },
           {
@@ -3547,7 +3547,7 @@
             "ok_hr": 0.5,
             "no_hr": 0.042,
             "ok_avg": 0.832,
-            "no_avg": -0.959,
+            "no_avg": -0.976,
             "weight": 0.4125
           }
         ],
@@ -3677,7 +3677,7 @@
             "no_hr": 0.042,
             "lift": 0.458,
             "ok_avg": -0.368,
-            "no_avg": -0.659,
+            "no_avg": -0.676,
             "op": "<=",
             "th": 44.834
           }
@@ -3691,7 +3691,7 @@
       "verified_days": 6,
       "samples": 30,
       "hit_rate": 0.1333,
-      "avg_ret": -0.601,
+      "avg_ret": -0.614,
       "latest_verified_date": "2026-12-31"
     },
     "pick1315": {
@@ -4317,7 +4317,7 @@
             "n": 5,
             "hit": 2,
             "hit_rate": 0.4,
-            "avg_ret": 0.907,
+            "avg_ret": 0.826,
             "objective": "pick_to_close",
             "status": "verified"
           },
@@ -4771,7 +4771,7 @@
         "samples": 30,
         "hit": 4,
         "hit_rate": 0.1333,
-        "avg_ret": -0.601,
+        "avg_ret": -0.614,
         "latest_verified_date": "2026-12-31",
         "objective": "pick_to_close",
         "objective_label": "选中价→当日收盘（时点内验证）"
@@ -7980,7 +7980,7 @@
             "board": null,
             "bucket": "板块龙头",
             "hit": true,
-            "ret": 0.7773,
+            "ret": 0.3682,
             "objective": "pick_to_close",
             "feat": {
               "prob_pct": 57.19
@@ -8446,5 +8446,5 @@
     "order": "参考组综合分=0.6×同法基础分归一分+0.4×基因加权命中率；无启用基因时按基础分同法复选"
   },
   "note": "本模型只做参考组与命中统计观察：不替换主组、不补位、不改变主模型权重与排序；AI 规律每 10 个已验证交易日为一组自动升级，每日用最近 10 个验证日真实命中样本重学；样本不足法定门槛时标预热期，不启用统计基因；历史命中不等于未来表现，不构成投资建议。",
-  "input_sig": "6f016949daea8b24016515c090975c81901cd747"
+  "input_sig": "911ebd0aa44f5e4f3e1a35cb49533bdb6787e738"
 }

@@ -1,1 +1,1 @@
-{"ok":false,"api_ok":null,"api_error":null,"data_date":null,"stale":null,"fresh_today":null,"checked_at":null,"now":"2026-12-31T10:58:07+08:00","llm_ok":false,"llm_pending":true,"llm_failed":false,"llm_error":null,"llm_model":null}
+{"ok":true,"api_ok":true,"api_error":null,"data_date":"2026-12-30","stale":false,"fresh_today":false,"checked_at":"2026-12-31T11:02:13+08:00","now":"2026-12-31T11:02:53+08:00","llm_ok":false,"llm_pending":false,"llm_failed":true,"llm_error":"HTTP Error 401: Unauthorized","llm_model":null}
