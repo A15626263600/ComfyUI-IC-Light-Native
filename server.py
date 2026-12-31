@@ -1514,6 +1514,16 @@ def due_kick():
             kicked.append("ai_sim_tags")
         except Exception as e:  # noqa: BLE001
             kicked.append("ai_sim_tags:error:" + type(e).__name__)
+        # 04 当日影子层：开盘后随真实涨停池刷新，盘前/集合竞价沿用当日已生成快照
+        if hm >= 9 * 60 + 30:
+            try:
+                import engine.alpha_shadow as alpha_shadow_mod
+                _sh_path = getattr(alpha_shadow_mod, "OUT_PATH", "")
+                _sh_age = (time.time() - os.path.getmtime(_sh_path)) if _sh_path and os.path.isfile(_sh_path) else 9999
+                alpha_shadow_mod.ensure(force=_sh_age > 120)
+                kicked.append("alpha_shadow:" + ("refresh" if _sh_age > 120 else "cached"))
+            except Exception as e:  # noqa: BLE001
+                kicked.append("alpha_shadow:error:" + type(e).__name__)
     else:
         kicked.append("light_check")
     opt.cache_clear()
@@ -1788,12 +1798,19 @@ def gateway(path):
         body = alpha_shadow.ensure(force=_flag("refresh", "force"))
         body = dict(body or {})
         bd = str(body.get("date") or "").replace("-", "")
-        if bd and bd != phase["data_date"].replace("-", ""):
+        # 04 为本地引擎当日研究影子层，独立口径：按当日交易日检验，
+        # 集合竞价/盘前 phase.data_date 仍为上一交易日定格日，不得据此清空当日影子层。
+        import engine.daily_cycle as _dc_shadow
+        _sh_now = _dc_shadow.bj_now()
+        _sh_day = _sh_now.date().isoformat()
+        _sh_exp = (_sh_day if _dc_shadow.is_trading_day(_sh_day)
+                   else _dc_shadow.prev_trading_day(_sh_day))
+        if bd and bd < _sh_exp.replace("-", ""):
             body["holds"] = []
             body["watch"] = []
             body["_veto"] = {"stale": True, "status": "stale", "date": body.get("date"),
-                             "expected": phase["data_date"],
-                             "reason": "06 当日影子层无当日数据，旧日期禁止作为今日展示"}
+                             "expected": _sh_exp,
+                             "reason": "04 当日影子层无当日数据，旧日期禁止作为今日展示"}
         body["_data_tag"] = data_tag(path, "local_derived", phase, False)
         return json_response(body)
 

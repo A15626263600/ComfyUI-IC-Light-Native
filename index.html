@@ -8661,10 +8661,15 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     var cx=INFO.context||{},sess=cx.session||{},phaseTxt=INFO.phase||sess.label||'当日';
     var hot=gs.filter(function(g){return (g.codes||[]).length>0&&g.count>0;});
     var brief=hot.slice(0,2).map(function(g){return esc(g.short||g.name)+' '+(s[g.k]||0);}).join(' · ');
+    var waitBrief='观望 · 待开盘重建';
+    if(!brief&&cx.today_effective===false){
+      var nxt=String((cx.session&&cx.session.next_update)||cx.next_update||'').replace(/^\d{4}-/,'');
+      waitBrief=nxt?('观望 · '+esc(nxt)+'生成'):'观望 · 待开盘生成';
+    }else if(!brief&&(INFO.reason==='non_trading_day'))waitBrief='休市 · 不生成';
     var dayShort=String((cx.calendar&&cx.calendar.date)||INFO.date||'').slice(5);
     var winShort=String((cx.calendar&&cx.calendar.window_date)||'').slice(5);
     var winTag=(winShort&&winShort!==dayShort)?' · 窗口'+winShort:'';
-    btn.innerHTML='<i class="sim-dot"></i>AI 时机 · '+(brief||'生成中')+' · '+(dayShort?dayShort+' ':'')+phaseTxt+winTag+(FILTER?' · 筛选中':'');
+    btn.innerHTML='<i class="sim-dot"></i>AI 时机 · '+(brief||waitBrief)+' · '+(dayShort?dayShort+' ':'')+phaseTxt+winTag+(FILTER?' · 筛选中':'');
     var ctx=document.getElementById('simDockCtx');
     if(ctx){
       ctx.className='sim-ctx'+(cx.today_effective?' live':'');
@@ -8676,7 +8681,7 @@ b.eh-up,b.eh-down{display:inline-block;padding:2px 6px;border-radius:5px;white-s
     stats.innerHTML=gs.map(function(g){
       return '<div class="sim-stat '+esc(g.tone||'gray')+(FILTER===g.k?' active':'')+'" data-sim-filter="'+esc(g.k)+'" title="'+esc(g.name)+'｜最佳时机：'+esc(g.window||'—')+'｜'+esc(g.rule||'')+'（点击在当前页面高亮）">'
         +'<b>'+(s[g.k]||0)+'</b><span>'+esc(g.short||g.name)+'</span></div>';
-    }).join('')||'<div class="sim-foot">AI 正在按当日数据自定义时机标签…</div>';
+    }).join('')||'<div class="sim-foot">'+esc(cx.headline||'开盘前按规则清空旧判断，09:30 开盘后由 AI 按当日数据自定义时机标签')+'</div>';
     var list=document.getElementById('simDockList');if(!list)return;
     list.innerHTML=gs.map(function(g){
       var arr=g.codes||[];
