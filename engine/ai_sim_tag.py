@@ -65,6 +65,51 @@ SIGNAL_FILES = (
 )
 
 
+# 盘中高频派生文件：只按「日期 + 核心代码集合」取稳定指纹，
+# 忽略报价/统计/时间戳等每秒变化字段，避免 AI 全量 4439 只标签反复进入 pending/重算造成页面闪烁。
+STABLE_FILES = frozenset({
+    "data/alpha_shadow.json",
+    "data/event_risk.json",
+    "data/pattern_scan.json",
+    "data/enhance_comp_llm.json",
+    "snapshot/mirror/api/ext_ztpool.json",
+})
+
+
+def _stable_sig(rel: str) -> str:
+    """高频盘中派生文件的稳定指纹：日期 + 核心名单代码集合。"""
+    d = _readj(os.path.join(BASE_DIR, rel))
+    if not isinstance(d, dict):
+        return _file_sig(rel)
+    inner = d.get("data") if isinstance(d.get("data"), dict) else {}
+    day = str(d.get("date") or d.get("data_date") or d.get("latest_date")
+              or inner.get("qdate") or "")[:10]
+    codes: set = set()
+
+    def collect(v: Any) -> None:
+        if isinstance(v, str):
+            c = _code6(v)
+            if c:
+                codes.add(c)
+        elif isinstance(v, dict):
+            for k in ("code", "symbol", "c", "s"):
+                if k in v:
+                    collect(v[k])
+        elif isinstance(v, list):
+            for x in v:
+                collect(x)
+
+    if rel.endswith("ext_ztpool.json"):
+        # 涨停池盘中逐分钟变化，不纳入 AI 时机全量签名（仅日期级）
+        day = str(inner.get("qdate") or "")[:10]
+        return rel + ":stable:" + hashlib.sha256(day.encode("utf-8")).hexdigest()[:16]
+    for key in ("holds", "watch", "risks", "start_parallel_bull", "picks", "candidates", "reviews"):
+        if key in d:
+            collect(d[key])
+    raw = day + "|" + ",".join(sorted(codes))
+    return rel + ":stable:" + hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
 def _bj_now() -> dt.datetime:
     return dt.datetime.now(TZ8)
 
@@ -215,7 +260,7 @@ def upstream_sig(now: Optional[dt.datetime] = None) -> str:
     parts = ["day:" + _expected_day(n), "stage:" + sess["label"],
              "session:" + sess["id"], "tradable:" + ("1" if sess["tradable"] else "0")]
     for rel in SIGNAL_FILES:
-        parts.append(_file_sig(rel))
+        parts.append(_stable_sig(rel) if rel in STABLE_FILES else _file_sig(rel))
     return "|".join(parts)
 
 
