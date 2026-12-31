@@ -84,6 +84,7 @@ CN_HOLIDAYS = {
     '2026-04-06', '2026-05-01', '2026-05-04', '2026-05-05', '2026-06-19', '2026-09-25',
     '2026-10-01', '2026-10-02', '2026-10-05', '2026-10-06', '2026-10-07',
     '2026-01-04', '2026-02-14', '2026-02-28', '2026-05-09', '2026-09-20', '2026-10-10',
+    '2027-01-01',
 }
 
 # 本地配置资产：不是行情数据，保留我们改好的治理版本
@@ -2483,8 +2484,9 @@ if __name__ == "__main__":
         rep = daily_cycle.load_report()
         assert rep and len(rep.get("verification_date", "")) == 10 and rep.get("quote_date", "") >= rep["verification_date"]
         t5rep = rep.get("top5") or {}
-        # 盘中当日核验期次尚未形成时，报告为 no_session（不补造核验结果），自检放行
-        if t5rep.get("status") != "no_session":
+        # 盘中当日核验期次尚未形成（no_session）或开盘前（open=0 不核算）时，自检放行
+        _hm_now = daily_cycle.bj_now().hour * 60 + daily_cycle.bj_now().minute
+        if t5rep.get("status") != "no_session" and _hm_now >= 9 * 60 + 40:
             assert t5rep["variants"]["allA"]["summary"]["n"] == 5
             assert t5rep["variants"]["main_board"]["summary"]["n"] == 5
         assert all("key" in g and "status" in g for g in rep.get("gaps", []))

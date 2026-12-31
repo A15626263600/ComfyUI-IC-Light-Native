@@ -298,6 +298,9 @@ def report(phase: Optional[Dict[str, Any]] = None,
             status, main_date = "not_due", date
         elif date and date < expect:
             status, main_date = "old_isolated", date
+        elif date and date <= str(ph.get("today") or expect):
+            # 盘前基准定格（expect=上一交易日）与当日实时派生（date=今日）并存，均属当期有效口径
+            status, main_date = "ready", date
         else:
             status, main_date = "pending", date
         rows.append({

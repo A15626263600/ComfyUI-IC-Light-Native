@@ -29,7 +29,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MIRROR = os.path.join(BASE_DIR, "snapshot", "mirror")
 MANIFEST = os.path.join(MIRROR, "MANIFEST.json")
 LOCK_FILE = "/tmp/workbuddy-upstream-sync.lock"
-COOLDOWN = 30.0
+COOLDOWN = 300.0  # 上游状态接口带 now/server_time 时间戳，5 分钟节流避免 MANIFEST 频繁抖动
 TIMEOUT = 15.0
 TZ8 = dt.timezone(dt.timedelta(hours=8))
 

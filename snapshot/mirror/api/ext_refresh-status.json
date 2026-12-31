@@ -1,1 +1,1 @@
-{"ok":true,"server_time":"2026-12-30T22:05:32+08:00","phase":{"id":"close","label":"收盘定格","frozen":true,"live":false},"target_trading_day":"2026-12-30","eod_date":"2026-12-30","data_current":true,"need_freeze":false,"can_freeze":true,"reason":"已定格到 2026-12-30，无需更新"}
+{"ok":true,"server_time":"2026-12-31T09:18:09+08:00","phase":{"id":"auction","label":"集合竞价","frozen":false,"live":true},"target_trading_day":"2026-12-30","eod_date":"2026-12-30","data_current":true,"need_freeze":false,"can_freeze":false,"reason":"已定格到 2026-12-30，无需更新"}

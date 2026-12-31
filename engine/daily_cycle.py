@@ -41,6 +41,7 @@ CN_HOLIDAYS = {
     '2026-04-06', '2026-05-01', '2026-05-04', '2026-05-05', '2026-06-19', '2026-09-25',
     '2026-10-01', '2026-10-02', '2026-10-05', '2026-10-06', '2026-10-07',
     '2026-01-04', '2026-02-14', '2026-02-28', '2026-05-09', '2026-09-20', '2026-10-10',
+    '2027-01-01',
 }
 
 # 时点守护：时点过后 N 分钟检查当日产出
@@ -142,13 +143,19 @@ def verify_item(pick: Dict[str, Any], q: Dict[str, Any]) -> Dict[str, Any]:
         return row
     row.update({"open": q["open"], "close": q["close"], "prev_close": q["prev_close"],
                 "quote_time": q["quote_time"], "quote_date": q["quote_time"][:8]})
+    # 盘前/未开盘行情 open=0：不得除零，也不得把 0 当有效开盘价核算低吸口径
+    if q["open"] <= 0 or q["close"] <= 0:
+        row["status"] = "pre_open_no_trade"
+        return row
     if is_yiziban(q):
         row["excluded_yiziban"] = True
         row["status"] = "excluded_yiziban"
         return row
     ret_la = (q["close"] / q["open"] - 1.0) * 100.0
-    ret_old = (q["close"] / q["prev_close"] - 1.0) * 100.0
-    row.update({"ret_la": round(ret_la, 4), "ret_old": round(ret_old, 4),
+    ret_old = ((q["close"] / q["prev_close"] - 1.0) * 100.0
+               if q["prev_close"] > 0 else None)
+    row.update({"ret_la": round(ret_la, 4),
+                "ret_old": (round(ret_old, 4) if ret_old is not None else None),
                 "hit": bool(ret_la > 0), "status": "ok",
                 "base_close_match": (abs(base - q["prev_close"]) < 0.02) if base else None})
     return row
