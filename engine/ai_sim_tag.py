@@ -65,9 +65,28 @@ SIGNAL_FILES = (
 )
 
 
-# 盘中高频派生文件：只按「日期 + 核心代码集合」取稳定指纹，
-# 忽略报价/统计/时间戳等每秒变化字段，避免 AI 全量 4439 只标签反复进入 pending/重算造成页面闪烁。
+# 盘中高频派生/定格快照文件：只按「日期 + 核心名单代码集合」取稳定指纹，
+# 忽略报价/统计/时间戳等高频变化字段，避免 AI 全量 4439 只标签反复进入 pending/重算造成页面闪烁。
 STABLE_FILES = frozenset({
+    "snapshot/autogen/pick945.json",
+    "snapshot/autogen/pick1315.json",
+    "snapshot/autogen/pick945_validation.json",
+    "snapshot/autogen/pick1315_validation.json",
+    "snapshot/mirror/data/pick945.json",
+    "snapshot/mirror/data/pick1315.json",
+    "snapshot/live/premarket_review.json",
+    "data/premarket_review.json",
+    "data/pick945.json",
+    "data/pick1315.json",
+    "data/ai_forecast.json",
+    "data/alpha_shadow.json",
+    "data/event_risk.json",
+    "data/pattern_scan.json",
+    "data/enhance_comp_llm.json",
+    "snapshot/mirror/api/ext_ztpool.json",
+})
+# 盘中名单持续增减的研究派生层：仅按交易日取指纹（变化只影响本平台，不触发全量 AI 标签重算）
+DATE_ONLY_FILES = frozenset({
     "data/alpha_shadow.json",
     "data/event_risk.json",
     "data/pattern_scan.json",
@@ -77,13 +96,15 @@ STABLE_FILES = frozenset({
 
 
 def _stable_sig(rel: str) -> str:
-    """高频盘中派生文件的稳定指纹：日期 + 核心名单代码集合。"""
+    """高频盘中派生文件的稳定指纹：日期（+ 核心名单代码集合）。"""
     d = _readj(os.path.join(BASE_DIR, rel))
     if not isinstance(d, dict):
         return _file_sig(rel)
     inner = d.get("data") if isinstance(d.get("data"), dict) else {}
     day = str(d.get("date") or d.get("data_date") or d.get("latest_date")
               or inner.get("qdate") or "")[:10]
+    if rel in DATE_ONLY_FILES:
+        return rel + ":stable_day:" + hashlib.sha256(day.encode("utf-8")).hexdigest()[:16]
     codes: set = set()
 
     def collect(v: Any) -> None:
@@ -99,11 +120,8 @@ def _stable_sig(rel: str) -> str:
             for x in v:
                 collect(x)
 
-    if rel.endswith("ext_ztpool.json"):
-        # 涨停池盘中逐分钟变化，不纳入 AI 时机全量签名（仅日期级）
-        day = str(inner.get("qdate") or "")[:10]
-        return rel + ":stable:" + hashlib.sha256(day.encode("utf-8")).hexdigest()[:16]
-    for key in ("holds", "watch", "risks", "start_parallel_bull", "picks", "candidates", "reviews"):
+    for key in ("holds", "watch", "risks", "start_parallel_bull", "picks",
+                "candidates", "reviews", "items", "shortlist", "data"):
         if key in d:
             collect(d[key])
     raw = day + "|" + ",".join(sorted(codes))
