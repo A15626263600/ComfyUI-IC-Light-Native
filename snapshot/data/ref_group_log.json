@@ -6,7 +6,7 @@
   "fit_end": "2026-12-22",
   "objective": "next_open_to_close_up",
   "objective_label": "次日开盘买→次日收盘，剔次日一字板",
-  "updated_at": "2026-12-31T09:25:26+08:00",
+  "updated_at": "2026-12-31T10:57:27+08:00",
   "entries": [
     {
       "id": "ref-2026-12-11",
@@ -31288,10 +31288,10 @@
       "avg_return_la": 1.2119
     },
     "base_allA": {
-      "n": 25,
-      "hit": 13,
-      "hit_rate": 0.52,
-      "avg_return_la": 0.733
+      "n": 30,
+      "hit": 17,
+      "hit_rate": 0.5667,
+      "avg_return_la": 0.7195
     },
     "main_board": {
       "n": 25,
@@ -31300,14 +31300,14 @@
       "avg_return_la": 1.1874
     },
     "base_main_board": {
-      "n": 25,
-      "hit": 13,
-      "hit_rate": 0.52,
-      "avg_return_la": 0.8755
+      "n": 30,
+      "hit": 18,
+      "hit_rate": 0.6,
+      "avg_return_la": 1.517
     }
   },
   "wf_replay": {
-    "sig": "50992ebad3c2b2",
+    "sig": "bea24848c42db5",
     "rule_version": "ref-2026-12-23-gene8b",
     "note": "历史走前研究模拟：每期只用 target_date≤当期基准日 的主五股已到期样本学习基因、8选5；非当时实盘预登记名单，不写入实盘台账，不与前瞻成绩混算。",
     "from": "2026-12-11",
@@ -31318,13 +31318,13 @@
         "n": 65,
         "hit": 34,
         "hit_rate": 0.5231,
-        "avg_return_la": 0.5108
+        "avg_return_la": 0.4959
       },
       "base_allA": {
-        "n": 65,
-        "hit": 32,
-        "hit_rate": 0.4923,
-        "avg_return_la": 0.2095
+        "n": 70,
+        "hit": 36,
+        "hit_rate": 0.5143,
+        "avg_return_la": 0.2411
       },
       "main_board": {
         "n": 65,
@@ -31333,10 +31333,10 @@
         "avg_return_la": 0.1886
       },
       "base_main_board": {
-        "n": 64,
-        "hit": 35,
-        "hit_rate": 0.5469,
-        "avg_return_la": 0.9467
+        "n": 69,
+        "hit": 40,
+        "hit_rate": 0.5797,
+        "avg_return_la": 1.2204
       }
     },
     "details": [
@@ -31921,7 +31921,7 @@
           "n": 5,
           "hit": 2,
           "hit_rate": 0.4,
-          "avg_return_la": 1.1092,
+          "avg_return_la": 0.9145,
           "excluded_yiziban": 0
         },
         "allA_base": {
@@ -31948,7 +31948,7 @@
           "n": 5,
           "hit": 1,
           "hit_rate": 0.2,
-          "avg_return_la": -3.1847
+          "avg_return_la": -3.0068
         }
       },
       {
@@ -31962,27 +31962,7 @@
             "科恒股份",
             "天融信",
             "远信工业",
-            "秦川机床",
-            "普联软件"
-          ],
-          "n": 0,
-          "hit": 0,
-          "hit_rate": null,
-          "avg_return_la": null,
-          "excluded_yiziban": 0
-        },
-        "allA_base": {
-          "n": 0,
-          "hit": 0,
-          "hit_rate": null,
-          "avg_return_la": null
-        },
-        "main_board": {
-          "names": [
-            "天融信",
-            "滨海能源",
-            "日发精机",
-            "秦川机床",
+            "普联软件",
             "国机通用"
           ],
           "n": 0,
@@ -31991,11 +31971,31 @@
           "avg_return_la": null,
           "excluded_yiziban": 0
         },
-        "main_base": {
+        "allA_base": {
+          "n": 5,
+          "hit": 4,
+          "hit_rate": 0.8,
+          "avg_return_la": 0.652
+        },
+        "main_board": {
+          "names": [
+            "日发精机",
+            "天融信",
+            "国机通用",
+            "滨海能源",
+            "秦川机床"
+          ],
           "n": 0,
           "hit": 0,
           "hit_rate": null,
-          "avg_return_la": null
+          "avg_return_la": null,
+          "excluded_yiziban": 0
+        },
+        "main_base": {
+          "n": 5,
+          "hit": 5,
+          "hit_rate": 1.0,
+          "avg_return_la": 4.5465
         }
       }
     ]
