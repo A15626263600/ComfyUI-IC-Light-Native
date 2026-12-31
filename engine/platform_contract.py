@@ -213,8 +213,15 @@ def _phase_of(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
 
 
 def _next_day(day: str) -> str:
+    """下一交易日（与页面/服务端同一份交易日历，跨元旦等休市不顺延到休市日）。"""
     try:
-        return (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()
+        from engine.daily_cycle import is_trading_day
+        x = dt.date.fromisoformat(day)
+        for _ in range(40):
+            x += dt.timedelta(days=1)
+            if is_trading_day(x.isoformat()):
+                return x.isoformat()
+        return x.isoformat()
     except Exception:
         return day
 

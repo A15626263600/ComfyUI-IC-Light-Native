@@ -1,0 +1,169 @@
+{
+  "schema": "ai_forecast/v1",
+  "ok": true,
+  "date": "2026-12-31",
+  "target_date": "2027-01-04",
+  "generated_at": "2026-12-31T10:57:33+08:00",
+  "model": "DeepSeek-V4.1-Flash 小力孩AI",
+  "model_planned": "DeepSeek-V4.1-Flash 小力孩AI",
+  "key_role": "env:LLM_INFO_KEY",
+  "fallback": null,
+  "shadow": true,
+  "mode": "shadow",
+  "note": "AI 研判为影子层：不参与主组/主模型/命中规律，不构成任何证券投资建议；仅基于输入结构化数据的短线强弱研判。",
+  "market": {
+    "date": "2026-12-31",
+    "cycle": null,
+    "web_hot": null
+  },
+  "candidates": [
+    {
+      "code": "601360",
+      "name": "三六零",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "趋势股",
+      "prob_pct": 42.92
+    },
+    {
+      "code": "600571",
+      "name": "信雅达",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "首板",
+      "prob_pct": 65.94
+    },
+    {
+      "code": "600850",
+      "name": "电科数字",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "二板",
+      "prob_pct": 49.31
+    },
+    {
+      "code": "003029",
+      "name": "吉大正元",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "三板",
+      "prob_pct": 44.73
+    },
+    {
+      "code": "603026",
+      "name": "石大胜华",
+      "groups": [
+        "05 09:45 AI选股"
+      ],
+      "bucket": "板块龙头",
+      "prob_pct": 57.19
+    }
+  ],
+  "market_view": {
+    "sentiment": "neutral",
+    "confidence": 0.35,
+    "summary": "仅有候选结构数据，无周期与热点背景，整体按中性处理"
+  },
+  "items": [
+    {
+      "code": "601360",
+      "name": "三六零",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.4,
+      "reasons": [
+        "趋势股桶，prob_pct 42.92 偏低"
+      ],
+      "risks": [
+        "缺少题材与周期背景，方向不明"
+      ]
+    },
+    {
+      "code": "600571",
+      "name": "信雅达",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.6,
+      "reasons": [
+        "首板桶，prob_pct 65.94 为候选最高"
+      ],
+      "risks": [
+        "首板次日分歧通常较大"
+      ]
+    },
+    {
+      "code": "600850",
+      "name": "电科数字",
+      "stance": "neutral",
+      "stance_label": "中性",
+      "confidence": 0.45,
+      "reasons": [
+        "二板桶，prob_pct 49.31 居中"
+      ],
+      "risks": [
+        "连板高度抬升后波动加大"
+      ]
+    },
+    {
+      "code": "003029",
+      "name": "吉大正元",
+      "stance": "bearish",
+      "stance_label": "偏弱",
+      "confidence": 0.5,
+      "reasons": [
+        "三板桶，prob_pct 44.73 低于半数"
+      ],
+      "risks": [
+        "高位连板接力不确定性高"
+      ]
+    },
+    {
+      "code": "603026",
+      "name": "石大胜华",
+      "stance": "bullish",
+      "stance_label": "偏强",
+      "confidence": 0.55,
+      "reasons": [
+        "板块龙头桶，prob_pct 57.19 偏强"
+      ],
+      "risks": [
+        "龙头表现依赖板块整体联动"
+      ]
+    }
+  ],
+  "quality": {
+    "valid_count": 5,
+    "coverage": 1.0,
+    "missing_count": 0,
+    "missing_codes": [],
+    "unknown_codes": [],
+    "duplicate_count": 0
+  },
+  "cost": {
+    "billed_credits": 0.0,
+    "prompt_tokens": 535,
+    "completion_tokens": 279,
+    "total_tokens": 814,
+    "reasoning_tokens": 0,
+    "cached_tokens": 0,
+    "sec": 3.05,
+    "attempts": 1,
+    "budget_credits": 5.0,
+    "spent_today": 0.0
+  },
+  "cache": {
+    "hit": false,
+    "input_sig": "11db0a310ba782b4455e"
+  },
+  "input_sig": "11db0a310ba782b4455e",
+  "prompt_stats": {
+    "chars": 723,
+    "n_candidates": 5,
+    "n_fields": 55
+  },
+  "source": "local_llm_shadow"
+}

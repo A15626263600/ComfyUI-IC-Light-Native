@@ -132,14 +132,16 @@ def normalize_day(day: Any) -> str:
 
 
 def _next_session(day: str) -> str:
-    """下一交易日（仅跳过周末的近似；不含法定节假日日历）。"""
+    """下一交易日（与页面/服务端共用同一份交易日历，含元旦等法定休市）。"""
     try:
+        from engine.daily_cycle import is_trading_day
         d = _dt.date.fromisoformat(day)
     except Exception:
         return ""
-    d += _dt.timedelta(days=1)
-    while d.weekday() >= 5:
+    for _ in range(40):
         d += _dt.timedelta(days=1)
+        if is_trading_day(d.isoformat()):
+            return d.isoformat()
     return d.isoformat()
 
 
